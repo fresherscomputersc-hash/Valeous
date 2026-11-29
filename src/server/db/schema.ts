@@ -1202,3 +1202,185 @@ export const refunds = pgTable(
     check('refunds_amount_positive', sql`${t.amountPaise} > 0`),
   ]
 );
+
+// ============================================================================
+// VLS-301..VLS-304: Sprint 3 Creator, Campaign, Attribution & Moderation Tables
+// ============================================================================
+
+export const proofTypeEnum = ['Visited', 'Researched', 'Gifted', 'Paid'] as const;
+export type ProofType = (typeof proofTypeEnum)[number];
+
+export const campaignStageEnum = [
+  'Create',
+  'Publish',
+  'Apply',
+  'Select',
+  'Agree',
+  'Submit',
+  'Review',
+  'Revise',
+  'Complete',
+  'Pay',
+] as const;
+export type CampaignStage = (typeof campaignStageEnum)[number];
+
+export const creatorProfiles = pgTable(
+  'creator_profiles',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    handle: text('handle').notNull(),
+    displayName: text('display_name').notNull(),
+    bio: text('bio').notNull(),
+    followerCount: integer('follower_count').notNull().default(0),
+    verifiedFollowers: integer('verified_followers').notNull().default(0),
+    verifiedAt: timestamp('verified_at', { withTimezone: true, mode: 'string' }),
+    status: text('status').notNull().default('PENDING'), // 'PENDING' | 'APPROVED' | 'REJECTED'
+    exceptionFlag: boolean('exception_flag').notNull().default(false),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [
+    uniqueIndex('creator_profiles_user_unique').on(t.userId),
+    uniqueIndex('creator_profiles_handle_unique').on(t.handle),
+    index('creator_profiles_status_idx').on(t.status),
+  ]
+);
+
+export const creatorContent = pgTable(
+  'creator_content',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    creatorId: uuid('creator_id')
+      .notNull()
+      .references(() => creatorProfiles.id, { onDelete: 'cascade' }),
+    serviceId: uuid('service_id').references(() => services.id, { onDelete: 'set null' }),
+    title: text('title').notNull(),
+    caption: text('caption').notNull(),
+    mediaUrl: text('media_url'),
+    proofType: text('proof_type').notNull(), // 'Visited' | 'Researched' | 'Gifted' | 'Paid'
+    evidenceRef: text('evidence_ref'),
+    moderationStatus: text('moderation_status').notNull().default('PENDING'),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [
+    index('creator_content_creator_idx').on(t.creatorId),
+    check('creator_content_proof_type_valid', sql`${t.proofType} IN ('Visited', 'Researched', 'Gifted', 'Paid')`),
+  ]
+);
+
+export const campaigns = pgTable(
+  'campaigns',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    organisationId: uuid('organisation_id')
+      .notNull()
+      .references(() => organisations.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    goal: text('goal').notNull(),
+    budgetPaise: bigint('budget_paise', { mode: 'number' }).notNull(),
+    outcomeMetric: text('outcome_metric').notNull().default('BOOKINGS'),
+    stage: text('stage').notNull().default('Create'),
+    status: text('status').notNull().default('ACTIVE'),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [
+    index('campaigns_org_stage_idx').on(t.organisationId, t.stage),
+    check('campaigns_budget_positive', sql`${t.budgetPaise} > 0`),
+  ]
+);
+
+export const campaignCreators = pgTable(
+  'campaign_creators',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    campaignId: uuid('campaign_id')
+      .notNull()
+      .references(() => campaigns.id, { onDelete: 'cascade' }),
+    creatorId: uuid('creator_id')
+      .notNull()
+      .references(() => creatorProfiles.id, { onDelete: 'cascade' }),
+    pitch: text('pitch'),
+    deliverables: text('deliverables'),
+    revisionsCount: integer('revisions_count').notNull().default(0),
+    maxRevisions: integer('max_revisions').notNull().default(2),
+    agreementVersion: integer('agreement_version').notNull().default(1),
+    status: text('status').notNull().default('APPLIED'),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [uniqueIndex('campaign_creators_unique').on(t.campaignId, t.creatorId)]
+);
+
+export const attributionEvents = pgTable(
+  'attribution_events',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    creatorId: uuid('creator_id')
+      .notNull()
+      .references(() => creatorProfiles.id, { onDelete: 'cascade' }),
+    campaignId: uuid('campaign_id').references(() => campaigns.id, { onDelete: 'set null' }),
+    code: text('code'),
+    eventType: text('event_type').notNull(), // 'click' | 'view' | 'code_used'
+    sessionRef: text('session_ref'),
+    deviceHash: text('device_hash'),
+    bookingId: uuid('booking_id').references(() => bookings.id, { onDelete: 'set null' }),
+    occurredAt: timestamp('occurred_at', { withTimezone: true, mode: 'string' }).notNull().defaultNow(),
+    createdAt: utcNow(),
+  },
+  (t) => [
+    index('attribution_events_booking_idx').on(t.bookingId),
+    index('attribution_events_creator_idx').on(t.creatorId, t.occurredAt),
+  ]
+);
+
+export const moderationCases = pgTable(
+  'moderation_cases',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    category: text('category').notNull(),
+    priority: text('priority').notNull().default('P3'),
+    subjectType: text('subject_type').notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    reason: text('reason').notNull(),
+    status: text('status').notNull().default('NEW'),
+    decision: text('decision'),
+    assigneeUserId: uuid('assignee_user_id').references(() => users.id, { onDelete: 'set null' }),
+    decidedByUserId: uuid('decided_by_user_id').references(() => users.id, { onDelete: 'set null' }),
+    decidedAt: timestamp('decided_at', { withTimezone: true, mode: 'string' }),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [index('moderation_cases_status_idx').on(t.status, t.priority)]
+);
+
+export const fourEyesPayouts = pgTable(
+  'four_eyes_payouts',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    payeeType: text('payee_type').notNull(), // 'CREATOR' | 'ORGANISATION'
+    payeeId: uuid('payee_id').notNull(),
+    amountPaise: bigint('amount_paise', { mode: 'number' }).notNull(),
+    status: text('status').notNull().default('PENDING_FIRST_APPROVAL'),
+    requestedByUserId: uuid('requested_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    firstApprovedByUserId: uuid('first_approved_by_user_id').references(() => users.id, {
+      onDelete: 'set null',
+    }),
+    secondApprovedByUserId: uuid('second_approved_by_user_id').references(() => users.id, {
+      onDelete: 'set null',
+    }),
+    providerRef: text('provider_ref'),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [
+    index('four_eyes_payouts_status_idx').on(t.status),
+    check('four_eyes_payouts_positive', sql`${t.amountPaise} > 0`),
+  ]
+);
