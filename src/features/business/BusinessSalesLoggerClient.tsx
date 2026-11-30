@@ -213,7 +213,7 @@ export function BusinessSalesLoggerClient({
       const s = data.summary;
       notify(
         `Imported ${s.importedCount} order(s) (${formatInr(s.totalCommissionPaise)} commissions)${
-          s.failedCount > 0 ? ` â€¢ ${s.failedCount} skipped` : ''
+          s.failedCount > 0 ? ` • ${s.failedCount} skipped` : ''
         }`,
         s.importedCount > 0 ? 'success' : 'error'
       );
@@ -395,7 +395,7 @@ export function BusinessSalesLoggerClient({
                 onClick={handleBulkCsvImport}
                 className="btn-primary py-2 text-xs"
               >
-                {csvBusy ? 'Importingâ€¦' : 'Import CSV Orders'}
+                {csvBusy ? 'Importing…' : 'Import CSV Orders'}
               </button>
             </div>
           </div>
@@ -459,7 +459,7 @@ export function BusinessSalesLoggerClient({
 
           <div className="sm:col-span-3">
             <label htmlFor="sale-gross" className="label-text">
-              Net Sale Amount â‚¹ (optional)
+              Net Sale Amount ₹ (optional)
             </label>
             <input
               id="sale-gross"
@@ -468,7 +468,7 @@ export function BusinessSalesLoggerClient({
               step="0.01"
               value={customGrossRupees}
               onChange={(e) => setCustomGrossRupees(e.target.value)}
-              placeholder="Auto from retail âˆ’ discount"
+              placeholder="Auto from retail − discount"
               className="input-field"
             />
           </div>
@@ -539,7 +539,7 @@ export function BusinessSalesLoggerClient({
             className="btn-primary"
           >
             <CheckCircle2 className="h-4 w-4" />
-            <span>{busy ? 'Recordingâ€¦' : 'Record Sale & Credit Creator'}</span>
+            <span>{busy ? 'Recording…' : 'Record Sale & Credit Creator'}</span>
           </button>
         </div>
 
@@ -609,7 +609,7 @@ export function BusinessSalesLoggerClient({
                 setSearchQ(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search code, order ID, creatorâ€¦"
+              placeholder="Search code, order ID, creator…"
               className="input-field w-48 py-1.5 text-xs"
             />
             <select
@@ -663,7 +663,7 @@ export function BusinessSalesLoggerClient({
                       <td className="px-4 py-3 text-ink-600">
                         <p>{formatDateTime(s.soldAt)}</p>
                         <p className="text-[10px] text-ink-400">
-                          {s.orderReference || 'No ref'} Â· {s.source || 'MANUAL'}
+                          {s.orderReference || 'No ref'} · {s.source || 'MANUAL'}
                         </p>
                       </td>
                       <td className="px-4 py-3 font-mono font-bold text-ink-950">
@@ -674,7 +674,7 @@ export function BusinessSalesLoggerClient({
                         {s.productTitle}
                       </td>
                       <td className="px-4 py-3 font-semibold text-ink-900">
-                        {s.quantity}u â€¢ {formatInr(s.grossAmountPaise)}
+                        {s.quantity}u • {formatInr(s.grossAmountPaise)}
                       </td>
                       <td
                         className={`px-4 py-3 font-semibold ${

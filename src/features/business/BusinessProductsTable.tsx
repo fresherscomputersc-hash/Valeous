@@ -92,7 +92,7 @@ export function BusinessProductsTable({ items }: { items: BusinessProductRow[] }
                     ? `${formatInr(p.commissionFixedPaise)} / sale`
                     : `${p.commissionPercent}% commission`}
                   {p.buyerDiscountPercent > 0
-                    ? ` â€¢ ${p.buyerDiscountPercent}% buyer off`
+                    ? ` • ${p.buyerDiscountPercent}% buyer off`
                     : ''}
                 </p>
               </td>

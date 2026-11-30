@@ -57,9 +57,9 @@ export default function CreatorStudioPage() {
     {
       id: 'post-102',
       title: 'Coastal Tasting Menu Breakdown',
-      serviceName: 'Chefâ€™s 5-Course Coastal Tasting Experience',
+      serviceName: 'Chef’s 5-Course Coastal Tasting Experience',
       proofType: 'Paid',
-      caption: 'Sponsored tasting collaboration â€” transparent exclusions noted in listing.',
+      caption: 'Sponsored tasting collaboration — transparent exclusions noted in listing.',
       createdAt: '2026-11-26',
     },
   ]);
@@ -151,7 +151,7 @@ export default function CreatorStudioPage() {
               className="input-field min-h-[44px]"
             >
               <option>Ayurvedic Deep Tissue & Recovery Session (60 min)</option>
-              <option>Chefâ€™s 5-Course Coastal Tasting Experience</option>
+              <option>Chef’s 5-Course Coastal Tasting Experience</option>
               <option>1-on-1 Mobility & Strength Diagnostic</option>
             </select>
           </div>

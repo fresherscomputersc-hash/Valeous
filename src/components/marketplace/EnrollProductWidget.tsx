@@ -181,7 +181,7 @@ export function EnrollProductWidget({
     const trackedLink = `${origin}/r/${enrollment.promoCode}`;
     const caption = `Loving ${productTitle} from ${brandName}! Use my promo code ${enrollment.promoCode}${
       buyerDiscountPercent > 0 ? ` for ${buyerDiscountPercent}% OFF` : ''
-    } ðŸ‘‰ ${trackedLink} #ad #collab`;
+    } 👉 ${trackedLink} #ad #collab`;
 
     return (
       <div
@@ -323,7 +323,7 @@ export function EnrollProductWidget({
           maxLength={600}
           value={pitchNote}
           onChange={(e) => setPitchNote(e.target.value)}
-          placeholder="e.g., Planning an Instagram Reel + YouTube Short showing unboxing & daily usage with my audienceâ€¦"
+          placeholder="e.g., Planning an Instagram Reel + YouTube Short showing unboxing & daily usage with my audience…"
           className="input-field"
         />
       </div>
@@ -334,7 +334,7 @@ export function EnrollProductWidget({
         disabled={submitting}
         className="btn-primary w-full justify-center py-3 text-sm"
       >
-        {submitting ? 'Submitting Requestâ€¦' : 'Enroll & Request Unique Promo Code'}
+        {submitting ? 'Submitting Request…' : 'Enroll & Request Unique Promo Code'}
       </button>
     </form>
   );

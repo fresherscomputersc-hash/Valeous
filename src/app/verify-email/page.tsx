@@ -14,7 +14,7 @@ function VerifyEmailInner() {
     token ? 'loading' : 'error'
   );
   const [message, setMessage] = useState(
-    token ? 'Verifying your email addressâ€¦' : 'Missing email verification token.'
+    token ? 'Verifying your email address…' : 'Missing email verification token.'
   );
   const { refreshActor } = useAuth();
   const { notify } = useToast();
@@ -69,7 +69,7 @@ function VerifyEmailInner() {
 
         <h1 className="mt-3 text-xl font-semibold text-ink-950">
           {status === 'loading'
-            ? 'Confirming Emailâ€¦'
+            ? 'Confirming Email…'
             : status === 'verified'
               ? 'Email Verified!'
               : 'Verification Issue'}
@@ -89,7 +89,7 @@ function VerifyEmailInner() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={<div className="py-12 text-center text-sm">Verifyingâ€¦</div>}>
+    <Suspense fallback={<div className="py-12 text-center text-sm">Verifying…</div>}>
       <VerifyEmailInner />
     </Suspense>
   );

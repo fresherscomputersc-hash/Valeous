@@ -22,7 +22,7 @@ export default function InfluencerCampaignsPage() {
   if (!campaigns) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading your promo codesâ€¦
+        Loading your promo codes…
       </div>
     );
   }

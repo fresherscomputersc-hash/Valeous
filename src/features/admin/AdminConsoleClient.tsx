@@ -204,7 +204,7 @@ export function AdminConsoleClient({
           className="btn-secondary py-2 text-xs"
         >
           <Award className="h-4 w-4 text-purple-700" />
-          <span>{runningCron ? 'Runningâ€¦' : 'Run Housekeeping Now'}</span>
+          <span>{runningCron ? 'Running…' : 'Run Housekeeping Now'}</span>
         </button>
       </div>
 
@@ -302,7 +302,7 @@ export function AdminConsoleClient({
                     ) : (
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-ink-600">
-                          {p.paymentReference || p.note || 'â€”'}
+                          {p.paymentReference || p.note || '—'}
                         </span>
                         <Link
                           href={`/influencer/earnings/receipts/${p.id}`}
@@ -331,7 +331,7 @@ export function AdminConsoleClient({
             type="search"
             value={userSearch}
             onChange={(e) => setUserSearch(e.target.value)}
-            placeholder="Search email, name, roleâ€¦"
+            placeholder="Search email, name, role…"
             className="input-field w-56 py-1.5 text-xs"
           />
         </div>

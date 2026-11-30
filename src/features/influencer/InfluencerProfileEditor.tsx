@@ -280,7 +280,7 @@ export function InfluencerProfileEditor({
       </div>
 
       <button type="submit" disabled={saving} className="btn-primary">
-        {saving ? 'Savingâ€¦' : 'Save Creator Profile & Payout Settings'}
+        {saving ? 'Saving…' : 'Save Creator Profile & Payout Settings'}
       </button>
     </form>
   );

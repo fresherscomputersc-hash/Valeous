@@ -38,7 +38,7 @@ export default function InfluencerDashboardPage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Creator Studioâ€¦
+        Loading Creator Studio…
       </div>
     );
   }
@@ -118,13 +118,13 @@ export default function InfluencerDashboardPage() {
             href="/"
             className="text-xs font-bold text-brand-700 hover:underline"
           >
-            Explore Marketplace â†’
+            Explore Marketplace →
           </Link>
         </div>
 
         {data.campaigns.length === 0 ? (
           <div className="surface-card p-8 text-center text-xs text-ink-600">
-            You havenâ€™t enrolled in any product campaigns yet. Browse the{' '}
+            You haven’t enrolled in any product campaigns yet. Browse the{' '}
             <Link href="/" className="font-bold text-brand-700 underline">
               Products Marketplace
             </Link>{' '}

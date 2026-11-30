@@ -75,7 +75,7 @@ export function BusinessWalletClient() {
         return;
       }
       setReference('');
-      notify(`Deposited â‚¹${amountRupees} into your Campaign Wallet!`, 'success');
+      notify(`Deposited ₹${amountRupees} into your Campaign Wallet!`, 'success');
       await Promise.all([loadWallet(), refreshActor()]);
     } catch {
       notify('Network error processing deposit', 'error');
@@ -112,7 +112,7 @@ export function BusinessWalletClient() {
   if (loading || !data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Campaign Walletâ€¦
+        Loading Campaign Wallet…
       </div>
     );
   }
@@ -178,7 +178,7 @@ export function BusinessWalletClient() {
                   : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300'
               }`}
             >
-              + â‚¹{Number(preset).toLocaleString('en-IN')}
+              + ₹{Number(preset).toLocaleString('en-IN')}
             </button>
           ))}
         </div>
@@ -186,7 +186,7 @@ export function BusinessWalletClient() {
         <form onSubmit={handleTopup} className="mt-4 grid gap-4 sm:grid-cols-12">
           <div className="sm:col-span-4">
             <label htmlFor="w-amount" className="label-text">
-              Deposit Amount (â‚¹, min â‚¹500)
+              Deposit Amount (₹, min ₹500)
             </label>
             <input
               id="w-amount"
@@ -236,7 +236,7 @@ export function BusinessWalletClient() {
             <button type="submit" disabled={depositing} className="btn-primary text-xs">
               <PlusCircle className="h-4 w-4" />
               <span>
-                {depositing ? 'Processing depositâ€¦' : `Deposit â‚¹${amountRupees} to Wallet`}
+                {depositing ? 'Processing deposit…' : `Deposit ₹${amountRupees} to Wallet`}
               </span>
             </button>
           </div>
@@ -294,7 +294,7 @@ export function BusinessWalletClient() {
                         isCredit ? 'text-emerald-700' : 'text-amber-900'
                       }`}
                     >
-                      {isCredit ? '+' : 'âˆ’'}
+                      {isCredit ? '+' : '−'}
                       {formatInr(t.amountPaise)}
                     </td>
                     <td className="px-4 py-3 font-bold text-ink-950">

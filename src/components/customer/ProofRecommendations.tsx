@@ -83,7 +83,7 @@ export function ProofRecommendations({ limit = 3 }: { limit?: number }) {
   }
 
   if (loading) {
-    return <div className="py-8 text-center text-xs text-ink-500">Finding proof-backed offersâ€¦</div>;
+    return <div className="py-8 text-center text-xs text-ink-500">Finding proof-backed offers…</div>;
   }
 
   if (offers.length === 0) {

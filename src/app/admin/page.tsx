@@ -36,7 +36,7 @@ export default function AdminPage() {
   if (!ready || !actor || actor.user.role !== 'ADMIN' || !overview) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Platform Admin Consoleâ€¦
+        Loading Platform Admin Console…
       </div>
     );
   }

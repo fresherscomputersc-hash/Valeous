@@ -11,7 +11,7 @@ const DEMO_ACCOUNTS = [
   {
     id: 'demo-biz-glow',
     label: 'Business: VedaGlow Botanicals',
-    sub: 'Manage products, â‚¹24,228 wallet, webhooks & log GLOW-ANANYA sales',
+    sub: 'Manage products, ₹24,228 wallet, webhooks & log GLOW-ANANYA sales',
     email: 'business.glow@demo.local',
   },
   {
@@ -23,19 +23,19 @@ const DEMO_ACCOUNTS = [
   {
     id: 'demo-creator-ananya',
     label: 'Creator: Ananya (@ananya)',
-    sub: 'Copy GLOW-ANANYA code + /r/GLOW-ANANYA link & â‚¹701.40 UPI wallet',
+    sub: 'Copy GLOW-ANANYA code + /r/GLOW-ANANYA link & ₹701.40 UPI wallet',
     email: 'influencer.ananya@demo.local',
   },
   {
     id: 'demo-creator-kabir',
     label: 'Creator: Kabir (@kabir)',
-    sub: 'View BREW-KABIR analytics, ledger & pending â‚¹500 UPI payout',
+    sub: 'View BREW-KABIR analytics, ledger & pending ₹500 UPI payout',
     email: 'influencer.kabir@demo.local',
   },
   {
     id: 'demo-customer',
     label: 'Customer: Priya Sharma',
-    sub: 'Explore the Customer Hub â€” Find, Save & Use curated offers',
+    sub: 'Explore the Customer Hub — Find, Save & Use curated offers',
     email: 'customer@demo.local',
   },
   {
@@ -215,7 +215,7 @@ function LoginFormInner() {
         setError(data?.error?.message || 'Invalid or expired OTP');
         return;
       }
-      notify('Phone verified successfully! Signing you inâ€¦', 'success');
+      notify('Phone verified successfully! Signing you in…', 'success');
       // If an existing session token is returned, establish it; otherwise redirect to role home
       if (data.sessionToken) {
         await establishSession(data.sessionToken);
@@ -381,7 +381,7 @@ function LoginFormInner() {
               disabled={isLockedOut || isBusy}
               className="btn-primary min-h-[44px] w-full py-2.5"
             >
-              {loadingEmail === email && isBusy ? 'Signing inâ€¦' : 'Sign in'}
+              {loadingEmail === email && isBusy ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
         ) : (
@@ -415,7 +415,7 @@ function LoginFormInner() {
                   disabled={otpLoading}
                   className="btn-primary min-h-[44px] w-full"
                 >
-                  {otpLoading ? 'Sending OTPâ€¦' : 'Send 6-Digit OTP'}
+                  {otpLoading ? 'Sending OTP…' : 'Send 6-Digit OTP'}
                 </button>
               </form>
             ) : (
@@ -442,7 +442,7 @@ function LoginFormInner() {
                     autoFocus
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
+                    placeholder="••••••"
                     className="input-field min-h-[44px] text-center font-mono text-xl tracking-widest"
                   />
                   {otpDevCode ? (
@@ -457,11 +457,11 @@ function LoginFormInner() {
                   disabled={otpLoading || otpCode.length !== 6}
                   className="btn-primary min-h-[44px] w-full"
                 >
-                  {otpLoading ? 'Verifying OTPâ€¦' : 'Verify OTP & Continue'}
+                  {otpLoading ? 'Verifying OTP…' : 'Verify OTP & Continue'}
                 </button>
 
                 <div className="flex items-center justify-between pt-1 text-xs">
-                  <span className="text-ink-500">Didnâ€™t receive code?</span>
+                  <span className="text-ink-500">Didn’t receive code?</span>
                   <button
                     type="button"
                     disabled={resendCooldown > 0 || otpLoading}
@@ -509,7 +509,7 @@ function LoginFormInner() {
                 <p className="text-xs font-semibold text-ink-950">{acc.label}</p>
                 {loadingEmail === acc.email ? (
                   <span className="text-xs font-medium text-brand-600">
-                    Signing inâ€¦
+                    Signing in…
                   </span>
                 ) : null}
               </div>

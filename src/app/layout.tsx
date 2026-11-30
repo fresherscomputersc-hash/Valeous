@@ -9,7 +9,7 @@ import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: {
-    default: 'VALUEOUS — Customers × Creators × Businesses',
+    default: 'VALUEOUS',
     template: '%s | VALUEOUS',
   },
   description:

@@ -50,7 +50,7 @@ export default function CreatorLayout({
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-creator-200 bg-creator-50/60 px-5 py-3.5">
         <div>
           <p className="text-xs font-semibold text-creator-900 uppercase">
-            Creator Studio â€” @{handle}
+            Creator Studio — @{handle}
           </p>
         </div>
 

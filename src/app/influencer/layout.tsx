@@ -35,7 +35,7 @@ export default function InfluencerLayout({
   ) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Creator Studioâ€¦
+        Loading Creator Studio…
       </div>
     );
   }
@@ -52,7 +52,7 @@ export default function InfluencerLayout({
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-brand-200 bg-brand-50/50 px-5 py-3.5">
         <div>
           <p className="text-xs font-semibold text-brand-900 uppercase">
-            Creator Studio â€” @{actor.influencerProfile.handle}
+            Creator Studio — @{actor.influencerProfile.handle}
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function InfluencerLayout({
             href={`/creators/${actor.influencerProfile.handle}`}
             className="rounded-lg px-3 py-1.5 font-bold text-brand-700 hover:bg-white"
           >
-            Public Portfolio â†—
+            Public Portfolio ↗
           </Link>
         </nav>
       </div>

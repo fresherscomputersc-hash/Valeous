@@ -20,7 +20,7 @@ export default function NewBusinessProductPage() {
   if (!categories) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading product campaign formâ€¦
+        Loading product campaign form…
       </div>
     );
   }
@@ -32,7 +32,7 @@ export default function NewBusinessProductPage() {
           Post a Product for Influencers to Promote
         </h1>
         <p className="mt-1 text-xs text-ink-600">
-          Configure either a fixed â‚¹ payout per sale or a percentage (%) commission, plus an optional buyer discount %.
+          Configure either a fixed ₹ payout per sale or a percentage (%) commission, plus an optional buyer discount %.
         </p>
       </div>
 

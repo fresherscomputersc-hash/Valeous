@@ -17,7 +17,7 @@ const SAMPLE_BOOKINGS = [
   },
   {
     id: 'bkg-pending-002',
-    serviceTitle: 'Chefâ€™s 5-Course Coastal Tasting Experience',
+    serviceTitle: 'Chef’s 5-Course Coastal Tasting Experience',
     providerName: 'Tide & Table Bandra',
     slot: 'Tomorrow, 07:30 PM IST',
     amountPaise: 320000,

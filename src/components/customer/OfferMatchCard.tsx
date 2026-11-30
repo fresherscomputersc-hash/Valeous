@@ -93,7 +93,7 @@ export function OfferMatchCard({
           {offer.title}
         </h3>
         <p className="mt-0.5 text-[11px] text-ink-500">
-          by {offer.brandName} Â· {offer.businessCity}
+          by {offer.brandName} · {offer.businessCity}
         </p>
 
         {!compact ? (

@@ -19,7 +19,7 @@ export default function InfluencerProfilePage() {
   if (!profile) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading creator profileâ€¦
+        Loading creator profile…
       </div>
     );
   }

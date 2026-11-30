@@ -271,7 +271,7 @@ export default function SecuritySettingsPage() {
         </h1>
         <p className="mt-1 text-xs text-ink-600">
           Signed in as <span className="font-bold text-ink-900">{actor.user.email}</span>{' '}
-          ({actor.user.emailVerified ? 'Verified Email' : 'Unverified Email'}) â€¢ Role:{' '}
+          ({actor.user.emailVerified ? 'Verified Email' : 'Unverified Email'}) • Role:{' '}
           <span className="font-semibold">{actor.user.role}</span>
         </p>
       </div>
@@ -374,7 +374,7 @@ export default function SecuritySettingsPage() {
                   required
                   value={totpToken}
                   onChange={(e) => setTotpToken(e.target.value.replace(/\D/g, ''))}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••"
                   className="input-field min-h-[44px] w-48 text-center font-mono text-lg font-bold tracking-widest"
                 />
                 <button
@@ -382,7 +382,7 @@ export default function SecuritySettingsPage() {
                   disabled={verifyingMfa || totpToken.length !== 6}
                   className="btn-primary min-h-[44px] text-xs"
                 >
-                  {verifyingMfa ? 'Verifying codeâ€¦' : 'Verify & Activate MFA'}
+                  {verifyingMfa ? 'Verifying code…' : 'Verify & Activate MFA'}
                 </button>
                 <button
                   type="button"
@@ -451,7 +451,7 @@ export default function SecuritySettingsPage() {
                   disabled={requestingOtp}
                   className="btn-primary min-h-[44px] shrink-0 text-xs"
                 >
-                  {requestingOtp ? 'Sendingâ€¦' : 'Send OTP'}
+                  {requestingOtp ? 'Sending…' : 'Send OTP'}
                 </button>
               </div>
             </div>
@@ -474,7 +474,7 @@ export default function SecuritySettingsPage() {
                 required
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
+                placeholder="••••••"
                 className="input-field min-h-[44px] w-44 text-center font-mono text-lg font-bold tracking-widest"
               />
               <button
@@ -482,7 +482,7 @@ export default function SecuritySettingsPage() {
                 disabled={verifyingOtp || otpCode.length !== 6}
                 className="btn-primary min-h-[44px] text-xs"
               >
-                {verifyingOtp ? 'Verifyingâ€¦' : 'Confirm Code'}
+                {verifyingOtp ? 'Verifying…' : 'Confirm Code'}
               </button>
               <button
                 type="button"
@@ -540,7 +540,7 @@ export default function SecuritySettingsPage() {
               disabled={changingPwd}
               className="btn-primary min-h-[44px] text-xs"
             >
-              {changingPwd ? 'Updating passwordâ€¦' : 'Update Password'}
+              {changingPwd ? 'Updating password…' : 'Update Password'}
             </button>
           </div>
         </form>
@@ -569,7 +569,7 @@ export default function SecuritySettingsPage() {
               className="btn-secondary min-h-[44px] text-xs text-red-700"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>{revoking ? 'Revokingâ€¦' : 'Sign out all other devices'}</span>
+              <span>{revoking ? 'Revoking…' : 'Sign out all other devices'}</span>
             </button>
           ) : null}
         </div>
@@ -591,7 +591,7 @@ export default function SecuritySettingsPage() {
                   <div>
                     <p className="font-bold text-ink-950 line-clamp-1">{s.userAgent}</p>
                     <p className="mt-0.5 text-[11px] text-ink-500">
-                      IP: {s.ipAddress} Â· Signed in {formatShortDate(s.createdAt)}
+                      IP: {s.ipAddress} · Signed in {formatShortDate(s.createdAt)}
                     </p>
                   </div>
                 </div>

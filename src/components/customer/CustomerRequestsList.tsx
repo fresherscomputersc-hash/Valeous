@@ -139,7 +139,7 @@ export function CustomerRequestsList() {
           <MessageSquare className="mx-auto h-8 w-8 text-brand-300" />
           <p className="mt-2 text-sm font-bold text-ink-950">No requests yet</p>
           <p className="mt-1 text-xs text-ink-600">
-            Start with a request â€” we will match it to relevant offers.
+            Start with a request — we will match it to relevant offers.
           </p>
         </div>
       ) : (
@@ -154,7 +154,7 @@ export function CustomerRequestsList() {
                   <p className="mt-0.5 text-[11px] text-ink-500">
                     <Clock className="mr-1 inline h-3 w-3" />
                     {formatShortDate(req.createdAt)}
-                    {req.budgetRupees ? ` Â· Budget â‚¹${req.budgetRupees}` : ''}
+                    {req.budgetRupees ? ` · Budget ₹${req.budgetRupees}` : ''}
                   </p>
                 </div>
                 <span className="rounded-full bg-surface-customer px-2.5 py-1 text-[10px] font-semibold text-brand-800">

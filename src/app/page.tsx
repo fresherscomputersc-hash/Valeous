@@ -53,7 +53,7 @@ export default async function HomeMarketplacePage({
         <div className="grid items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-medium text-brand-600">
-              VALUEOUS · Customer × Creator × Business
+              VALUEOUS
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-950 sm:text-[42px] sm:leading-[1.12]">
               Trusted creators recommend. Customers discover. Businesses grow.

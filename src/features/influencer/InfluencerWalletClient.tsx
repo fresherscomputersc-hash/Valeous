@@ -183,7 +183,7 @@ export function InfluencerWalletClient({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-ink-950">
-              Withdraw Earnings to UPI / Bank (Min â‚¹{minRupees})
+              Withdraw Earnings to UPI / Bank (Min ₹{minRupees})
             </h2>
             <p className="mt-0.5 text-xs text-ink-600">
               Payout destination:{' '}
@@ -212,7 +212,7 @@ export function InfluencerWalletClient({
           <form onSubmit={handleRequestPayout} className="mt-4 grid gap-4 sm:grid-cols-12">
             <div className="sm:col-span-4">
               <label htmlFor="payout-amount" className="label-text">
-                Withdrawal Amount (â‚¹, min â‚¹{minRupees})
+                Withdrawal Amount (₹, min ₹{minRupees})
               </label>
               <input
                 id="payout-amount"
@@ -248,7 +248,7 @@ export function InfluencerWalletClient({
                 className="btn-primary w-full py-2.5 text-xs"
               >
                 <Wallet className="h-4 w-4" />
-                <span>{submitting ? 'Submittingâ€¦' : 'Request Payout'}</span>
+                <span>{submitting ? 'Submitting…' : 'Request Payout'}</span>
               </button>
             </div>
           </form>
@@ -291,7 +291,7 @@ export function InfluencerWalletClient({
                       <StatusBadge status={p.status} />
                     </td>
                     <td className="px-4 py-3 font-mono text-ink-600">
-                      {p.paymentReference || p.note || 'â€”'}
+                      {p.paymentReference || p.note || '—'}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
@@ -359,7 +359,7 @@ export function InfluencerWalletClient({
                         {s.promoCodeSnapshot}
                       </td>
                       <td className="px-4 py-3 text-ink-800">
-                        {s.quantity}u â€¢ {formatInr(s.grossAmountPaise)}
+                        {s.quantity}u • {formatInr(s.grossAmountPaise)}
                       </td>
                       <td className="px-4 py-3">
                         <StatusBadge status={st} />

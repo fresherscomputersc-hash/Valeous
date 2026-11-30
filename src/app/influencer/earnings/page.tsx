@@ -21,7 +21,7 @@ export default function InfluencerEarningsPage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading commission wallet &amp; ledgerâ€¦
+        Loading commission wallet &amp; ledger…
       </div>
     );
   }

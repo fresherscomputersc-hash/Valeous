@@ -138,7 +138,7 @@ await fetch('${endpointUrl}', {
           Automated Store Order Webhooks
         </h1>
         <p className="mt-1 text-xs text-ink-600">
-          Connect Shopify, WooCommerce, or your custom store checkout so every order using a creatorâ€™s promo code records itself automaticallyâ€”zero manual entry.
+          Connect Shopify, WooCommerce, or your custom store checkout so every order using a creator’s promo code records itself automatically—zero manual entry.
         </p>
       </div>
 
@@ -217,7 +217,7 @@ await fetch('${endpointUrl}', {
               className="btn-secondary py-2 text-xs text-amber-800"
             >
               <RefreshCw className="h-4 w-4" />
-              <span>{rotating ? 'Rotatingâ€¦' : 'Rotate Secret'}</span>
+              <span>{rotating ? 'Rotating…' : 'Rotate Secret'}</span>
             </button>
           </div>
         </div>
@@ -257,7 +257,7 @@ await fetch('${endpointUrl}', {
           >
             <Send className="h-4 w-4" />
             <span>
-              {testing ? 'Sending signed webhookâ€¦' : 'Send Signed Test Webhook Order'}
+              {testing ? 'Sending signed webhook…' : 'Send Signed Test Webhook Order'}
             </span>
           </button>
         </div>

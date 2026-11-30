@@ -28,7 +28,7 @@ interface WalletPass {
 const INITIAL_WALLET_PASSES: WalletPass[] = [
   {
     id: 'wp-1',
-    title: 'â‚¹300 Off Recovery Session',
+    title: '₹300 Off Recovery Session',
     providerName: 'Prana Studio Indiranagar',
     valuePaise: 30000,
     tab: 'available',

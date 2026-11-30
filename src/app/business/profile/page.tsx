@@ -29,7 +29,7 @@ export default function BusinessProfilePage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading brand profileâ€¦
+        Loading brand profile…
       </div>
     );
   }

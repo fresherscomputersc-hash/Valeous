@@ -21,7 +21,7 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { NotificationBell } from '@/components/layout/NotificationBell';
 import { useToast } from '@/components/ui/ToastProvider';
 
-export function Navbar({ demoMode }: { demoMode?: boolean }) {
+export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [resendingVerify, setResendingVerify] = useState(false);
   const pathname = usePathname();
@@ -56,7 +56,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
         return;
       }
       if (data.verificationPath) {
-        notify('Opening email verification confirmationâ€¦', 'info');
+        notify('Opening email verification confirmation…', 'info');
         router.push(data.verificationPath);
       } else {
         notify('Email is already verified!', 'success');
@@ -77,12 +77,6 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
-      {demoMode ? (
-        <div className="bg-ink-950 px-4 py-1.5 text-center text-xs text-ink-200">
-          <span className="font-bold text-brand-300">Live Interactive Platform</span> â€” Businesses post products, Creators share tracked promo codes, and Customers discover curated value.
-        </div>
-      ) : null}
-
       {actor && !actor.user.emailVerified ? (
         <div className="flex flex-wrap items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-950">
           <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -95,7 +89,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             onClick={handleSendVerification}
             className="rounded-lg bg-amber-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-950"
           >
-            {resendingVerify ? 'Sendingâ€¦' : 'Verify Email Now'}
+            {resendingVerify ? 'Sending…' : 'Verify Email Now'}
           </button>
         </div>
       ) : null}
@@ -112,9 +106,6 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             <div>
               <span className="block text-base font-semibold tracking-tight text-ink-950">
                 VALUEOUS
-              </span>
-              <span className="hidden text-[11px] font-medium text-ink-500 sm:block">
-                Customers Ã— Creators Ã— Businesses
               </span>
             </div>
           </Link>
