@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, EyeOff, Flag } from 'lucide-react';
@@ -53,7 +53,7 @@ export default function AdminModerationPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Content &amp; Proof-Disclosure Moderation Queue
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -70,7 +70,7 @@ export default function AdminModerationPage() {
                 <p className="font-mono text-xs font-bold text-ink-600">
                   Creator: {item.creatorHandle}
                 </p>
-                <h2 className="mt-0.5 text-base font-extrabold text-ink-950">{item.title}</h2>
+                <h2 className="mt-0.5 text-base font-semibold text-ink-950">{item.title}</h2>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-amber-800">
                   <Flag className="h-3.5 w-3.5" />
                   {item.flagReason}

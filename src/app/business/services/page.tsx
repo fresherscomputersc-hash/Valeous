@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -167,7 +167,7 @@ export default function BusinessServicesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">Services &amp; Packages</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">Services &amp; Packages</h1>
           <p className="mt-1 text-xs text-ink-600">
             Configure service pricing (INR), inclusions, exclusions, and cancellation policies.
           </p>
@@ -203,7 +203,7 @@ export default function BusinessServicesPage() {
 
       {showCreate && (
         <form onSubmit={handleCreate} className="surface-card space-y-4 p-6">
-          <h2 className="text-base font-extrabold text-ink-950">New Local Service</h2>
+          <h2 className="text-base font-semibold text-ink-950">New Local Service</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="label-text" htmlFor="svc-title">
@@ -309,7 +309,7 @@ export default function BusinessServicesPage() {
               disabled={saving}
               className="btn-primary min-h-[44px] text-xs"
             >
-              {saving ? 'Saving…' : 'Save Service'}
+              {saving ? 'Savingâ€¦' : 'Save Service'}
             </button>
           </div>
         </form>
@@ -336,12 +336,12 @@ export default function BusinessServicesPage() {
             <div key={svc.id} className="surface-card flex flex-col justify-between space-y-3 p-5">
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-base font-extrabold text-ink-950">{svc.title}</h2>
+                  <h2 className="text-base font-semibold text-ink-950">{svc.title}</h2>
                   <StatusBadge status={svc.status} />
                 </div>
-                <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-700">
+                <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
                   <Tag className="h-4 w-4" />
-                  {formatInr(svc.pricePaise)} · Capacity {svc.capacity}/slot
+                  {formatInr(svc.pricePaise)} Â· Capacity {svc.capacity}/slot
                 </p>
                 {svc.description && <p className="text-xs text-ink-600">{svc.description}</p>}
                 <p className="text-[11px] text-ink-500">

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ const FALLBACK_SERVICES: ExploreService[] = [
   },
   {
     id: 'svc-dining-02',
-    title: 'Chef’s 5-Course Coastal Tasting Experience',
+    title: 'Chefâ€™s 5-Course Coastal Tasting Experience',
     description:
       'Curated seasonal tasting menu crafted with sustainably sourced coastal ingredients.',
     category: 'Dining',
@@ -204,7 +204,7 @@ export default function CustomerExplorePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">Explore Local Services</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">Explore Local Services</h1>
           <p className="mt-1 text-xs text-ink-600">
             Compare transparent pricing, inclusions, exclusions, and cancellation policies before
             you book.
@@ -261,7 +261,7 @@ export default function CustomerExplorePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search services or providers…"
+            placeholder="Search services or providersâ€¦"
             aria-label="Search services"
             className="input-field min-h-[44px] w-full pl-9 text-xs"
           />
@@ -359,15 +359,15 @@ export default function CustomerExplorePage() {
                   href={`/services/${svc.id}`}
                   className="flex min-h-[44px] items-start gap-2.5 rounded-xl border border-brand-200 bg-white/95 p-3 shadow-sm transition hover:border-brand-600 hover:shadow"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-extrabold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">
                     {idx + 1}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-ink-950">{svc.title}</p>
                     <p className="text-[11px] text-ink-600">
-                      {svc.providerName} · {svc.city}
+                      {svc.providerName} Â· {svc.city}
                     </p>
-                    <p className="mt-0.5 text-xs font-extrabold text-brand-700">
+                    <p className="mt-0.5 text-xs font-semibold text-brand-700">
                       {formatInr(svc.pricePaise)}
                     </p>
                   </div>
@@ -383,10 +383,10 @@ export default function CustomerExplorePage() {
                   <div>
                     <h2 className="text-sm font-bold text-ink-950">{svc.title}</h2>
                     <p className="text-[11px] text-ink-600">
-                      {svc.providerName} · {svc.city}
+                      {svc.providerName} Â· {svc.city}
                     </p>
                   </div>
-                  <span className="text-sm font-extrabold text-brand-700">
+                  <span className="text-sm font-semibold text-brand-700">
                     {formatInr(svc.pricePaise)}
                   </span>
                 </div>
@@ -419,11 +419,11 @@ export default function CustomerExplorePage() {
                 </div>
 
                 <div>
-                  <h2 className="text-base font-extrabold text-ink-950">{svc.title}</h2>
+                  <h2 className="text-base font-semibold text-ink-950">{svc.title}</h2>
                   <p className="mt-0.5 text-xs font-semibold text-ink-600">{svc.providerName}</p>
                 </div>
 
-                <p className="text-xl font-extrabold text-brand-700">
+                <p className="text-xl font-semibold text-brand-700">
                   {formatInr(svc.pricePaise)}
                 </p>
 

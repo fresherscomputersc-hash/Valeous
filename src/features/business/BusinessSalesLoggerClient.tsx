@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -213,7 +213,7 @@ export function BusinessSalesLoggerClient({
       const s = data.summary;
       notify(
         `Imported ${s.importedCount} order(s) (${formatInr(s.totalCommissionPaise)} commissions)${
-          s.failedCount > 0 ? ` • ${s.failedCount} skipped` : ''
+          s.failedCount > 0 ? ` â€¢ ${s.failedCount} skipped` : ''
         }`,
         s.importedCount > 0 ? 'success' : 'error'
       );
@@ -325,7 +325,7 @@ export function BusinessSalesLoggerClient({
       <section className="surface-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink-950">
+            <h2 className="text-lg font-semibold text-ink-950">
               Record or Bulk-Import Promo-Code Purchases
             </h2>
             <p className="mt-1 text-xs text-ink-600">
@@ -346,7 +346,7 @@ export function BusinessSalesLoggerClient({
         {csvOpen ? (
           <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-extrabold text-ink-950">
+              <p className="text-xs font-semibold text-ink-950">
                 Paste CSV Rows (`promo_code,quantity,gross_amount_rupees,order_reference,note`)
               </p>
               <button
@@ -395,7 +395,7 @@ export function BusinessSalesLoggerClient({
                 onClick={handleBulkCsvImport}
                 className="btn-primary py-2 text-xs"
               >
-                {csvBusy ? 'Importing…' : 'Import CSV Orders'}
+                {csvBusy ? 'Importingâ€¦' : 'Import CSV Orders'}
               </button>
             </div>
           </div>
@@ -459,7 +459,7 @@ export function BusinessSalesLoggerClient({
 
           <div className="sm:col-span-3">
             <label htmlFor="sale-gross" className="label-text">
-              Net Sale Amount ₹ (optional)
+              Net Sale Amount â‚¹ (optional)
             </label>
             <input
               id="sale-gross"
@@ -468,7 +468,7 @@ export function BusinessSalesLoggerClient({
               step="0.01"
               value={customGrossRupees}
               onChange={(e) => setCustomGrossRupees(e.target.value)}
-              placeholder="Auto from retail − discount"
+              placeholder="Auto from retail âˆ’ discount"
               className="input-field"
             />
           </div>
@@ -539,7 +539,7 @@ export function BusinessSalesLoggerClient({
             className="btn-primary"
           >
             <CheckCircle2 className="h-4 w-4" />
-            <span>{busy ? 'Recording…' : 'Record Sale & Credit Creator'}</span>
+            <span>{busy ? 'Recordingâ€¦' : 'Record Sale & Credit Creator'}</span>
           </button>
         </div>
 
@@ -561,7 +561,7 @@ export function BusinessSalesLoggerClient({
                 : 'border-brand-200 bg-brand-50/60'
             }`}
           >
-            <p className="font-extrabold tracking-wider text-ink-900 uppercase">
+            <p className="font-semibold text-ink-900 uppercase">
               {calcResult.mode === 'RECORDED'
                 ? 'Sale Recorded'
                 : 'Commission Preview (Not Yet Saved)'}
@@ -585,7 +585,7 @@ export function BusinessSalesLoggerClient({
               </div>
               <div>
                 <p className="text-ink-500">Creator Commission</p>
-                <p className="text-base font-black text-emerald-800">
+                <p className="text-base font-semibold text-emerald-800">
                   {formatInr(calcResult.commissionAmountPaise)}
                 </p>
               </div>
@@ -597,7 +597,7 @@ export function BusinessSalesLoggerClient({
       {/* Sales Ledger */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Promo-Code Sales Ledger ({filteredSales.length})
           </h2>
 
@@ -609,7 +609,7 @@ export function BusinessSalesLoggerClient({
                 setSearchQ(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search code, order ID, creator…"
+              placeholder="Search code, order ID, creatorâ€¦"
               className="input-field w-48 py-1.5 text-xs"
             />
             <select
@@ -643,7 +643,7 @@ export function BusinessSalesLoggerClient({
         ) : (
           <div className="surface-card overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+              <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Promo Code</th>
@@ -663,7 +663,7 @@ export function BusinessSalesLoggerClient({
                       <td className="px-4 py-3 text-ink-600">
                         <p>{formatDateTime(s.soldAt)}</p>
                         <p className="text-[10px] text-ink-400">
-                          {s.orderReference || 'No ref'} · {s.source || 'MANUAL'}
+                          {s.orderReference || 'No ref'} Â· {s.source || 'MANUAL'}
                         </p>
                       </td>
                       <td className="px-4 py-3 font-mono font-bold text-ink-950">
@@ -674,10 +674,10 @@ export function BusinessSalesLoggerClient({
                         {s.productTitle}
                       </td>
                       <td className="px-4 py-3 font-semibold text-ink-900">
-                        {s.quantity}u • {formatInr(s.grossAmountPaise)}
+                        {s.quantity}u â€¢ {formatInr(s.grossAmountPaise)}
                       </td>
                       <td
-                        className={`px-4 py-3 font-extrabold ${
+                        className={`px-4 py-3 font-semibold ${
                           st === 'REFUNDED'
                             ? 'line-through text-ink-400'
                             : 'text-emerald-700'

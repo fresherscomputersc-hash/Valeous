@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Briefcase, CheckCircle2, Search, Sparkles, Ticket, Wallet } from 'lucide-react';
+import { Search } from 'lucide-react';
 import {
   listAllCategories,
   listMarketplaceProductsPaginated,
@@ -49,55 +49,67 @@ export default async function HomeMarketplacePage({
   return (
     <div className="space-y-10">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-ink-200 bg-gradient-to-br from-ink-950 via-ink-900 to-brand-950 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>VALUEOUS — Customer × Creator × Business</span>
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Trusted creators recommend. Customers discover. Businesses grow.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-200 sm:text-base">
-            Customers find products curated by creators they trust. Creators enroll, share tracked codes + links, and withdraw verified earnings to UPI. Businesses fund campaign wallets and pay only for tracked outcomes.
-          </p>
+      <section className="rounded-2xl border border-ink-200 bg-white px-6 py-8 sm:px-10 sm:py-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-medium text-brand-600">
+              VALUEOUS · Customer × Creator × Business
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-950 sm:text-[42px] sm:leading-[1.12]">
+              Trusted creators recommend. Customers discover. Businesses grow.
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-base">
+              Customers find products curated by creators they trust. Creators enroll, share tracked codes and links, and withdraw verified earnings to UPI. Businesses fund campaign wallets and pay only for tracked outcomes.
+            </p>
 
-          <HeroCtaButtons />
-        </div>
+            <HeroCtaButtons />
+          </div>
 
-        {/* 4 Simple Steps */}
-        <div className="mt-10 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-4">
-          {[
-            {
-              icon: Briefcase,
-              step: '1. Business Lists Product',
-              desc: 'Sets product price, buyer discount, and ₹ or % creator payout.',
-            },
-            {
-              icon: CheckCircle2,
-              step: '2. Creator Enrolls',
-              desc: 'Picks any product to promote and gets approved by the business.',
-            },
-            {
-              icon: Ticket,
-              step: '3. Tracked Code + Link',
-              desc: 'Gets a clean code (like GLOW-ANANYA) + tracked /r/CODE link.',
-            },
-            {
-              icon: Wallet,
-              step: '4. Paid Per Sale',
-              desc: 'Store webhooks, CSV, or manual logs credit UPI wallets with UTR slips.',
-            },
-          ].map((s) => (
-            <div
-              key={s.step}
-              className="rounded-2xl border border-white/10 bg-white/5 p-4"
-            >
-              <s.icon className="h-5 w-5 text-brand-300" />
-              <p className="mt-2 text-xs font-extrabold text-white">{s.step}</p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-300">{s.desc}</p>
-            </div>
-          ))}
+          <div className="rounded-xl border border-ink-200 bg-ink-50 p-5 lg:col-span-5">
+            <p className="text-xs font-medium text-ink-500">How value flows</p>
+            <ol className="mt-3 divide-y divide-ink-200/80 text-sm">
+              {[
+                {
+                  num: '01',
+                  role: 'Business',
+                  title: 'List products & fund INR wallet',
+                  detail: 'Set fixed ₹ or % commission and optional buyer discount.',
+                  badgeClass: 'bg-surface-business text-business-600 border-business-200',
+                },
+                {
+                  num: '02',
+                  role: 'Creator',
+                  title: 'Enroll & share tracked codes',
+                  detail: 'Receive a personal promo code, /r/CODE link, and ASCI #ad kit.',
+                  badgeClass: 'bg-surface-creator text-creator-800 border-creator-200',
+                },
+                {
+                  num: '03',
+                  role: 'Customer',
+                  title: 'Discover proof-backed offers',
+                  detail: 'Redeem verified codes and leave structured proof reviews.',
+                  badgeClass: 'bg-surface-customer text-brand-700 border-brand-200',
+                },
+              ].map((step) => (
+                <li key={step.num} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                  <span className="mt-0.5 text-xs font-semibold text-ink-400 tabular-nums">
+                    {step.num}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-ink-950">{step.title}</span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${step.badgeClass}`}
+                      >
+                        {step.role}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-600">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -169,15 +181,15 @@ export default async function HomeMarketplacePage({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-extrabold text-ink-950">
-              Open Product Campaigns ({paginated.totalCount})
+            <h2 className="text-xl font-semibold tracking-tight text-ink-950 tabular-nums">
+              Open product campaigns ({paginated.totalCount})
             </h2>
             <p className="text-xs text-ink-600">
               Pick a product, check how much you earn per sale, and enroll to receive your personal promo code.
             </p>
           </div>
           {sp.q || sp.category || sp.commissionType ? (
-            <Link href="/" className="text-xs font-bold text-brand-700 hover:underline">
+            <Link href="/" className="text-xs font-medium text-brand-600 hover:underline">
               Clear filters
             </Link>
           ) : null}
@@ -188,7 +200,7 @@ export default async function HomeMarketplacePage({
             title="No matching product campaigns"
             description="Try clearing your search filters, or sign in as a Business to list a new product."
             actionHref="/"
-            actionLabel="Show All Products"
+            actionLabel="Show all products"
           />
         ) : (
           <>
@@ -199,7 +211,7 @@ export default async function HomeMarketplacePage({
             </div>
 
             {paginated.totalPages > 1 ? (
-              <div className="flex items-center justify-between pt-4 text-xs">
+              <div className="flex items-center justify-between pt-4 text-xs tabular-nums">
                 <span className="text-ink-500">
                   Page {paginated.page} of {paginated.totalPages} ({paginated.totalCount}{' '}
                   campaigns)
@@ -210,7 +222,7 @@ export default async function HomeMarketplacePage({
                       href={buildPageHref(paginated.page - 1)}
                       className="btn-secondary py-1.5 text-xs"
                     >
-                      ← Previous
+                      Previous
                     </Link>
                   ) : null}
                   {paginated.page < paginated.totalPages ? (
@@ -218,7 +230,7 @@ export default async function HomeMarketplacePage({
                       href={buildPageHref(paginated.page + 1)}
                       className="btn-secondary py-1.5 text-xs"
                     >
-                      Next →
+                      Next
                     </Link>
                   ) : null}
                 </div>

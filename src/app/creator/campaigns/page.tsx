@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Copy, Link2, Megaphone } from 'lucide-react';
@@ -49,7 +49,7 @@ export default function CreatorCampaignsPage() {
     {
       id: 'cmp-2',
       brandName: 'Tide & Table Bandra',
-      serviceTitle: 'Chef’s 5-Course Coastal Tasting',
+      serviceTitle: 'Chefâ€™s 5-Course Coastal Tasting',
       stage: 'Briefed',
       promoCode: 'TIDE10',
       trackingUrl: 'https://valueous.in/r/TIDE10',
@@ -90,7 +90,7 @@ export default function CreatorCampaignsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           10-Stage Campaign Workspace
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -107,9 +107,9 @@ export default function CreatorCampaignsPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold text-creator-800">{cmp.brandName}</p>
-                  <h2 className="text-base font-extrabold text-ink-950">{cmp.serviceTitle}</h2>
+                  <h2 className="text-base font-semibold text-ink-950">{cmp.serviceTitle}</h2>
                   <p className="mt-1 text-xs text-ink-600">
-                    Commission: <strong>{cmp.commissionRatePct}%</strong> · Earned:{' '}
+                    Commission: <strong>{cmp.commissionRatePct}%</strong> Â· Earned:{' '}
                     <strong className="text-brand-700">{formatInr(cmp.earnedPaise)}</strong>
                   </p>
                 </div>

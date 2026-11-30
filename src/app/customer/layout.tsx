@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -35,7 +35,7 @@ export default function CustomerLayout({
   ) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Customer Hub…
+        Loading Customer Hubâ€¦
       </div>
     );
   }
@@ -44,8 +44,8 @@ export default function CustomerLayout({
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-brand-200 bg-surface-customer px-5 py-3.5">
         <div>
-          <p className="text-xs font-extrabold tracking-wider text-brand-900 uppercase">
-            Customer Hub — Find · Save · Use
+          <p className="text-xs font-semibold text-brand-900 uppercase">
+            Customer Hub â€” Find Â· Save Â· Use
           </p>
         </div>
 

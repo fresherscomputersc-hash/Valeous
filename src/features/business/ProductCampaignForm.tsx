@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -176,7 +176,7 @@ export function ProductCampaignForm({
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label htmlFor="prod-price" className="label-text">
-            Product Retail Price (₹ INR)
+            Product Retail Price (â‚¹ INR)
           </label>
           <input
             id="prod-price"
@@ -225,7 +225,7 @@ export function ProductCampaignForm({
 
       {/* Commission Structure */}
       <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
-        <p className="text-sm font-extrabold text-ink-950">
+        <p className="text-sm font-semibold text-ink-950">
           How much will you pay Influencers per sale?
         </p>
 
@@ -239,7 +239,7 @@ export function ProductCampaignForm({
                 : 'border-ink-200 bg-white/60'
             }`}
           >
-            <p className="text-xs font-extrabold text-ink-950">
+            <p className="text-xs font-semibold text-ink-950">
               Percentage (%) Commission
             </p>
             <p className="mt-0.5 text-[11px] text-ink-600">
@@ -256,8 +256,8 @@ export function ProductCampaignForm({
                 : 'border-ink-200 bg-white/60'
             }`}
           >
-            <p className="text-xs font-extrabold text-ink-950">
-              Fixed ₹ Amount Per Unit Sold
+            <p className="text-xs font-semibold text-ink-950">
+              Fixed â‚¹ Amount Per Unit Sold
             </p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Influencer earns a flat rupee payout per item bought with their code.
@@ -268,7 +268,7 @@ export function ProductCampaignForm({
         {commissionType === 'PERCENTAGE' ? (
           <div>
             <label htmlFor="comm-pct" className="label-text">
-              Influencer Commission Percentage (1% – 90%)
+              Influencer Commission Percentage (1% â€“ 90%)
             </label>
             <input
               id="comm-pct"
@@ -284,7 +284,7 @@ export function ProductCampaignForm({
         ) : (
           <div>
             <label htmlFor="comm-fixed" className="label-text">
-              Fixed Influencer Payout Per Unit Sold (₹ INR)
+              Fixed Influencer Payout Per Unit Sold (â‚¹ INR)
             </label>
             <input
               id="comm-fixed"
@@ -302,9 +302,9 @@ export function ProductCampaignForm({
         <div className="rounded-xl border border-emerald-200 bg-white px-4 py-3 text-xs text-ink-800">
           <strong>Live Unit Economics Preview:</strong> Buyer pays{' '}
           <strong>{formatInr(netBuyerPaise)}</strong> ({discountNum}% off{' '}
-          {formatInr(rupeesToPaise(priceNum))}) → Influencer earns{' '}
+          {formatInr(rupeesToPaise(priceNum))}) â†’ Influencer earns{' '}
           <strong className="text-emerald-700">{formatInr(previewCommissionPaise)}</strong>{' '}
-          → Your net before COGS:{' '}
+          â†’ Your net before COGS:{' '}
           <strong>{formatInr(Math.max(0, netBuyerPaise - previewCommissionPaise))}</strong>.
         </div>
       </div>
@@ -334,7 +334,7 @@ export function ProductCampaignForm({
           minLength={15}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Describe key product benefits, target audience, and any social media guidelines…"
+          placeholder="Describe key product benefits, target audience, and any social media guidelinesâ€¦"
           className="input-field"
         />
       </div>
@@ -350,7 +350,7 @@ export function ProductCampaignForm({
       <div className="flex justify-end gap-3 border-t border-ink-100 pt-4">
         <button type="submit" disabled={saving} className="btn-primary px-6 py-3">
           {saving
-            ? 'Saving…'
+            ? 'Savingâ€¦'
             : initial
               ? 'Save Product Changes'
               : 'Publish Product Campaign'}

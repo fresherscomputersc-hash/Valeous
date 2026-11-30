@@ -1,11 +1,11 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   CheckCircle2,
   Clock,
-  Sparkles,
+  PenSquare,
   TrendingUp,
   UserCheck,
   Wallet,
@@ -121,13 +121,13 @@ export default function CreatorDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">Creator Studio Overview</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">Creator Studio Overview</h1>
           <p className="mt-1 text-xs text-ink-600">
             Track onboarding verification, publish proof-badged content, and manage campaign payouts.
           </p>
         </div>
         <Link href="/creator/studio" className="btn-primary min-h-[44px] inline-flex items-center text-xs">
-          <Sparkles className="h-4 w-4" />
+          <PenSquare className="h-4 w-4" />
           Open Content Studio
         </Link>
       </div>
@@ -136,21 +136,21 @@ export default function CreatorDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="surface-card p-4">
           <p className="text-[11px] font-semibold text-ink-500">Active Campaigns</p>
-          <p className="mt-1 text-2xl font-black text-ink-950">{stats.activeCampaigns}</p>
+          <p className="mt-1 text-2xl font-semibold text-ink-950">{stats.activeCampaigns}</p>
         </div>
         <div className="surface-card p-4">
           <p className="text-[11px] font-semibold text-ink-500">Proof-Badged Posts</p>
-          <p className="mt-1 text-2xl font-black text-creator-700">{stats.publishedPosts}</p>
+          <p className="mt-1 text-2xl font-semibold text-creator-700">{stats.publishedPosts}</p>
         </div>
         <div className="surface-card p-4">
           <p className="text-[11px] font-semibold text-ink-500">Available Earnings</p>
-          <p className="mt-1 text-2xl font-black text-brand-700">
+          <p className="mt-1 text-2xl font-semibold text-brand-700">
             {formatInr(stats.availableBalancePaise)}
           </p>
         </div>
         <div className="surface-card p-4">
           <p className="text-[11px] font-semibold text-ink-500">Pending Clearance</p>
-          <p className="mt-1 text-2xl font-black text-amber-700">
+          <p className="mt-1 text-2xl font-semibold text-amber-700">
             {formatInr(stats.pendingClearancePaise)}
           </p>
         </div>
@@ -159,7 +159,7 @@ export default function CreatorDashboardPage() {
       {/* Onboarding Tracker */}
       <section className="surface-card space-y-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <UserCheck className="h-5 w-5 text-creator-700" />
             Creator Onboarding &amp; 5,000-Follower Verification Tracker
           </h2>
@@ -224,14 +224,14 @@ export default function CreatorDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Link href="/creator/campaigns" className="surface-card p-5 transition hover:border-creator-400">
           <TrendingUp className="h-5 w-5 text-creator-700" />
-          <h3 className="mt-2 text-sm font-extrabold text-ink-950">10-Stage Campaign Workspace</h3>
+          <h3 className="mt-2 text-sm font-semibold text-ink-950">10-Stage Campaign Workspace</h3>
           <p className="mt-1 text-xs text-ink-600">
             Track briefs, draft approvals, promo codes, and attribution priority.
           </p>
         </Link>
         <Link href="/creator/earnings" className="surface-card p-5 transition hover:border-creator-400">
           <Wallet className="h-5 w-5 text-brand-700" />
-          <h3 className="mt-2 text-sm font-extrabold text-ink-950">Earnings &amp; Withdrawals</h3>
+          <h3 className="mt-2 text-sm font-semibold text-ink-950">Earnings &amp; Withdrawals</h3>
           <p className="mt-1 text-xs text-ink-600">
             Request UPI/bank withdrawals and view UTR settlement receipts.
           </p>

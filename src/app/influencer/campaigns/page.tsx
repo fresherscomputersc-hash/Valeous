@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -22,7 +22,7 @@ export default function InfluencerCampaignsPage() {
   if (!campaigns) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading your promo codes…
+        Loading your promo codesâ€¦
       </div>
     );
   }
@@ -31,7 +31,7 @@ export default function InfluencerCampaignsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">
+          <h1 className="text-2xl font-semibold text-ink-950">
             My Promo Codes &amp; Tracked Short-Links
           </h1>
           <p className="mt-1 text-xs text-ink-600">

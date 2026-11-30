@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import {
   Compass,
   MessageSquare,
   ShoppingBag,
-  Sparkles,
+  Award,
   Tag,
   User,
 } from 'lucide-react';
@@ -54,7 +54,7 @@ export default function CustomerDashboardPage() {
     return (
       <div className="mx-auto max-w-lg py-16 text-center">
         <User className="mx-auto h-10 w-10 text-brand-300" />
-        <h1 className="mt-3 text-xl font-extrabold text-ink-950">Customer Hub</h1>
+        <h1 className="mt-3 text-xl font-semibold text-ink-950">Customer Hub</h1>
         <p className="mt-1 text-xs text-ink-600">{loadError}</p>
         <Link href="/register?role=CUSTOMER" className="btn-primary mt-4 inline-flex text-xs">
           Create a customer account
@@ -64,18 +64,18 @@ export default function CustomerDashboardPage() {
   }
 
   if (!profile) {
-    return <div className="py-12 text-center text-xs text-ink-500">Loading your hub…</div>;
+    return <div className="py-12 text-center text-xs text-ink-500">Loading your hubâ€¦</div>;
   }
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-ink-950">
+          <h1 className="text-3xl font-semibold text-ink-950">
             Welcome, {profile.displayName}
           </h1>
           <p className="mt-1 text-xs text-ink-600">
-            Your VALUEOUS customer hub — find trusted offers, save what you love, use it at
+            Your VALUEOUS customer hub â€” find trusted offers, save what you love, use it at
             checkout.
           </p>
         </div>
@@ -92,7 +92,7 @@ export default function CustomerDashboardPage() {
             <Bookmark className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-xl font-extrabold text-ink-950">
+            <p className="text-xl font-semibold text-ink-950">
               {stats?.savedOffersCount ?? 0}
             </p>
             <p className="text-[11px] font-semibold text-ink-500">Saved offers</p>
@@ -103,7 +103,7 @@ export default function CustomerDashboardPage() {
             <MessageSquare className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-xl font-extrabold text-ink-950">
+            <p className="text-xl font-semibold text-ink-950">
               {stats?.openRequestsCount ?? 0}
             </p>
             <p className="text-[11px] font-semibold text-ink-500">
@@ -113,10 +113,10 @@ export default function CustomerDashboardPage() {
         </div>
         <div className="surface-card flex items-center gap-3 p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-customer text-brand-700">
-            <Sparkles className="h-5 w-5" />
+            <Award className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-xl font-extrabold text-ink-950">
+            <p className="text-xl font-semibold text-ink-950">
               {stats?.interestsCount ?? 0}
             </p>
             <p className="text-[11px] font-semibold text-ink-500">Interest tags</p>
@@ -124,7 +124,7 @@ export default function CustomerDashboardPage() {
         </div>
       </div>
 
-      {/* Find → Save → Use flow */}
+      {/* Find â†’ Save â†’ Use flow */}
       <div className="grid gap-4 md:grid-cols-3">
         <Link
           href="/customer/offers"
@@ -133,7 +133,7 @@ export default function CustomerDashboardPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-customer text-brand-700">
             <Compass className="h-5 w-5" />
           </span>
-          <h2 className="mt-3 flex items-center gap-1 text-base font-extrabold text-ink-950 group-hover:text-brand-800">
+          <h2 className="mt-3 flex items-center gap-1 text-base font-semibold text-ink-950 group-hover:text-brand-800">
             1. Find
             <ArrowRight className="h-4 w-4" />
           </h2>
@@ -149,7 +149,7 @@ export default function CustomerDashboardPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-customer text-brand-700">
             <Bookmark className="h-5 w-5" />
           </span>
-          <h2 className="mt-3 flex items-center gap-1 text-base font-extrabold text-ink-950 group-hover:text-brand-800">
+          <h2 className="mt-3 flex items-center gap-1 text-base font-semibold text-ink-950 group-hover:text-brand-800">
             2. Save
             <ArrowRight className="h-4 w-4" />
           </h2>
@@ -162,7 +162,7 @@ export default function CustomerDashboardPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-customer text-brand-700">
             <ShoppingBag className="h-5 w-5" />
           </span>
-          <h2 className="mt-3 text-base font-extrabold text-ink-950">3. Use</h2>
+          <h2 className="mt-3 text-base font-semibold text-ink-950">3. Use</h2>
           <p className="mt-1 text-xs text-ink-600">
             Redeem at checkout and track your post-purchase journey.
           </p>
@@ -178,7 +178,7 @@ export default function CustomerDashboardPage() {
       {/* Requests CTA */}
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <MessageSquare className="h-5 w-5 text-brand-600" />
             Need something specific?
           </h2>
@@ -194,7 +194,7 @@ export default function CustomerDashboardPage() {
 
       {/* Profile */}
       <div className="surface-card max-w-2xl p-6">
-        <h2 className="text-lg font-extrabold text-ink-950">Your Profile</h2>
+        <h2 className="text-lg font-semibold text-ink-950">Your Profile</h2>
         <p className="mt-1 text-xs text-ink-600">
           Keep this up to date so recommendations and local offers match your life.
         </p>

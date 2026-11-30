@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -16,7 +16,7 @@ export default function GlobalErrorBoundary({
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-red-700">
           <AlertTriangle className="h-6 w-6" />
         </div>
-        <h1 className="text-2xl font-extrabold text-ink-950">Something went wrong</h1>
+        <h1 className="text-2xl font-semibold text-ink-950">Something went wrong</h1>
         <p className="text-sm text-ink-600">
           We encountered an unexpected error while loading this view. Your saved items and active offer claims remain safe.
         </p>

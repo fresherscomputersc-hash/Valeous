@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -26,7 +26,7 @@ export default function BusinessProductsPage() {
   if (!items) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading your product campaigns…
+        Loading your product campaignsâ€¦
       </div>
     );
   }
@@ -35,7 +35,7 @@ export default function BusinessProductsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">My Product Campaigns</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">My Product Campaigns</h1>
           <p className="mt-1 text-xs text-ink-600">
             Manage retail pricing, creator commission rates, and buyer discounts.
           </p>
@@ -49,7 +49,7 @@ export default function BusinessProductsPage() {
 
       {items.length === 0 ? (
         <div className="surface-card p-8 text-center text-xs text-ink-600">
-          You haven’t listed any products yet. Click <strong>Post New Product</strong> to create your first influencer campaign.
+          You havenâ€™t listed any products yet. Click <strong>Post New Product</strong> to create your first influencer campaign.
         </div>
       ) : (
         <BusinessProductsTable items={items} />

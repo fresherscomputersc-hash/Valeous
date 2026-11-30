@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -11,7 +11,6 @@ import {
   Menu,
   PlusCircle,
   Shield,
-  Sparkles,
   Tag,
   User,
   Wallet,
@@ -57,7 +56,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
         return;
       }
       if (data.verificationPath) {
-        notify('Opening email verification confirmation…', 'info');
+        notify('Opening email verification confirmationâ€¦', 'info');
         router.push(data.verificationPath);
       } else {
         notify('Email is already verified!', 'success');
@@ -80,7 +79,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
       {demoMode ? (
         <div className="bg-ink-950 px-4 py-1.5 text-center text-xs text-ink-200">
-          <span className="font-bold text-brand-300">Live Interactive Platform</span> — Businesses post products, Creators share tracked promo codes, and Customers discover curated value.
+          <span className="font-bold text-brand-300">Live Interactive Platform</span> â€” Businesses post products, Creators share tracked promo codes, and Customers discover curated value.
         </div>
       ) : null}
 
@@ -96,7 +95,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             onClick={handleSendVerification}
             className="rounded-lg bg-amber-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-950"
           >
-            {resendingVerify ? 'Sending…' : 'Verify Email Now'}
+            {resendingVerify ? 'Sendingâ€¦' : 'Verify Email Now'}
           </button>
         </div>
       ) : null}
@@ -107,15 +106,15 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
       >
         <div className="flex items-center gap-5">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-black text-white shadow-sm">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-semibold text-white shadow-sm">
               V
             </span>
             <div>
-              <span className="block text-base font-extrabold tracking-tight text-ink-950">
+              <span className="block text-base font-semibold tracking-tight text-ink-950">
                 VALUEOUS
               </span>
               <span className="hidden text-[11px] font-medium text-ink-500 sm:block">
-                Customers × Creators × Businesses
+                Customers Ã— Creators Ã— Businesses
               </span>
             </div>
           </Link>
@@ -132,21 +131,21 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
                   href="/influencer/dashboard"
                   className={navLinkClass('/influencer/dashboard')}
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <User className="h-4 w-4" />
                   <span>Studio</span>
                 </Link>
                 <Link
                   href="/influencer/campaigns"
                   className={navLinkClass('/influencer/campaigns')}
                 >
-                  <span>My Promo Codes</span>
+                  <span>Promo codes</span>
                 </Link>
                 <Link
                   href="/influencer/earnings"
                   className={navLinkClass('/influencer/earnings')}
                 >
                   <Wallet className="h-4 w-4" />
-                  <span>
+                  <span className="tabular-nums">
                     Wallet ({formatInr(actor.influencerProfile?.availableBalancePaise ?? 0)})
                   </span>
                 </Link>
@@ -232,14 +231,22 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
               <Link
                 href="/settings/security"
                 title="Password & Active Sessions"
-                className="rounded-xl border border-ink-200 bg-white p-2 text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-700 transition-colors hover:bg-ink-50 hover:text-ink-950"
               >
                 <Lock className="h-4 w-4" />
               </Link>
 
               <div className="text-right text-xs">
-                <p className="font-bold text-ink-950">{actor.user.displayName}</p>
-                <p className="text-ink-500 uppercase">{actor.user.role}</p>
+                <p className="font-medium text-ink-950">{actor.user.displayName}</p>
+                <p className="text-ink-500">
+                  {actor.user.role === 'INFLUENCER'
+                    ? 'Creator'
+                    : actor.user.role === 'BUSINESS'
+                      ? 'Business'
+                      : actor.user.role === 'CUSTOMER'
+                        ? 'Customer'
+                        : 'Admin'}
+                </p>
               </div>
               <button
                 type="button"

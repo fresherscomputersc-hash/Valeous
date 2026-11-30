@@ -1,8 +1,8 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Check, Clock, Copy, Link2, Sparkles, Ticket } from 'lucide-react';
+import { Check, Clock, Copy, Link2, Award, Ticket } from 'lucide-react';
 import { formatInr } from '@/lib/format';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -127,7 +127,7 @@ export function EnrollProductWidget({
   if (resolvedOwns) {
     return (
       <div className="surface-card space-y-3 border-sky-200 bg-sky-50/50 p-6">
-        <p className="text-sm font-extrabold text-ink-950">You own this product listing</p>
+        <p className="text-sm font-semibold text-ink-950">You own this product listing</p>
         <p className="text-xs text-ink-600">
           Review creator enrollment applications or log promo-code sales from your Business Hub.
         </p>
@@ -146,7 +146,7 @@ export function EnrollProductWidget({
   if (!resolvedRole) {
     return (
       <div className="surface-card space-y-3 p-6">
-        <h2 className="text-lg font-extrabold text-ink-950">
+        <h2 className="text-lg font-semibold text-ink-950">
           Want to promote this product &amp; earn?
         </h2>
         <p className="text-xs leading-relaxed text-ink-600">
@@ -181,7 +181,7 @@ export function EnrollProductWidget({
     const trackedLink = `${origin}/r/${enrollment.promoCode}`;
     const caption = `Loving ${productTitle} from ${brandName}! Use my promo code ${enrollment.promoCode}${
       buyerDiscountPercent > 0 ? ` for ${buyerDiscountPercent}% OFF` : ''
-    } 👉 ${trackedLink} #ad #collab`;
+    } ðŸ‘‰ ${trackedLink} #ad #collab`;
 
     return (
       <div
@@ -189,7 +189,7 @@ export function EnrollProductWidget({
         className="space-y-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 p-6"
       >
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider text-emerald-800 uppercase">
+          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase">
             <Ticket className="h-4 w-4" />
             <span>Your Active Promo Code</span>
           </div>
@@ -199,7 +199,7 @@ export function EnrollProductWidget({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-white px-4 py-3">
           <code
             data-testid="influencer-promo-code"
-            className="font-mono text-2xl font-black tracking-wider text-ink-950"
+            className="font-mono text-2xl font-semibold text-ink-950"
           >
             {enrollment.promoCode}
           </code>
@@ -246,19 +246,19 @@ export function EnrollProductWidget({
         <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
           <div className="rounded-xl border border-emerald-100 bg-white p-2.5">
             <p className="text-ink-500">Clicks</p>
-            <p className="mt-0.5 text-base font-extrabold text-ink-950">
+            <p className="mt-0.5 text-base font-semibold text-ink-950">
               {enrollment.clicksCount ?? 0}
             </p>
           </div>
           <div className="rounded-xl border border-emerald-100 bg-white p-2.5">
             <p className="text-ink-500">Orders</p>
-            <p className="mt-0.5 text-base font-extrabold text-ink-950">
+            <p className="mt-0.5 text-base font-semibold text-ink-950">
               {enrollment.totalSalesCount}
             </p>
           </div>
           <div className="rounded-xl border border-emerald-100 bg-white p-2.5">
             <p className="text-ink-500">Earned</p>
-            <p className="mt-0.5 text-base font-extrabold text-emerald-700">
+            <p className="mt-0.5 text-base font-semibold text-emerald-700">
               {formatInr(enrollment.totalCommissionPaise)}
             </p>
           </div>
@@ -273,7 +273,7 @@ export function EnrollProductWidget({
         data-testid="pending-enrollment-card"
         className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-6"
       >
-        <div className="flex items-center gap-2 text-xs font-extrabold text-amber-900 uppercase">
+        <div className="flex items-center gap-2 text-xs font-semibold text-amber-900 uppercase">
           <Clock className="h-4 w-4" />
           <span>Enrollment Pending Business Approval</span>
         </div>
@@ -299,8 +299,8 @@ export function EnrollProductWidget({
 
   return (
     <form onSubmit={handleEnroll} className="surface-card space-y-4 p-6">
-      <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider text-brand-700 uppercase">
-        <Sparkles className="h-4 w-4" />
+      <div className="flex items-center gap-2 text-xs font-semibold text-brand-700 uppercase">
+        <Award className="h-4 w-4" />
         <span>Enroll to Promote &amp; Get Your Promo Code</span>
       </div>
 
@@ -323,7 +323,7 @@ export function EnrollProductWidget({
           maxLength={600}
           value={pitchNote}
           onChange={(e) => setPitchNote(e.target.value)}
-          placeholder="e.g., Planning an Instagram Reel + YouTube Short showing unboxing & daily usage with my audience…"
+          placeholder="e.g., Planning an Instagram Reel + YouTube Short showing unboxing & daily usage with my audienceâ€¦"
           className="input-field"
         />
       </div>
@@ -334,7 +334,7 @@ export function EnrollProductWidget({
         disabled={submitting}
         className="btn-primary w-full justify-center py-3 text-sm"
       >
-        {submitting ? 'Submitting Request…' : 'Enroll & Request Unique Promo Code'}
+        {submitting ? 'Submitting Requestâ€¦' : 'Enroll & Request Unique Promo Code'}
       </button>
     </form>
   );

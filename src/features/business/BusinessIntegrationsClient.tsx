@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Eye, EyeOff, RefreshCw, Send, Webhook } from 'lucide-react';
@@ -134,11 +134,11 @@ await fetch('${endpointUrl}', {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Automated Store Order Webhooks
         </h1>
         <p className="mt-1 text-xs text-ink-600">
-          Connect Shopify, WooCommerce, or your custom store checkout so every order using a creator’s promo code records itself automatically—zero manual entry.
+          Connect Shopify, WooCommerce, or your custom store checkout so every order using a creatorâ€™s promo code records itself automaticallyâ€”zero manual entry.
         </p>
       </div>
 
@@ -146,7 +146,7 @@ await fetch('${endpointUrl}', {
       <section className="surface-card space-y-5 p-6">
         <div className="flex items-center gap-2">
           <Webhook className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Your Brand Webhook Credentials
           </h2>
         </div>
@@ -217,7 +217,7 @@ await fetch('${endpointUrl}', {
               className="btn-secondary py-2 text-xs text-amber-800"
             >
               <RefreshCw className="h-4 w-4" />
-              <span>{rotating ? 'Rotating…' : 'Rotate Secret'}</span>
+              <span>{rotating ? 'Rotatingâ€¦' : 'Rotate Secret'}</span>
             </button>
           </div>
         </div>
@@ -225,7 +225,7 @@ await fetch('${endpointUrl}', {
 
       {/* 1-Click Live Self Test */}
       <section className="surface-card space-y-4 border-emerald-200 bg-emerald-50/40 p-6">
-        <h2 className="text-base font-extrabold text-ink-950">
+        <h2 className="text-base font-semibold text-ink-950">
           Test Live HMAC Webhook Delivery
         </h2>
         <p className="text-xs text-ink-600">
@@ -257,7 +257,7 @@ await fetch('${endpointUrl}', {
           >
             <Send className="h-4 w-4" />
             <span>
-              {testing ? 'Sending signed webhook…' : 'Send Signed Test Webhook Order'}
+              {testing ? 'Sending signed webhookâ€¦' : 'Send Signed Test Webhook Order'}
             </span>
           </button>
         </div>
@@ -266,7 +266,7 @@ await fetch('${endpointUrl}', {
       {/* Integration Snippet */}
       <section className="surface-card space-y-3 p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Node.js / Checkout Webhook Example
           </h2>
           <button

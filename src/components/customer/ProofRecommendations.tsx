@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
@@ -83,7 +83,7 @@ export function ProofRecommendations({ limit = 3 }: { limit?: number }) {
   }
 
   if (loading) {
-    return <div className="py-8 text-center text-xs text-ink-500">Finding proof-backed offers…</div>;
+    return <div className="py-8 text-center text-xs text-ink-500">Finding proof-backed offersâ€¦</div>;
   }
 
   if (offers.length === 0) {
@@ -97,7 +97,7 @@ export function ProofRecommendations({ limit = 3 }: { limit?: number }) {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-ink-950">
           <ShieldCheck className="h-5 w-5 text-emerald-600" />
           Proof-Based Recommendations
         </h2>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Bookmark, BookmarkCheck, ExternalLink, ShieldCheck, Tag, Users } from 'lucide-react';
@@ -66,7 +66,7 @@ export function OfferMatchCard({
           </div>
         )}
         {offer.buyerDiscountPercent > 0 ? (
-          <span className="absolute left-2 top-2 rounded-full bg-brand-700 px-2 py-0.5 text-[10px] font-extrabold text-white">
+          <span className="absolute left-2 top-2 rounded-full bg-brand-700 px-2 py-0.5 text-[10px] font-semibold text-white">
             {offer.buyerDiscountPercent}% OFF
           </span>
         ) : null}
@@ -89,11 +89,11 @@ export function OfferMatchCard({
         <p className="text-[10px] font-bold uppercase tracking-wide text-brand-700">
           {offer.categoryName}
         </p>
-        <h3 className="mt-1 line-clamp-2 text-sm font-extrabold text-ink-950">
+        <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-ink-950">
           {offer.title}
         </h3>
         <p className="mt-0.5 text-[11px] text-ink-500">
-          by {offer.brandName} · {offer.businessCity}
+          by {offer.brandName} Â· {offer.businessCity}
         </p>
 
         {!compact ? (
@@ -101,7 +101,7 @@ export function OfferMatchCard({
         ) : null}
 
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-base font-extrabold text-ink-950">
+          <span className="text-base font-semibold text-ink-950">
             {formatInr(offer.discountedPricePaise)}
           </span>
           {offer.buyerDiscountPercent > 0 ? (

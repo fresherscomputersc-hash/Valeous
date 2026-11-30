@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -36,7 +36,7 @@ export default function AdminPage() {
   if (!ready || !actor || actor.user.role !== 'ADMIN' || !overview) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Platform Admin Console…
+        Loading Platform Admin Consoleâ€¦
       </div>
     );
   }
@@ -46,7 +46,7 @@ export default function AdminPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-extrabold text-ink-950">
+        <h1 className="text-3xl font-semibold text-ink-950">
           Platform Admin &amp; Payout Settlement Console
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -74,7 +74,7 @@ export default function AdminPage() {
         ].map((card) => (
           <div key={card.label} className="surface-card p-4">
             <p className="text-[11px] font-semibold text-ink-500">{card.label}</p>
-            <p className="mt-1.5 text-lg font-black text-ink-950">{card.value}</p>
+            <p className="mt-1.5 text-lg font-semibold text-ink-950">{card.value}</p>
           </div>
         ))}
       </div>

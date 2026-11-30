@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ExternalLink, Sparkles, Store, Tag, Users } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Award, Store, Tag, Users } from 'lucide-react';
 import { getCurrentActor } from '@/server/auth/session';
 import { getProductDetailBySlug } from '@/server/services/marketplace.service';
 import { EnrollProductWidget } from '@/components/marketplace/EnrollProductWidget';
@@ -104,7 +104,7 @@ export default async function ProductDetailPage({
                 </span>
               </div>
 
-              <h1 className="text-2xl font-extrabold text-ink-950 sm:text-3xl">
+              <h1 className="text-2xl font-semibold text-ink-950 sm:text-3xl">
                 {product.title}
               </h1>
 
@@ -141,7 +141,7 @@ export default async function ProductDetailPage({
 
           {/* Earnings Simulator */}
           <div className="surface-card p-6">
-            <h2 className="text-base font-extrabold text-ink-950">
+            <h2 className="text-base font-semibold text-ink-950">
               How Much Can You Earn Promoting This Product?
             </h2>
             <p className="mt-1 text-xs text-ink-600">
@@ -156,7 +156,7 @@ export default async function ProductDetailPage({
                   <p className="text-xs font-semibold text-ink-500">
                     {salesCount} promo sales
                   </p>
-                  <p className="mt-1 text-lg font-black text-emerald-700">
+                  <p className="mt-1 text-lg font-semibold text-emerald-700">
                     {formatInr(product.estimatedUnitCommissionPaise * salesCount)}
                   </p>
                 </div>
@@ -168,13 +168,13 @@ export default async function ProductDetailPage({
         {/* Right: Commission Terms + Enrollment Action */}
         <div className="space-y-6 lg:col-span-5">
           <div className="surface-card space-y-4 border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-6">
-            <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider text-emerald-800 uppercase">
-              <Sparkles className="h-4 w-4" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 uppercase">
+              <Award className="h-4 w-4" />
               <span>Creator Commission Offer</span>
             </div>
 
             <div>
-              <p className="text-2xl font-black text-ink-950">{commissionHeadline}</p>
+              <p className="text-2xl font-semibold text-ink-950">{commissionHeadline}</p>
               {product.buyerDiscountPercent > 0 ? (
                 <p className="mt-2 inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900">
                   <Tag className="h-3.5 w-3.5" />

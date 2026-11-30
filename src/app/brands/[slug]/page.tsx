@@ -25,7 +25,7 @@ export default async function PublicBrandPage({
   return (
     <div className="space-y-8">
       <section className="surface-card p-6 sm:p-8">
-        <h1 className="text-3xl font-extrabold text-ink-950">{data.brand.brandName}</h1>
+        <h1 className="text-3xl font-semibold text-ink-950">{data.brand.brandName}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-ink-600">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5" />
@@ -49,7 +49,7 @@ export default async function PublicBrandPage({
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-extrabold text-ink-950">
+        <h2 className="text-xl font-semibold text-ink-950">
           Active Influencer Campaigns ({data.products.length})
         </h2>
         {data.products.length === 0 ? (

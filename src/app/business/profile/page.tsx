@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import { BusinessProfileEditor } from '@/features/business/BusinessProfileEditor';
@@ -29,7 +29,7 @@ export default function BusinessProfilePage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading brand profile…
+        Loading brand profileâ€¦
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function BusinessProfilePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">Brand Profile &amp; GSTIN</h1>
+        <h1 className="text-2xl font-semibold text-ink-950">Brand Profile &amp; GSTIN</h1>
         <p className="mt-1 text-xs text-ink-600">
           Public storefront URL: <span className="font-mono">/brands/{data.profile.slug}</span>
         </p>

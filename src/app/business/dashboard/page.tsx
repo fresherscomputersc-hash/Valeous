@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -53,7 +53,7 @@ export default function BusinessDashboardPage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading business metrics…
+        Loading business metricsâ€¦
       </div>
     );
   }
@@ -65,11 +65,11 @@ export default function BusinessDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-ink-950">
+          <h1 className="text-3xl font-semibold text-ink-950">
             {actor.businessProfile.brandName}
           </h1>
           <p className="mt-1 text-xs text-ink-600">
-            Post products, approve influencers to issue promo codes, fund your campaign wallet, and sync store orders.
+            Post products, approve creators to issue promo codes, fund your campaign wallet, and sync store orders.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function BusinessDashboardPage() {
             }`}
           >
             <p className="text-[11px] font-semibold text-ink-500">{card.label}</p>
-            <p className="mt-1.5 text-lg font-black text-ink-950">{card.value}</p>
+            <p className="mt-1.5 text-lg font-semibold text-ink-950">{card.value}</p>
           </Link>
         ))}
       </div>
@@ -142,7 +142,7 @@ export default function BusinessDashboardPage() {
           <div className="flex items-center gap-3">
             <Users className="h-5 w-5 text-amber-700" />
             <div className="text-xs">
-              <p className="font-extrabold text-ink-950">
+              <p className="font-semibold text-ink-950">
                 {pendingCount} influencer(s) waiting for promo code approval!
               </p>
               <p className="text-ink-600">
@@ -162,12 +162,12 @@ export default function BusinessDashboardPage() {
       {/* Recent Sales */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-ink-950">Recent Promo-Code Sales</h2>
+          <h2 className="text-lg font-semibold text-ink-950">Recent Promo-Code Sales</h2>
           <Link
             href="/business/sales"
             className="text-xs font-bold text-brand-700 hover:underline"
           >
-            Log new sale / Bulk CSV / Refunds →
+            Log new sale / Bulk CSV / Refunds â†’
           </Link>
         </div>
 
@@ -178,7 +178,7 @@ export default function BusinessDashboardPage() {
         ) : (
           <div className="surface-card overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+              <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Promo Code</th>
@@ -199,9 +199,9 @@ export default function BusinessDashboardPage() {
                     <td className="px-4 py-3 text-ink-800">@{s.influencerHandle}</td>
                     <td className="px-4 py-3 font-medium text-ink-900">{s.productTitle}</td>
                     <td className="px-4 py-3 font-semibold text-ink-900">
-                      {s.quantity}u • {formatInr(s.grossAmountPaise)}
+                      {s.quantity}u â€¢ {formatInr(s.grossAmountPaise)}
                     </td>
-                    <td className="px-4 py-3 font-extrabold text-emerald-700">
+                    <td className="px-4 py-3 font-semibold text-emerald-700">
                       {formatInr(s.commissionAmountPaise)}
                     </td>
                     <td className="px-4 py-3">

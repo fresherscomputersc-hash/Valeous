@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Tag, Users } from 'lucide-react';
+import { ArrowRight, Tag, Users } from 'lucide-react';
 import { formatInr } from '@/lib/format';
 
 export interface ProductCardItem {
@@ -29,7 +29,7 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
       : `${item.commissionPercent}% commission (~${formatInr(item.estimatedUnitCommissionPaise)}/sale)`;
 
   return (
-    <article className="surface-card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="surface-card group flex flex-col overflow-hidden transition-colors duration-150 hover:border-ink-300">
       <Link
         href={`/products/${item.slug}`}
         className="relative block aspect-[16/10] w-full overflow-hidden bg-ink-100"
@@ -39,20 +39,20 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
           <img
             src={item.imageUrl}
             alt={item.imageAlt || item.title}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs font-semibold text-ink-400">
-            Product Campaign
+          <div className="flex h-full items-center justify-center text-xs font-medium text-ink-400">
+            Product campaign
           </div>
         )}
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-ink-900 shadow-sm">
+          <span className="rounded-full border border-ink-200 bg-white/95 px-2.5 py-1 text-xs font-medium text-ink-900">
             {item.categoryName}
           </span>
           {item.buyerDiscountPercent > 0 ? (
-            <span className="rounded-full bg-ink-950/90 px-2.5 py-1 text-[11px] font-bold text-amber-300 shadow-sm">
-              Buyers get {item.buyerDiscountPercent}% OFF
+            <span className="rounded-full bg-business-600 px-2.5 py-1 text-xs font-medium text-white tabular-nums">
+              {item.buyerDiscountPercent}% buyer discount
             </span>
           ) : null}
         </div>
@@ -62,14 +62,14 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
         <div className="flex items-center justify-between gap-2 text-xs text-ink-500">
           <Link
             href={`/brands/${item.businessSlug}`}
-            className="font-bold text-ink-700 hover:text-brand-700 hover:underline"
+            className="font-medium text-ink-700 transition-colors hover:text-brand-600"
           >
             {item.brandName}
           </Link>
-          <span>Retail: {formatInr(item.retailPricePaise)}</span>
+          <span className="tabular-nums">Retail {formatInr(item.retailPricePaise)}</span>
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 text-lg font-extrabold text-ink-950 group-hover:text-brand-700">
+        <h3 className="mt-1.5 line-clamp-2 text-base font-semibold tracking-tight text-ink-950 transition-colors group-hover:text-brand-600">
           <Link href={`/products/${item.slug}`}>{item.title}</Link>
         </h3>
 
@@ -77,17 +77,16 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
           {item.description}
         </p>
 
-        {/* Highlighted Influencer Commission Box */}
-        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-emerald-800 uppercase">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Influencer Payout</span>
-          </div>
-          <p className="mt-0.5 text-sm font-extrabold text-emerald-950">{commissionLabel}</p>
+        {/* Creator Commission Summary */}
+        <div className="mt-4 rounded-lg border border-creator-200 bg-surface-creator px-3.5 py-2.5">
+          <p className="text-xs font-medium text-creator-800">Creator payout</p>
+          <p className="mt-0.5 text-sm font-semibold text-creator-950 tabular-nums">
+            {commissionLabel}
+          </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-ink-100 pt-3 text-xs">
-          <span className="inline-flex items-center gap-1 text-ink-500">
+        <div className="mt-4 flex items-center justify-between border-t border-ink-200/70 pt-3 text-xs">
+          <span className="inline-flex items-center gap-1.5 text-ink-500 tabular-nums">
             {typeof item.activeInfluencersCount === 'number' ? (
               <>
                 <Users className="h-3.5 w-3.5" />
@@ -106,9 +105,9 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
 
           <Link
             href={`/products/${item.slug}`}
-            className="inline-flex items-center gap-1 font-bold text-brand-700 hover:text-brand-800"
+            className="inline-flex items-center gap-1 font-medium text-brand-600 transition-colors hover:text-brand-700"
           >
-            <span>Enroll &amp; Earn</span>
+            <span>Enroll &amp; earn</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

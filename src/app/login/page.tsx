@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -11,7 +11,7 @@ const DEMO_ACCOUNTS = [
   {
     id: 'demo-biz-glow',
     label: 'Business: VedaGlow Botanicals',
-    sub: 'Manage products, ₹24,228 wallet, webhooks & log GLOW-ANANYA sales',
+    sub: 'Manage products, â‚¹24,228 wallet, webhooks & log GLOW-ANANYA sales',
     email: 'business.glow@demo.local',
   },
   {
@@ -23,19 +23,19 @@ const DEMO_ACCOUNTS = [
   {
     id: 'demo-creator-ananya',
     label: 'Creator: Ananya (@ananya)',
-    sub: 'Copy GLOW-ANANYA code + /r/GLOW-ANANYA link & ₹701.40 UPI wallet',
+    sub: 'Copy GLOW-ANANYA code + /r/GLOW-ANANYA link & â‚¹701.40 UPI wallet',
     email: 'influencer.ananya@demo.local',
   },
   {
     id: 'demo-creator-kabir',
     label: 'Creator: Kabir (@kabir)',
-    sub: 'View BREW-KABIR analytics, ledger & pending ₹500 UPI payout',
+    sub: 'View BREW-KABIR analytics, ledger & pending â‚¹500 UPI payout',
     email: 'influencer.kabir@demo.local',
   },
   {
     id: 'demo-customer',
     label: 'Customer: Priya Sharma',
-    sub: 'Explore the Customer Hub — Find, Save & Use curated offers',
+    sub: 'Explore the Customer Hub â€” Find, Save & Use curated offers',
     email: 'customer@demo.local',
   },
   {
@@ -215,7 +215,7 @@ function LoginFormInner() {
         setError(data?.error?.message || 'Invalid or expired OTP');
         return;
       }
-      notify('Phone verified successfully! Signing you in…', 'success');
+      notify('Phone verified successfully! Signing you inâ€¦', 'success');
       // If an existing session token is returned, establish it; otherwise redirect to role home
       if (data.sessionToken) {
         await establishSession(data.sessionToken);
@@ -233,7 +233,9 @@ function LoginFormInner() {
   return (
     <div className="mx-auto grid max-w-4xl gap-8 py-6 md:grid-cols-12">
       <div className="surface-card p-6 sm:p-8 md:col-span-6">
-        <h1 className="text-2xl font-extrabold text-ink-950">Sign in to VALUEOUS</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink-950">
+          Sign in to VALUEOUS
+        </h1>
         <p className="mt-1 text-xs text-ink-600">
           Access your Customer Hub, Business Hub, Creator Studio &amp; Wallet, or Admin Console.
         </p>
@@ -246,9 +248,9 @@ function LoginFormInner() {
               setActiveTab('password');
               setError(null);
             }}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-xs font-bold transition ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-xs font-medium transition-colors ${
               activeTab === 'password'
-                ? 'bg-white text-ink-950 shadow-sm'
+                ? 'bg-white text-ink-950'
                 : 'text-ink-600 hover:text-ink-950'
             }`}
           >
@@ -261,9 +263,9 @@ function LoginFormInner() {
               setActiveTab('otp');
               setError(null);
             }}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-xs font-bold transition ${
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg text-xs font-medium transition-colors ${
               activeTab === 'otp'
-                ? 'bg-white text-ink-950 shadow-sm'
+                ? 'bg-white text-ink-950'
                 : 'text-ink-600 hover:text-ink-950'
             }`}
           >
@@ -276,24 +278,24 @@ function LoginFormInner() {
         {isLockedOut ? (
           <div
             role="alert"
-            className="mt-4 space-y-3 rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-xs text-red-950 shadow-sm"
+            className="mt-4 space-y-3 rounded-xl border border-red-200 bg-surface-warning p-4 text-xs text-red-950"
           >
             <div className="flex items-start gap-2.5">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
               <div>
-                <p className="font-extrabold text-red-950">Account Temporarily Locked</p>
+                <p className="font-semibold text-red-950">Account temporarily locked</p>
                 <p className="mt-0.5 text-red-800 leading-relaxed">
-                  Too many consecutive failed login attempts. To protect your security, password login is disabled for 15 minutes.
+                  Too many consecutive failed login attempts. Password login is disabled for 15 minutes.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-white/80 p-2.5 text-xs font-bold text-red-900">
+            <div className="flex items-center justify-between rounded-lg bg-white p-2.5 text-xs font-medium text-red-900">
               <span className="flex items-center gap-1.5">
                 <Clock className="h-4 w-4 text-red-600" />
-                <span>Unlocks in:</span>
+                <span>Unlocks in</span>
               </span>
-              <span className="font-mono text-sm">{formatTime(lockoutRemainingSec)}</span>
+              <span className="font-mono text-sm tabular-nums">{formatTime(lockoutRemainingSec)}</span>
             </div>
 
             <div className="flex flex-wrap gap-2 pt-1">
@@ -305,11 +307,11 @@ function LoginFormInner() {
                 }}
                 className="btn-primary min-h-[44px] w-full text-xs"
               >
-                Sign in with Phone OTP instead →
+                Sign in with Phone OTP instead
               </button>
               <Link
                 href="/contact"
-                className="w-full text-center text-[11px] font-semibold text-red-700 hover:underline"
+                className="w-full text-center text-xs font-medium text-red-700 hover:underline"
               >
                 Need help? Contact Platform Security
               </Link>
@@ -379,7 +381,7 @@ function LoginFormInner() {
               disabled={isLockedOut || isBusy}
               className="btn-primary min-h-[44px] w-full py-2.5"
             >
-              {loadingEmail === email && isBusy ? 'Signing in…' : 'Sign in'}
+              {loadingEmail === email && isBusy ? 'Signing inâ€¦' : 'Sign in'}
             </button>
           </form>
         ) : (
@@ -413,7 +415,7 @@ function LoginFormInner() {
                   disabled={otpLoading}
                   className="btn-primary min-h-[44px] w-full"
                 >
-                  {otpLoading ? 'Sending OTP…' : 'Send 6-Digit OTP'}
+                  {otpLoading ? 'Sending OTPâ€¦' : 'Send 6-Digit OTP'}
                 </button>
               </form>
             ) : (
@@ -440,12 +442,12 @@ function LoginFormInner() {
                     autoFocus
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                    placeholder="••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
                     className="input-field min-h-[44px] text-center font-mono text-xl tracking-widest"
                   />
                   {otpDevCode ? (
                     <div className="mt-2 rounded-lg border border-brand-200 bg-brand-50 p-2 text-center text-xs font-semibold text-brand-900">
-                      [Dev Mode OTP]: <span className="font-mono font-black">{otpDevCode}</span>
+                      [Dev Mode OTP]: <span className="font-mono font-semibold">{otpDevCode}</span>
                     </div>
                   ) : null}
                 </div>
@@ -455,11 +457,11 @@ function LoginFormInner() {
                   disabled={otpLoading || otpCode.length !== 6}
                   className="btn-primary min-h-[44px] w-full"
                 >
-                  {otpLoading ? 'Verifying OTP…' : 'Verify OTP & Continue'}
+                  {otpLoading ? 'Verifying OTPâ€¦' : 'Verify OTP & Continue'}
                 </button>
 
                 <div className="flex items-center justify-between pt-1 text-xs">
-                  <span className="text-ink-500">Didn’t receive code?</span>
+                  <span className="text-ink-500">Didnâ€™t receive code?</span>
                   <button
                     type="button"
                     disabled={resendCooldown > 0 || otpLoading}
@@ -485,12 +487,12 @@ function LoginFormInner() {
       </div>
 
       {/* 1-Click Demo Switcher */}
-      <div className="surface-card space-y-3 border-brand-200 bg-brand-50/40 p-6 md:col-span-6">
-        <p className="text-xs font-extrabold tracking-wider text-brand-800 uppercase">
-          1-Click Demo Accounts (Password: DemoPass123!)
+      <div className="surface-card space-y-3 border-brand-200 bg-surface-customer/50 p-6 md:col-span-6">
+        <p className="text-xs font-semibold text-brand-800">
+          1-Click demo accounts (Password: DemoPass123!)
         </p>
         <p className="text-xs text-ink-600">
-          Click any account below to test the full Business ↔ Creator workflow immediately:
+          Select an account below to test the Business, Creator, Customer, or Admin workflow.
         </p>
 
         <div className="space-y-2 pt-1">
@@ -501,17 +503,17 @@ function LoginFormInner() {
               data-testid={acc.id}
               disabled={isBusy}
               onClick={() => void doLogin(acc.email, 'DemoPass123!')}
-              className="min-h-[44px] w-full rounded-xl border border-ink-200 bg-white p-3 text-left transition hover:border-brand-400 hover:shadow-sm disabled:opacity-60"
+              className="min-h-[44px] w-full rounded-lg border border-ink-200 bg-white p-3 text-left transition-colors hover:border-brand-400 disabled:opacity-60"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-extrabold text-ink-950">{acc.label}</p>
+                <p className="text-xs font-semibold text-ink-950">{acc.label}</p>
                 {loadingEmail === acc.email ? (
-                  <span className="text-[11px] font-bold text-brand-700">
-                    Signing in…
+                  <span className="text-xs font-medium text-brand-600">
+                    Signing inâ€¦
                   </span>
                 ) : null}
               </div>
-              <p className="mt-0.5 text-[11px] text-ink-600">{acc.sub}</p>
+              <p className="mt-0.5 text-xs text-ink-600">{acc.sub}</p>
             </button>
           ))}
         </div>

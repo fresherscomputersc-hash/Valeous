@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -93,7 +93,7 @@ export function CustomerRequestsList() {
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 p-5">
         <div>
-          <h1 className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
+          <h1 className="flex items-center gap-2 text-lg font-semibold text-ink-950">
             <MessageSquare className="h-5 w-5 text-brand-600" />
             Need-to-Offer Requests &amp; Matched Inbox
           </h1>
@@ -114,7 +114,7 @@ export function CustomerRequestsList() {
 
       {showForm ? (
         <div className="surface-card p-5">
-          <h2 className="text-sm font-extrabold text-ink-950">Send a request</h2>
+          <h2 className="text-sm font-semibold text-ink-950">Send a request</h2>
           <p className="mt-1 text-xs text-ink-600">
             Describe the service or offer you are looking for.
           </p>
@@ -139,7 +139,7 @@ export function CustomerRequestsList() {
           <MessageSquare className="mx-auto h-8 w-8 text-brand-300" />
           <p className="mt-2 text-sm font-bold text-ink-950">No requests yet</p>
           <p className="mt-1 text-xs text-ink-600">
-            Start with a request — we will match it to relevant offers.
+            Start with a request â€” we will match it to relevant offers.
           </p>
         </div>
       ) : (
@@ -154,10 +154,10 @@ export function CustomerRequestsList() {
                   <p className="mt-0.5 text-[11px] text-ink-500">
                     <Clock className="mr-1 inline h-3 w-3" />
                     {formatShortDate(req.createdAt)}
-                    {req.budgetRupees ? ` · Budget ₹${req.budgetRupees}` : ''}
+                    {req.budgetRupees ? ` Â· Budget â‚¹${req.budgetRupees}` : ''}
                   </p>
                 </div>
-                <span className="rounded-full bg-surface-customer px-2.5 py-1 text-[10px] font-extrabold text-brand-800">
+                <span className="rounded-full bg-surface-customer px-2.5 py-1 text-[10px] font-semibold text-brand-800">
                   {req.status}
                 </span>
               </div>
@@ -182,7 +182,7 @@ export function CustomerRequestsList() {
       {/* Side-by-Side Offer Comparison Inbox */}
       <section className="surface-card space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <Scale className="h-5 w-5 text-brand-600" />
             Compare Matched Responses
           </h2>
@@ -203,9 +203,9 @@ export function CustomerRequestsList() {
                   <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
                     {resp.discountLabel}
                   </span>
-                  <h3 className="text-sm font-extrabold text-ink-950">{resp.offerTitle}</h3>
+                  <h3 className="text-sm font-semibold text-ink-950">{resp.offerTitle}</h3>
                   <p className="font-semibold text-ink-600">{resp.providerName}</p>
-                  <p className="text-lg font-black text-brand-700">
+                  <p className="text-lg font-semibold text-brand-700">
                     {formatInr(resp.pricePaise)}
                   </p>
                   <p className="text-ink-700">

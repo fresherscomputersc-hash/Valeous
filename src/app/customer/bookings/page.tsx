@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -17,7 +17,7 @@ const SAMPLE_BOOKINGS = [
   },
   {
     id: 'bkg-pending-002',
-    serviceTitle: 'Chef’s 5-Course Coastal Tasting Experience',
+    serviceTitle: 'Chefâ€™s 5-Course Coastal Tasting Experience',
     providerName: 'Tide & Table Bandra',
     slot: 'Tomorrow, 07:30 PM IST',
     amountPaise: 320000,
@@ -30,7 +30,7 @@ export default function CustomerBookingsListPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">My Bookings &amp; QR Passes</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">My Bookings &amp; QR Passes</h1>
           <p className="mt-1 text-xs text-ink-600">
             View booking statuses, single-use check-in QR passes, and refund requests.
           </p>
@@ -45,7 +45,7 @@ export default function CustomerBookingsListPage() {
           <div key={b.id} className="surface-card flex flex-col justify-between space-y-3 p-5">
             <div className="space-y-2">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="text-base font-extrabold text-ink-950">{b.serviceTitle}</h2>
+                <h2 className="text-base font-semibold text-ink-950">{b.serviceTitle}</h2>
                 <StatusBadge status={b.state.toUpperCase().replace(/\s+/g, '_')} />
               </div>
               <p className="text-xs text-ink-600">{b.providerName}</p>
@@ -53,7 +53,7 @@ export default function CustomerBookingsListPage() {
                 <Calendar className="h-3.5 w-3.5 text-brand-600" />
                 {b.slot}
               </p>
-              <p className="text-sm font-extrabold text-brand-700">{formatInr(b.amountPaise)}</p>
+              <p className="text-sm font-semibold text-brand-700">{formatInr(b.amountPaise)}</p>
             </div>
 
             <Link

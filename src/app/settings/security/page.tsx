@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -266,12 +266,12 @@ export default function SecuritySettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Account Security &amp; Authentication
         </h1>
         <p className="mt-1 text-xs text-ink-600">
           Signed in as <span className="font-bold text-ink-900">{actor.user.email}</span>{' '}
-          ({actor.user.emailVerified ? 'Verified Email' : 'Unverified Email'}) • Role:{' '}
+          ({actor.user.emailVerified ? 'Verified Email' : 'Unverified Email'}) â€¢ Role:{' '}
           <span className="font-semibold">{actor.user.role}</span>
         </p>
       </div>
@@ -282,7 +282,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2.5">
             <Smartphone className="h-5 w-5 text-brand-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Two-Factor Authentication (TOTP MFA)
               </h2>
               <p className="text-xs text-ink-600">
@@ -325,7 +325,7 @@ export default function SecuritySettingsPage() {
           </div>
         ) : (
           <div className="mt-5 space-y-4 rounded-2xl border border-brand-200 bg-brand-50/50 p-5 text-xs">
-            <p className="font-extrabold text-ink-950">
+            <p className="font-semibold text-ink-950">
               Step 1: Add to your Authenticator App
             </p>
             <p className="text-ink-600">
@@ -363,7 +363,7 @@ export default function SecuritySettingsPage() {
             ) : null}
 
             <form onSubmit={handleVerifyTotpMfa} className="space-y-3 pt-2">
-              <p className="font-extrabold text-ink-950">
+              <p className="font-semibold text-ink-950">
                 Step 2: Enter 6-digit Authenticator Code to confirm
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -374,7 +374,7 @@ export default function SecuritySettingsPage() {
                   required
                   value={totpToken}
                   onChange={(e) => setTotpToken(e.target.value.replace(/\D/g, ''))}
-                  placeholder="••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
                   className="input-field min-h-[44px] w-48 text-center font-mono text-lg font-bold tracking-widest"
                 />
                 <button
@@ -382,7 +382,7 @@ export default function SecuritySettingsPage() {
                   disabled={verifyingMfa || totpToken.length !== 6}
                   className="btn-primary min-h-[44px] text-xs"
                 >
-                  {verifyingMfa ? 'Verifying code…' : 'Verify & Activate MFA'}
+                  {verifyingMfa ? 'Verifying codeâ€¦' : 'Verify & Activate MFA'}
                 </button>
                 <button
                   type="button"
@@ -403,7 +403,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2.5">
             <Phone className="h-5 w-5 text-brand-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Phone Number &amp; OTP Verification
               </h2>
               <p className="text-xs text-ink-600">
@@ -451,7 +451,7 @@ export default function SecuritySettingsPage() {
                   disabled={requestingOtp}
                   className="btn-primary min-h-[44px] shrink-0 text-xs"
                 >
-                  {requestingOtp ? 'Sending…' : 'Send OTP'}
+                  {requestingOtp ? 'Sendingâ€¦' : 'Send OTP'}
                 </button>
               </div>
             </div>
@@ -463,7 +463,7 @@ export default function SecuritySettingsPage() {
             </p>
             {otpDevCode ? (
               <div className="rounded-lg border border-brand-200 bg-brand-50 p-2 text-xs font-semibold text-brand-900 max-w-sm">
-                [Dev Mode OTP Code]: <span className="font-mono font-black">{otpDevCode}</span>
+                [Dev Mode OTP Code]: <span className="font-mono font-semibold">{otpDevCode}</span>
               </div>
             ) : null}
             <div className="flex flex-wrap items-center gap-2">
@@ -474,7 +474,7 @@ export default function SecuritySettingsPage() {
                 required
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                placeholder="••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢"
                 className="input-field min-h-[44px] w-44 text-center font-mono text-lg font-bold tracking-widest"
               />
               <button
@@ -482,7 +482,7 @@ export default function SecuritySettingsPage() {
                 disabled={verifyingOtp || otpCode.length !== 6}
                 className="btn-primary min-h-[44px] text-xs"
               >
-                {verifyingOtp ? 'Verifying…' : 'Confirm Code'}
+                {verifyingOtp ? 'Verifyingâ€¦' : 'Confirm Code'}
               </button>
               <button
                 type="button"
@@ -500,7 +500,7 @@ export default function SecuritySettingsPage() {
       <div className="surface-card p-6">
         <div className="flex items-center gap-2">
           <KeyRound className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">Change Password</h2>
+          <h2 className="text-base font-semibold text-ink-950">Change Password</h2>
         </div>
         <p className="mt-1 text-xs text-ink-600">
           Updating your password automatically signs out any other logged-in browsers.
@@ -540,7 +540,7 @@ export default function SecuritySettingsPage() {
               disabled={changingPwd}
               className="btn-primary min-h-[44px] text-xs"
             >
-              {changingPwd ? 'Updating password…' : 'Update Password'}
+              {changingPwd ? 'Updating passwordâ€¦' : 'Update Password'}
             </button>
           </div>
         </form>
@@ -552,7 +552,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Active Browser Sessions ({sessions.length})
               </h2>
               <p className="text-xs text-ink-600">
@@ -569,7 +569,7 @@ export default function SecuritySettingsPage() {
               className="btn-secondary min-h-[44px] text-xs text-red-700"
             >
               <Trash2 className="h-3.5 w-3.5" />
-              <span>{revoking ? 'Revoking…' : 'Sign out all other devices'}</span>
+              <span>{revoking ? 'Revokingâ€¦' : 'Sign out all other devices'}</span>
             </button>
           ) : null}
         </div>
@@ -591,7 +591,7 @@ export default function SecuritySettingsPage() {
                   <div>
                     <p className="font-bold text-ink-950 line-clamp-1">{s.userAgent}</p>
                     <p className="mt-0.5 text-[11px] text-ink-500">
-                      IP: {s.ipAddress} · Signed in {formatShortDate(s.createdAt)}
+                      IP: {s.ipAddress} Â· Signed in {formatShortDate(s.createdAt)}
                     </p>
                   </div>
                 </div>
