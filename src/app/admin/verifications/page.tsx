@@ -106,7 +106,7 @@ export default function AdminVerificationsPage() {
                   </span>
                   <h2 className="mt-1 text-base font-semibold text-ink-950">{item.name}</h2>
                   <p className="text-xs text-ink-600">
-                    Contact: <span className="font-mono">{item.maskedContact}</span> Â· Submitted{' '}
+                    Contact: <span className="font-mono">{item.maskedContact}</span> · Submitted{' '}
                     {item.submittedAt}
                   </p>
                   {item.followerCount && (

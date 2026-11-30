@@ -69,7 +69,7 @@ function BusinessEnrollmentsInner() {
 
       {!items ? (
         <div className="py-12 text-center text-xs text-ink-500">
-          Loading creator enrollmentsâ€¦
+          Loading creator enrollments…
         </div>
       ) : items.length === 0 ? (
         <div className="surface-card p-8 text-center text-xs text-ink-600">
@@ -84,7 +84,7 @@ function BusinessEnrollmentsInner() {
 
 export default function BusinessEnrollmentsPage() {
   return (
-    <Suspense fallback={<div className="py-12 text-center text-xs">Loadingâ€¦</div>}>
+    <Suspense fallback={<div className="py-12 text-center text-xs">Loading…</div>}>
       <BusinessEnrollmentsInner />
     </Suspense>
   );

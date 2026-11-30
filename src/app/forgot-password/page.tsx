@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-              {loading ? 'Sending recovery linkâ€¦' : 'Send recovery link'}
+              {loading ? 'Sending recovery link…' : 'Send recovery link'}
             </button>
 
             <div className="text-center">

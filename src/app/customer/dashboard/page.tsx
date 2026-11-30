@@ -64,7 +64,7 @@ export default function CustomerDashboardPage() {
   }
 
   if (!profile) {
-    return <div className="py-12 text-center text-xs text-ink-500">Loading your hubâ€¦</div>;
+    return <div className="py-12 text-center text-xs text-ink-500">Loading your hub…</div>;
   }
 
   return (
@@ -75,7 +75,7 @@ export default function CustomerDashboardPage() {
             Welcome, {profile.displayName}
           </h1>
           <p className="mt-1 text-xs text-ink-600">
-            Your VALUEOUS customer hub â€” find trusted offers, save what you love, use it at
+            Your VALUEOUS customer hub — find trusted offers, save what you love, use it at
             checkout.
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function CustomerDashboardPage() {
         </div>
       </div>
 
-      {/* Find â†’ Save â†’ Use flow */}
+      {/* Find → Save → Use flow */}
       <div className="grid gap-4 md:grid-cols-3">
         <Link
           href="/customer/offers"

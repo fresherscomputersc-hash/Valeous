@@ -11,19 +11,35 @@
     background-color: #ffffff;
     color: #0a2540;
     -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
 
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: #ffffff;
+    background-color: #f7f8fa;
     color: #0a2540;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   *:focus-visible {
     outline: 2px solid #2B68C4;
     outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 

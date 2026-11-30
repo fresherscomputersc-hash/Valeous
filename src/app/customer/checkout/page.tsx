@@ -32,7 +32,7 @@ function CheckoutContent() {
   const serviceId = searchParams.get('serviceId') || 'svc-wellness-01';
   const slotId = searchParams.get('slotId') || 'slot-default';
   const dateParam = searchParams.get('date') || new Date().toISOString().slice(0, 10);
-  const slotLabel = searchParams.get('slotLabel') || '10:00 AM â€“ 11:00 AM IST';
+  const slotLabel = searchParams.get('slotLabel') || '10:00 AM – 11:00 AM IST';
   const serviceTitle =
     searchParams.get('title') || 'Ayurvedic Deep Tissue & Recovery Session (60 min)';
   const pricePaise = Number(searchParams.get('pricePaise') || 249900);
@@ -143,14 +143,14 @@ function CheckoutContent() {
         message: 'Mock payment declined by issuer (4000 0000 0000 0002). Please retry.',
         correlationId: `pay-err-${Date.now()}`,
       });
-      notify('Payment failed â€” you can retry while your hold is active', 'error');
+      notify('Payment failed — you can retry while your hold is active', 'error');
       return;
     }
 
-    // Never confirm booking directly from browser redirect â€” only webhook confirms
+    // Never confirm booking directly from browser redirect — only webhook confirms
     setPhase('AWAITING_WEBHOOK');
     setSubmittingPayment(false);
-    notify('Payment submitted. Awaiting webhook confirmationâ€¦', 'info');
+    notify('Payment submitted. Awaiting webhook confirmation…', 'info');
   }
 
   if (phase === 'HOLDING') {
@@ -223,7 +223,7 @@ function CheckoutContent() {
       <div className="surface-card mx-auto max-w-xl space-y-4 border-brand-200 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand-600" />
         <h1 className="text-xl font-semibold text-ink-950">
-          Payment Submitted â€” Awaiting Confirmation
+          Payment Submitted — Awaiting Confirmation
         </h1>
         <p className="text-xs text-ink-600">
           Your payment is being verified via signed webhook. Bookings are never confirmed from
@@ -270,7 +270,7 @@ function CheckoutContent() {
       >
         <span className="flex items-center gap-2">
           <Clock className="h-4 w-4" />
-          Slot held for you Â· Complete payment before timer expires
+          Slot held for you · Complete payment before timer expires
         </span>
         <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-semibold">
           {mm}:{ss}
@@ -296,16 +296,16 @@ function CheckoutContent() {
           <div className="space-y-1 text-xs">
             <p className="font-bold text-ink-900">{serviceTitle}</p>
             <p className="text-ink-600">
-              {dateParam} Â· {slotLabel}
+              {dateParam} · {slotLabel}
             </p>
             <p className="font-mono text-[11px] text-ink-500">Hold ID: {reservationId}</p>
           </div>
 
           <div className="border-t border-ink-100 pt-3 text-xs space-y-1">
             <p className="font-bold text-ink-900">Inclusions:</p>
-            <p className="text-ink-600">â€¢ Full scheduled session &amp; verified QR pass</p>
+            <p className="text-ink-600">• Full scheduled session &amp; verified QR pass</p>
             <p className="font-bold text-ink-900 pt-1">Exclusions:</p>
-            <p className="text-ink-600">â€¢ Travel &amp; optional on-site upgrades</p>
+            <p className="text-ink-600">• Travel &amp; optional on-site upgrades</p>
           </div>
 
           <div className="rounded-lg bg-ink-50 p-3 text-[11px] text-ink-700">
@@ -345,14 +345,14 @@ function CheckoutContent() {
               onClick={() => setCardNumber('4111 1111 1111 1111')}
               className="btn-secondary min-h-[44px] text-xs"
             >
-              Use Success Card (4111â€¦)
+              Use Success Card (4111…)
             </button>
             <button
               type="button"
               onClick={() => setCardNumber('4000 0000 0000 0002')}
               className="btn-secondary min-h-[44px] text-xs"
             >
-              Simulate Decline (4000â€¦0002)
+              Simulate Decline (4000…0002)
             </button>
           </div>
 
@@ -375,9 +375,9 @@ function CheckoutContent() {
             className="btn-primary min-h-[48px] w-full text-sm font-semibold"
           >
             {submittingPayment
-              ? 'Processingâ€¦'
+              ? 'Processing…'
               : phase === 'PAYMENT_FAILED'
-                ? `Retry Payment â€” ${formatInr(pricePaise)}`
+                ? `Retry Payment — ${formatInr(pricePaise)}`
                 : `Pay ${formatInr(pricePaise)}`}
           </button>
         </form>

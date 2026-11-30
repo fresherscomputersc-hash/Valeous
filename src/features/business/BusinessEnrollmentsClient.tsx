@@ -121,7 +121,7 @@ export function BusinessEnrollmentsClient({
                   <UserCheck className="h-4 w-4 text-brand-600" />
                 </Link>
                 <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-semibold text-ink-700">
-                  {formatCompactNumber(item.followerCount)} followers â€¢ {item.influencerNiche}
+                  {formatCompactNumber(item.followerCount)} followers • {item.influencerNiche}
                 </span>
               </div>
 
@@ -140,7 +140,7 @@ export function BusinessEnrollmentsClient({
                   href={`/creators/${item.influencerHandle}`}
                   className="font-bold text-brand-700 hover:underline"
                 >
-                  View Creator Portfolio â†’
+                  View Creator Portfolio →
                 </Link>
                 {item.instagramUrl ? (
                   <a

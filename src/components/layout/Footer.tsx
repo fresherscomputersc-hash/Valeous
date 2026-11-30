@@ -82,7 +82,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-ink-200/70 py-5 text-center text-xs text-ink-500">
-        © {new Date().getFullYear()} VALUEOUS. All monetary ledgers settled in INR (₹).
+        © {new Date().getFullYear()} VALUEOUS. All monetary ledgers settled in INR (₹). ASCI #ad disclosures required on creator promotions.
       </div>
     </footer>
   );

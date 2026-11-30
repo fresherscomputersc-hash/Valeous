@@ -21,7 +21,7 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { NotificationBell } from '@/components/layout/NotificationBell';
 import { useToast } from '@/components/ui/ToastProvider';
 
-export function Navbar({ demoMode }: { demoMode?: boolean }) {
+export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [resendingVerify, setResendingVerify] = useState(false);
   const pathname = usePathname();
@@ -56,7 +56,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
         return;
       }
       if (data.verificationPath) {
-        notify('Opening email verification confirmationâ€¦', 'info');
+        notify('Opening email verification confirmation…', 'info');
         router.push(data.verificationPath);
       } else {
         notify('Email is already verified!', 'success');
@@ -69,7 +69,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
   }
 
   const navLinkClass = (href: string) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+    `inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
       pathname === href || (href !== '/' && pathname.startsWith(href))
         ? 'bg-ink-950 text-white'
         : 'text-ink-700 hover:bg-ink-100 hover:text-ink-950'
@@ -77,12 +77,6 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
-      {demoMode ? (
-        <div className="bg-ink-950 px-4 py-1.5 text-center text-xs text-ink-200">
-          <span className="font-bold text-brand-300">Live Interactive Platform</span> â€” Businesses post products, Creators share tracked promo codes, and Customers discover curated value.
-        </div>
-      ) : null}
-
       {actor && !actor.user.emailVerified ? (
         <div className="flex flex-wrap items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-950">
           <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -95,7 +89,7 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             onClick={handleSendVerification}
             className="rounded-lg bg-amber-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-950"
           >
-            {resendingVerify ? 'Sendingâ€¦' : 'Verify Email Now'}
+            {resendingVerify ? 'Sending…' : 'Verify Email Now'}
           </button>
         </div>
       ) : null}
@@ -112,9 +106,6 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             <div>
               <span className="block text-base font-semibold tracking-tight text-ink-950">
                 VALUEOUS
-              </span>
-              <span className="hidden text-[11px] font-medium text-ink-500 sm:block">
-                Customers Ã— Creators Ã— Businesses
               </span>
             </div>
           </Link>
@@ -261,20 +252,20 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
             <>
               <Link
                 href="/how-it-works"
-                className="px-2.5 py-2 text-xs font-semibold text-ink-700 hover:text-ink-950"
+                className={navLinkClass('/how-it-works')}
               >
-                How It Works
+                How it works
               </Link>
               <Link
                 href="/pricing"
-                className="px-2.5 py-2 text-xs font-semibold text-ink-700 hover:text-ink-950"
+                className={navLinkClass('/pricing')}
               >
                 Pricing
               </Link>
-              <Link href="/login" className="btn-secondary py-2 text-xs">
+              <Link href="/login" className="btn-secondary px-4 py-2 text-xs">
                 Sign in
               </Link>
-              <Link href="/register" className="btn-primary py-2 text-xs">
+              <Link href="/register" className="btn-primary px-4 py-2 text-xs">
                 Join VALUEOUS
               </Link>
             </>
@@ -286,8 +277,9 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
           <button
             type="button"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="rounded-lg border border-ink-200 p-2 text-ink-800"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-ink-200 text-ink-800 hover:bg-ink-50"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -470,11 +462,32 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
                   onClick={() => setMobileOpen(false)}
                   className="btn-primary justify-center py-2 text-xs"
                 >
-                  Join Free
+                  Join VALUEOUS
                 </Link>
               </div>
             )}
           </div>
+        </div>
+      ) : null}
+
+      {/* Mobile Sticky CTA Bar for logged-out visitors */}
+      {!actor ? (
+        <div
+          aria-label="Mobile quick actions"
+          className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-ink-200 bg-white/95 px-4 py-2.5 backdrop-blur md:hidden"
+        >
+          <Link
+            href="/#campaigns"
+            className="btn-secondary flex-1 justify-center py-2 text-xs"
+          >
+            Browse offers
+          </Link>
+          <Link
+            href="/register"
+            className="btn-primary flex-1 justify-center py-2 text-xs"
+          >
+            Join VALUEOUS
+          </Link>
         </div>
       ) : null}
     </header>

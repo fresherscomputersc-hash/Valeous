@@ -49,7 +49,7 @@ const FALLBACK_SERVICES: ExploreService[] = [
   },
   {
     id: 'svc-dining-02',
-    title: 'Chefâ€™s 5-Course Coastal Tasting Experience',
+    title: 'Chef’s 5-Course Coastal Tasting Experience',
     description:
       'Curated seasonal tasting menu crafted with sustainably sourced coastal ingredients.',
     category: 'Dining',
@@ -261,7 +261,7 @@ export default function CustomerExplorePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search services or providersâ€¦"
+            placeholder="Search services or providers…"
             aria-label="Search services"
             className="input-field min-h-[44px] w-full pl-9 text-xs"
           />
@@ -365,7 +365,7 @@ export default function CustomerExplorePage() {
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-ink-950">{svc.title}</p>
                     <p className="text-[11px] text-ink-600">
-                      {svc.providerName} Â· {svc.city}
+                      {svc.providerName} · {svc.city}
                     </p>
                     <p className="mt-0.5 text-xs font-semibold text-brand-700">
                       {formatInr(svc.pricePaise)}
@@ -383,7 +383,7 @@ export default function CustomerExplorePage() {
                   <div>
                     <h2 className="text-sm font-bold text-ink-950">{svc.title}</h2>
                     <p className="text-[11px] text-ink-600">
-                      {svc.providerName} Â· {svc.city}
+                      {svc.providerName} · {svc.city}
                     </p>
                   </div>
                   <span className="text-sm font-semibold text-brand-700">

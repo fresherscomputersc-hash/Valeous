@@ -125,7 +125,7 @@ function RegisterFormInner() {
             }`}
           >
             <User className="h-5 w-5 text-brand-600" />
-            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Customer</p>
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">I’m a Customer</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Discover trusted offers, save picks &amp; shop with value.
             </p>
@@ -142,7 +142,7 @@ function RegisterFormInner() {
             }`}
           >
             <Award className="h-5 w-5 text-creator-600" />
-            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Creator</p>
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">I’m a Creator</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Enroll in products, share promo codes &amp; earn per sale.
             </p>
@@ -159,7 +159,7 @@ function RegisterFormInner() {
             }`}
           >
             <Briefcase className="h-5 w-5 text-business-600" />
-            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Business</p>
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">I’m a Business</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Post products, set commissions &amp; grow via creators.
             </p>
@@ -298,7 +298,7 @@ function RegisterFormInner() {
                 </div>
                 <p className="text-[11px] text-ink-500">
                   {passwordStrength <= 2
-                    ? 'Weak password â€” use uppercase, lowercase and numbers.'
+                    ? 'Weak password — use uppercase, lowercase and numbers.'
                     : 'Strong cryptographic password.'}
                 </p>
               </div>
@@ -332,7 +332,7 @@ function RegisterFormInner() {
             className="btn-primary min-h-[44px] w-full py-3"
           >
             {loading ? (
-              'Creating accountâ€¦'
+              'Creating account…'
             ) : (
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4" />

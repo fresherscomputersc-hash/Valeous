@@ -257,7 +257,7 @@ export default function BusinessAvailabilityPage() {
               </div>
               <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-700">
                 <Clock className="h-4 w-4" />
-                {slot.startTime} â€“ {slot.endTime} IST
+                {slot.startTime} – {slot.endTime} IST
               </p>
               <div className="flex items-center justify-between text-xs text-ink-600">
                 <span>Confirmed: {slot.confirmed}</span>

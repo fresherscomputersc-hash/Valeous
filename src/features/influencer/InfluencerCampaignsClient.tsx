@@ -71,7 +71,7 @@ export function InfluencerCampaignsClient({
               c.buyerDiscountPercent > 0
                 ? `Use my code ${c.promoCode} for ${c.buyerDiscountPercent}% OFF`
                 : `Checkout with my promo code ${c.promoCode}`
-            } ðŸ‘‰ ${trackedShortLink} #ad #collab`
+            } 👉 ${trackedShortLink} #ad #collab`
           : '';
 
         return (

@@ -26,7 +26,7 @@ export default function BusinessProductsPage() {
   if (!items) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading your product campaignsâ€¦
+        Loading your product campaigns…
       </div>
     );
   }
@@ -49,7 +49,7 @@ export default function BusinessProductsPage() {
 
       {items.length === 0 ? (
         <div className="surface-card p-8 text-center text-xs text-ink-600">
-          You havenâ€™t listed any products yet. Click <strong>Post New Product</strong> to create your first influencer campaign.
+          You haven’t listed any products yet. Click <strong>Post New Product</strong> to create your first influencer campaign.
         </div>
       ) : (
         <BusinessProductsTable items={items} />

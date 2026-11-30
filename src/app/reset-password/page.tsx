@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
           </div>
 
           <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-            {loading ? 'Updating passwordâ€¦' : 'Set new password'}
+            {loading ? 'Updating password…' : 'Set new password'}
           </button>
         </form>
 

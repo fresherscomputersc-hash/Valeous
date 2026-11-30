@@ -58,7 +58,7 @@ export default function CreatorEarningsPage() {
     ]);
     notify(
       reqPaise > 1000000
-        ? 'Withdrawal requested (above â‚¹10,000 threshold: requires four-eyes admin approval).'
+        ? 'Withdrawal requested (above ₹10,000 threshold: requires four-eyes admin approval).'
         : 'Withdrawal requested and queued for settlement.',
       'success'
     );
@@ -139,7 +139,7 @@ export default function CreatorEarningsPage() {
                     {formatInr(w.amountPaise)}
                   </p>
                   <p className="text-ink-600">
-                    To <span className="font-mono">{w.destination}</span> Â· {w.requestedAt}
+                    To <span className="font-mono">{w.destination}</span> · {w.requestedAt}
                   </p>
                   {w.utr && (
                     <p className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700">

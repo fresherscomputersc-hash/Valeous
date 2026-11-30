@@ -35,7 +35,7 @@ export default function CustomerLayout({
   ) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Customer Hubâ€¦
+        Loading Customer Hub…
       </div>
     );
   }
@@ -45,7 +45,7 @@ export default function CustomerLayout({
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-brand-200 bg-surface-customer px-5 py-3.5">
         <div>
           <p className="text-xs font-semibold text-brand-900 uppercase">
-            Customer Hub â€” Find Â· Save Â· Use
+            Customer Hub — Find · Save · Use
           </p>
         </div>
 

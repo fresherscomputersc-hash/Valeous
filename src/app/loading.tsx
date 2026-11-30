@@ -1,16 +1,16 @@
-﻿export default function Loading() {
+﻿import React from 'react';
+import { CampaignGridSkeleton, Skeleton } from '@/components/ui/Skeleton';
+import { ColdStartScreen } from '@/components/ui/ColdStartScreen';
+
+export default function Loading() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="Loading page content">
-      <div className="h-10 w-64  rounded-xl bg-ink-200/60" />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="surface-card overflow-hidden p-4">
-            <div className="h-44 w-full  rounded-xl bg-ink-200/60" />
-            <div className="mt-4 h-5 w-3/4  rounded bg-ink-200/60" />
-            <div className="mt-2 h-4 w-1/2  rounded bg-ink-200/50" />
-          </div>
-        ))}
+    <div className="space-y-8" aria-busy="true" aria-label="Loading page content">
+      <div className="space-y-3">
+        <Skeleton className="h-8 w-64" />
+        <Skeleton className="h-4 w-96 max-w-full" />
       </div>
+      <CampaignGridSkeleton count={6} />
+      <ColdStartScreen />
     </div>
   );
 }

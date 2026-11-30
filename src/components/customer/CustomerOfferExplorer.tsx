@@ -158,7 +158,7 @@ export function CustomerOfferExplorer() {
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Skincare, cafÃ©s, fitnessâ€¦"
+              placeholder="Skincare, cafés, fitness…"
               className="input-field"
             />
           </div>
@@ -193,7 +193,7 @@ export function CustomerOfferExplorer() {
 
       {loading ? (
         <div className="py-10 text-center text-xs text-ink-500">
-          Matching offers to your needsâ€¦
+          Matching offers to your needs…
         </div>
       ) : offers.length === 0 ? (
         <div className="surface-card p-8 text-center">

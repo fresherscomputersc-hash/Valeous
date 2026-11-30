@@ -7,7 +7,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useToast } from '@/components/ui/ToastProvider';
 import { formatInr } from '@/lib/format';
 
-const FOUR_EYES_THRESHOLD_PAISE = 1000000; // â‚¹10,000
+const FOUR_EYES_THRESHOLD_PAISE = 1000000; // ₹10,000
 
 interface FourEyesPayout {
   id: string;
@@ -25,7 +25,7 @@ const INITIAL_PAYOUTS: FourEyesPayout[] = [
     id: 'pay-901',
     creatorHandle: '@aarav.explores',
     maskedDestination: 'a***@okicici',
-    amountPaise: 1500000, // â‚¹15,000 -> requires four-eyes
+    amountPaise: 1500000, // ₹15,000 -> requires four-eyes
     firstApproverEmail: 'ops-lead@valueous.in',
     secondApproverEmail: null,
     utrReference: null,
@@ -35,7 +35,7 @@ const INITIAL_PAYOUTS: FourEyesPayout[] = [
     id: 'pay-902',
     creatorHandle: '@meera.wellness',
     maskedDestination: 'm***@hdfcbank',
-    amountPaise: 2400000, // â‚¹24,000 -> requires four-eyes
+    amountPaise: 2400000, // ₹24,000 -> requires four-eyes
     firstApproverEmail: null,
     secondApproverEmail: null,
     utrReference: null,
@@ -45,7 +45,7 @@ const INITIAL_PAYOUTS: FourEyesPayout[] = [
     id: 'pay-903',
     creatorHandle: '@rohan.eats',
     maskedDestination: 'r***@ybl',
-    amountPaise: 650000, // â‚¹6,500 -> single admin approval
+    amountPaise: 650000, // ₹6,500 -> single admin approval
     firstApproverEmail: null,
     secondApproverEmail: null,
     utrReference: null,
@@ -137,12 +137,12 @@ export default function AdminFourEyesPayoutsPage() {
                     {requiresFourEyes && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-900 border border-amber-200">
                         <ShieldAlert className="h-3.5 w-3.5" />
-                        Four-Eyes Required (&gt; â‚¹10,000)
+                        Four-Eyes Required (&gt; ₹10,000)
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-xs text-ink-700">
-                    Creator: <strong>{p.creatorHandle}</strong> Â· Destination:{' '}
+                    Creator: <strong>{p.creatorHandle}</strong> · Destination:{' '}
                     <span className="font-mono">{p.maskedDestination}</span>
                   </p>
                   {p.firstApproverEmail && (

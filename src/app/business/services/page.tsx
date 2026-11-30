@@ -309,7 +309,7 @@ export default function BusinessServicesPage() {
               disabled={saving}
               className="btn-primary min-h-[44px] text-xs"
             >
-              {saving ? 'Savingâ€¦' : 'Save Service'}
+              {saving ? 'Saving…' : 'Save Service'}
             </button>
           </div>
         </form>
@@ -341,7 +341,7 @@ export default function BusinessServicesPage() {
                 </div>
                 <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
                   <Tag className="h-4 w-4" />
-                  {formatInr(svc.pricePaise)} Â· Capacity {svc.capacity}/slot
+                  {formatInr(svc.pricePaise)} · Capacity {svc.capacity}/slot
                 </p>
                 {svc.description && <p className="text-xs text-ink-600">{svc.description}</p>}
                 <p className="text-[11px] text-ink-500">

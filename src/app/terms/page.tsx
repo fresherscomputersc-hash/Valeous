@@ -17,7 +17,7 @@ export default function TermsPage() {
         <strong>2. Commission Calculation &amp; Return Holds:</strong> Commissions are stored in integer INR paise according to the active campaign terms at the time of purchase. Businesses may apply a 7-day return clearance window (`PENDING_CLEARANCE`) and reverse cancelled or returned buyer orders prior to payout settlement.
       </p>
       <p>
-        <strong>3. Anti-Fraud &amp; Coupon-Scraping Prohibition:</strong> Promo codes are issued exclusively for the approved creatorâ€™s social channels. Uploading codes to public coupon-extension aggregators or placing fraudulent self-orders is grounds for immediate code suspension and forfeiture.
+        <strong>3. Anti-Fraud &amp; Coupon-Scraping Prohibition:</strong> Promo codes are issued exclusively for the approved creator’s social channels. Uploading codes to public coupon-extension aggregators or placing fraudulent self-orders is grounds for immediate code suspension and forfeiture.
       </p>
       <p>
         <strong>4. ASCI Paid Partnership Disclosure:</strong> Creators promoting products in India must include clear `#ad` or `#collab` disclosures in accordance with Advertising Standards Council of India (ASCI) guidelines.

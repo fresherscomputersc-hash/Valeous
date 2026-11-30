@@ -373,7 +373,7 @@ export default function BusinessKycPage() {
                   className="mt-2 block min-h-[44px] w-full text-xs text-ink-700"
                 />
                 {uploadingField === 'coi' && (
-                  <p className="mt-1 text-xs text-brand-700">Uploadingâ€¦</p>
+                  <p className="mt-1 text-xs text-brand-700">Uploading…</p>
                 )}
                 {coiDocName && (
                   <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-700">
@@ -396,7 +396,7 @@ export default function BusinessKycPage() {
                   className="mt-2 block min-h-[44px] w-full text-xs text-ink-700"
                 />
                 {uploadingField === 'gst' && (
-                  <p className="mt-1 text-xs text-brand-700">Uploadingâ€¦</p>
+                  <p className="mt-1 text-xs text-brand-700">Uploading…</p>
                 )}
                 {gstDocName && (
                   <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-700">
@@ -429,7 +429,7 @@ export default function BusinessKycPage() {
             <div className="space-y-4">
               <div className="rounded-xl border border-ink-200 bg-ink-50 p-4 text-xs space-y-1.5">
                 <p>
-                  <strong>Brand Name:</strong> {brandName || 'â€”'}
+                  <strong>Brand Name:</strong> {brandName || '—'}
                 </p>
                 <p>
                   <strong>Entity Type:</strong> {entityType}
@@ -438,7 +438,7 @@ export default function BusinessKycPage() {
                   <strong>GSTIN:</strong> <span className="font-mono">{gstin || 'Not provided'}</span>
                 </p>
                 <p>
-                  <strong>City:</strong> {city || 'â€”'}
+                  <strong>City:</strong> {city || '—'}
                 </p>
                 <p>
                   <strong>Documents:</strong>{' '}
@@ -470,7 +470,7 @@ export default function BusinessKycPage() {
                   className="btn-primary min-h-[44px] text-xs"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  {submitting ? 'Submittingâ€¦' : 'Submit KYC for Verification'}
+                  {submitting ? 'Submitting…' : 'Submit KYC for Verification'}
                 </button>
               </div>
             </div>
@@ -495,7 +495,7 @@ export default function BusinessKycPage() {
                 <div>
                   <p className="font-bold text-ink-950">{b.name}</p>
                   <p className="text-ink-600">
-                    {b.address} Â· {b.city}
+                    {b.address} · {b.city}
                   </p>
                 </div>
                 <button
@@ -555,7 +555,7 @@ export default function BusinessKycPage() {
                 <div>
                   <p className="font-bold text-ink-950">{st.name}</p>
                   <p className="text-ink-600">
-                    {st.role} Â· {st.branchName}
+                    {st.role} · {st.branchName}
                   </p>
                 </div>
                 <button

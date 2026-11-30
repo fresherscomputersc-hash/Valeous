@@ -53,7 +53,7 @@ export default function BusinessDashboardPage() {
   if (!data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading business metricsâ€¦
+        Loading business metrics…
       </div>
     );
   }
@@ -167,7 +167,7 @@ export default function BusinessDashboardPage() {
             href="/business/sales"
             className="text-xs font-bold text-brand-700 hover:underline"
           >
-            Log new sale / Bulk CSV / Refunds â†’
+            Log new sale / Bulk CSV / Refunds →
           </Link>
         </div>
 
@@ -199,7 +199,7 @@ export default function BusinessDashboardPage() {
                     <td className="px-4 py-3 text-ink-800">@{s.influencerHandle}</td>
                     <td className="px-4 py-3 font-medium text-ink-900">{s.productTitle}</td>
                     <td className="px-4 py-3 font-semibold text-ink-900">
-                      {s.quantity}u â€¢ {formatInr(s.grossAmountPaise)}
+                      {s.quantity}u • {formatInr(s.grossAmountPaise)}
                     </td>
                     <td className="px-4 py-3 font-semibold text-emerald-700">
                       {formatInr(s.commissionAmountPaise)}
