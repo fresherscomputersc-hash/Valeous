@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -28,7 +28,7 @@ interface WalletPass {
 const INITIAL_WALLET_PASSES: WalletPass[] = [
   {
     id: 'wp-1',
-    title: '₹300 Off Recovery Session',
+    title: 'â‚¹300 Off Recovery Session',
     providerName: 'Prana Studio Indiranagar',
     valuePaise: 30000,
     tab: 'available',
@@ -142,7 +142,7 @@ export function PassportPanel() {
   return (
     <div className="space-y-6">
       <div className="surface-card p-5">
-        <h1 className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
+        <h1 className="flex items-center gap-2 text-lg font-semibold text-ink-950">
           <Bookmark className="h-5 w-5 text-brand-600" />
           Smart Value Passport Wallet
         </h1>
@@ -213,7 +213,7 @@ export function PassportPanel() {
                       {pass.expiresAtIst}
                     </span>
                   </div>
-                  <h2 className="text-sm font-extrabold text-ink-950">{pass.title}</h2>
+                  <h2 className="text-sm font-semibold text-ink-950">{pass.title}</h2>
                   <p className="text-ink-600">{pass.providerName}</p>
                   {pass.redemptionCode && (
                     <p className="mt-1 rounded-lg bg-emerald-50 px-3 py-1.5 font-mono text-[11px] font-bold text-emerald-800">

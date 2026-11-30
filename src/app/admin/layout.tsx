@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -45,8 +45,8 @@ export default function AdminLayout({
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-ink-300 bg-ink-50 px-5 py-3.5">
         <div>
-          <p className="text-xs font-extrabold tracking-wider text-ink-950 uppercase">
-            Admin Governance Console — Masked PII &amp; Four-Eyes Controls
+          <p className="text-xs font-semibold text-ink-950 uppercase">
+            Admin Governance Console â€” Masked PII &amp; Four-Eyes Controls
           </p>
         </div>
 

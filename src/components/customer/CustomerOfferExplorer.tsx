@@ -1,7 +1,7 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Search, Sparkles, X } from 'lucide-react';
+import { Search, Award, X } from 'lucide-react';
 import { useToast } from '@/components/ui/ToastProvider';
 import { OfferMatchCard, type CustomerOffer } from '@/components/customer/OfferMatchCard';
 import { CustomerRequestForm } from '@/components/customer/CustomerRequestForm';
@@ -119,8 +119,8 @@ export function CustomerOfferExplorer() {
       <div className="surface-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
-              <Sparkles className="h-5 w-5 text-brand-600" />
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ink-950">
+              <Award className="h-5 w-5 text-brand-600" />
               Need-to-Offer Matching
             </h2>
             <p className="mt-1 text-xs text-ink-600">
@@ -158,7 +158,7 @@ export function CustomerOfferExplorer() {
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Skincare, cafés, fitness…"
+              placeholder="Skincare, cafÃ©s, fitnessâ€¦"
               className="input-field"
             />
           </div>
@@ -193,7 +193,7 @@ export function CustomerOfferExplorer() {
 
       {loading ? (
         <div className="py-10 text-center text-xs text-ink-500">
-          Matching offers to your needs…
+          Matching offers to your needsâ€¦
         </div>
       ) : offers.length === 0 ? (
         <div className="surface-card p-8 text-center">
@@ -226,7 +226,7 @@ export function CustomerOfferExplorer() {
         >
           <div className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-ink-950">Request this offer</h3>
+              <h3 className="text-base font-semibold text-ink-950">Request this offer</h3>
               <button
                 type="button"
                 aria-label="Close"

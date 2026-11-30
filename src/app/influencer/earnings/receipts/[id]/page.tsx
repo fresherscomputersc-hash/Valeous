@@ -81,10 +81,10 @@ export default function PayoutReceiptPage() {
       <div className="surface-card space-y-6 p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-ink-200 pb-5">
           <div>
-            <p className="text-xs font-black tracking-wider text-brand-700 uppercase">
+            <p className="text-xs font-semibold text-brand-700 uppercase">
               VALUEOUS Creator Payout Voucher
             </p>
-            <h1 className="mt-1 text-2xl font-black text-ink-950">
+            <h1 className="mt-1 text-2xl font-semibold text-ink-950">
               {formatInr(receipt.amountPaise)}
             </h1>
             <p className="mt-0.5 font-mono text-[11px] text-ink-500">

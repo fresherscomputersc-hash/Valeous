@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ function CheckoutContent() {
   const serviceId = searchParams.get('serviceId') || 'svc-wellness-01';
   const slotId = searchParams.get('slotId') || 'slot-default';
   const dateParam = searchParams.get('date') || new Date().toISOString().slice(0, 10);
-  const slotLabel = searchParams.get('slotLabel') || '10:00 AM – 11:00 AM IST';
+  const slotLabel = searchParams.get('slotLabel') || '10:00 AM â€“ 11:00 AM IST';
   const serviceTitle =
     searchParams.get('title') || 'Ayurvedic Deep Tissue & Recovery Session (60 min)';
   const pricePaise = Number(searchParams.get('pricePaise') || 249900);
@@ -143,14 +143,14 @@ function CheckoutContent() {
         message: 'Mock payment declined by issuer (4000 0000 0000 0002). Please retry.',
         correlationId: `pay-err-${Date.now()}`,
       });
-      notify('Payment failed — you can retry while your hold is active', 'error');
+      notify('Payment failed â€” you can retry while your hold is active', 'error');
       return;
     }
 
-    // Never confirm booking directly from browser redirect — only webhook confirms
+    // Never confirm booking directly from browser redirect â€” only webhook confirms
     setPhase('AWAITING_WEBHOOK');
     setSubmittingPayment(false);
-    notify('Payment submitted. Awaiting webhook confirmation…', 'info');
+    notify('Payment submitted. Awaiting webhook confirmationâ€¦', 'info');
   }
 
   if (phase === 'HOLDING') {
@@ -167,7 +167,7 @@ function CheckoutContent() {
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-red-200 p-6 text-center">
         <XCircle className="mx-auto h-10 w-10 text-red-600" />
-        <h1 className="text-xl font-extrabold text-ink-950">Slot No Longer Available</h1>
+        <h1 className="text-xl font-semibold text-ink-950">Slot No Longer Available</h1>
         <p className="text-xs text-ink-600">
           {errorInfo?.message || 'This slot just reached full capacity.'}
         </p>
@@ -190,7 +190,7 @@ function CheckoutContent() {
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-amber-200 p-6 text-center">
         <AlertTriangle className="mx-auto h-10 w-10 text-amber-600" />
-        <h1 className="text-xl font-extrabold text-ink-950">5-Minute Slot Hold Expired</h1>
+        <h1 className="text-xl font-semibold text-ink-950">5-Minute Slot Hold Expired</h1>
         <p className="text-xs text-ink-600">
           Your temporary reservation expired to keep slots fair for other customers.
         </p>
@@ -222,8 +222,8 @@ function CheckoutContent() {
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-brand-200 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand-600" />
-        <h1 className="text-xl font-extrabold text-ink-950">
-          Payment Submitted — Awaiting Confirmation
+        <h1 className="text-xl font-semibold text-ink-950">
+          Payment Submitted â€” Awaiting Confirmation
         </h1>
         <p className="text-xs text-ink-600">
           Your payment is being verified via signed webhook. Bookings are never confirmed from
@@ -270,9 +270,9 @@ function CheckoutContent() {
       >
         <span className="flex items-center gap-2">
           <Clock className="h-4 w-4" />
-          Slot held for you · Complete payment before timer expires
+          Slot held for you Â· Complete payment before timer expires
         </span>
-        <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-extrabold">
+        <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-semibold">
           {mm}:{ss}
         </span>
       </div>
@@ -292,20 +292,20 @@ function CheckoutContent() {
       <div className="grid gap-6 md:grid-cols-5">
         {/* Summary + Mandatory Pre-Checkout Policies */}
         <div className="surface-card space-y-4 p-5 md:col-span-2">
-          <h1 className="text-lg font-extrabold text-ink-950">Booking Summary</h1>
+          <h1 className="text-lg font-semibold text-ink-950">Booking Summary</h1>
           <div className="space-y-1 text-xs">
             <p className="font-bold text-ink-900">{serviceTitle}</p>
             <p className="text-ink-600">
-              {dateParam} · {slotLabel}
+              {dateParam} Â· {slotLabel}
             </p>
             <p className="font-mono text-[11px] text-ink-500">Hold ID: {reservationId}</p>
           </div>
 
           <div className="border-t border-ink-100 pt-3 text-xs space-y-1">
             <p className="font-bold text-ink-900">Inclusions:</p>
-            <p className="text-ink-600">• Full scheduled session &amp; verified QR pass</p>
+            <p className="text-ink-600">â€¢ Full scheduled session &amp; verified QR pass</p>
             <p className="font-bold text-ink-900 pt-1">Exclusions:</p>
-            <p className="text-ink-600">• Travel &amp; optional on-site upgrades</p>
+            <p className="text-ink-600">â€¢ Travel &amp; optional on-site upgrades</p>
           </div>
 
           <div className="rounded-lg bg-ink-50 p-3 text-[11px] text-ink-700">
@@ -320,7 +320,7 @@ function CheckoutContent() {
 
           <div className="flex items-center justify-between border-t border-ink-100 pt-3">
             <span className="text-xs font-bold text-ink-700">Total Payable</span>
-            <span className="text-xl font-extrabold text-brand-700">
+            <span className="text-xl font-semibold text-brand-700">
               {formatInr(pricePaise)}
             </span>
           </div>
@@ -329,7 +329,7 @@ function CheckoutContent() {
         {/* Mock Payment Simulator */}
         <form onSubmit={handlePaymentSubmit} className="surface-card space-y-4 p-5 md:col-span-3">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
               <CreditCard className="h-5 w-5 text-brand-600" />
               Mock Payment Simulator
             </h2>
@@ -345,14 +345,14 @@ function CheckoutContent() {
               onClick={() => setCardNumber('4111 1111 1111 1111')}
               className="btn-secondary min-h-[44px] text-xs"
             >
-              Use Success Card (4111…)
+              Use Success Card (4111â€¦)
             </button>
             <button
               type="button"
               onClick={() => setCardNumber('4000 0000 0000 0002')}
               className="btn-secondary min-h-[44px] text-xs"
             >
-              Simulate Decline (4000…0002)
+              Simulate Decline (4000â€¦0002)
             </button>
           </div>
 
@@ -372,12 +372,12 @@ function CheckoutContent() {
           <button
             type="submit"
             disabled={submittingPayment}
-            className="btn-primary min-h-[48px] w-full text-sm font-extrabold"
+            className="btn-primary min-h-[48px] w-full text-sm font-semibold"
           >
             {submittingPayment
-              ? 'Processing…'
+              ? 'Processingâ€¦'
               : phase === 'PAYMENT_FAILED'
-                ? `Retry Payment — ${formatInr(pricePaise)}`
+                ? `Retry Payment â€” ${formatInr(pricePaise)}`
                 : `Pay ${formatInr(pricePaise)}`}
           </button>
         </form>

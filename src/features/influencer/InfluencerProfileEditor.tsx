@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -196,7 +196,7 @@ export function InfluencerProfileEditor({
       {/* Payout & Tax KYC */}
       <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
         <div>
-          <h2 className="text-sm font-extrabold text-ink-950">
+          <h2 className="text-sm font-semibold text-ink-950">
             Verified UPI / Bank IMPS &amp; Tax KYC
           </h2>
           <p className="text-xs text-ink-600">
@@ -280,7 +280,7 @@ export function InfluencerProfileEditor({
       </div>
 
       <button type="submit" disabled={saving} className="btn-primary">
-        {saving ? 'Saving…' : 'Save Creator Profile & Payout Settings'}
+        {saving ? 'Savingâ€¦' : 'Save Creator Profile & Payout Settings'}
       </button>
     </form>
   );

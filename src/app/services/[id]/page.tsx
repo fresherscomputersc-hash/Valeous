@@ -209,7 +209,7 @@ export default function ServiceDetailPage() {
       <div className="surface-card space-y-4 p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="text-2xl font-extrabold text-ink-950 sm:text-3xl">{service.title}</h1>
+            <h1 className="text-2xl font-semibold text-ink-950 sm:text-3xl">{service.title}</h1>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600">
               <MapPin className="h-4 w-4 text-brand-600" />
               {service.providerName} · {service.providerCity}
@@ -219,7 +219,7 @@ export default function ServiceDetailPage() {
             <p className="text-[11px] font-bold tracking-wide text-brand-800 uppercase">
               Total Price
             </p>
-            <p className="text-2xl font-extrabold text-brand-700">
+            <p className="text-2xl font-semibold text-brand-700">
               {formatInr(service.pricePaise)}
             </p>
           </div>
@@ -230,7 +230,7 @@ export default function ServiceDetailPage() {
       {/* Mandatory Pre-Checkout Disclosures: Inclusions, Exclusions, Cancellation Policy */}
       <div className="grid gap-4 md:grid-cols-2">
         <section className="surface-card space-y-3 p-5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <CheckCircle2 className="h-5 w-5 text-emerald-600" />
             What’s Included
           </h2>
@@ -245,7 +245,7 @@ export default function ServiceDetailPage() {
         </section>
 
         <section className="surface-card space-y-3 p-5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <XCircle className="h-5 w-5 text-amber-600" />
             What’s Excluded
           </h2>
@@ -263,7 +263,7 @@ export default function ServiceDetailPage() {
       <section className="surface-card flex items-start gap-3 border-brand-200 bg-brand-50/40 p-5">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" />
         <div>
-          <h2 className="text-sm font-extrabold text-ink-950">Cancellation &amp; Refund Policy</h2>
+          <h2 className="text-sm font-semibold text-ink-950">Cancellation &amp; Refund Policy</h2>
           <p className="mt-1 text-xs text-ink-700">{service.cancellationPolicy}</p>
         </div>
       </section>
@@ -271,7 +271,7 @@ export default function ServiceDetailPage() {
       {/* Availability Calendar & Slot Picker */}
       <section className="surface-card space-y-4 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink-950">
             <Calendar className="h-5 w-5 text-brand-600" />
             Select Date &amp; Time Slot
           </h2>
@@ -333,7 +333,7 @@ export default function ServiceDetailPage() {
             type="button"
             onClick={handleProceedToCheckout}
             disabled={!activeSlot}
-            className="btn-primary min-h-[48px] w-full text-sm font-extrabold"
+            className="btn-primary min-h-[48px] w-full text-sm font-semibold"
           >
             Hold Slot (5 Min) &amp; Continue to Checkout — {formatInr(service.pricePaise)}
           </button>

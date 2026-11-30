@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Clock, Plus, Trash2 } from 'lucide-react';
@@ -149,7 +149,7 @@ export default function BusinessAvailabilityPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">
+          <h1 className="text-2xl font-semibold text-ink-950">
             Availability Calendar &amp; Slots
           </h1>
           <p className="mt-1 text-xs text-ink-600">
@@ -255,9 +255,9 @@ export default function BusinessAvailabilityPage() {
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <p className="flex items-center gap-1.5 text-sm font-extrabold text-brand-700">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-700">
                 <Clock className="h-4 w-4" />
-                {slot.startTime} – {slot.endTime} IST
+                {slot.startTime} â€“ {slot.endTime} IST
               </p>
               <div className="flex items-center justify-between text-xs text-ink-600">
                 <span>Confirmed: {slot.confirmed}</span>

@@ -9,24 +9,31 @@ export function HeroCtaButtons() {
 
   if (!actor) {
     return (
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/register?role=INFLUENCER"
-          className="btn-primary rounded-xl px-5 py-3 text-sm"
-        >
-          Join as Creator
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/register?role=INFLUENCER" className="btn-primary px-5">
+          Join as creator
         </Link>
-        <Link
-          href="/register?role=BUSINESS"
-          className="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
-        >
-          Post Your Product (Business)
+        <Link href="/register?role=BUSINESS" className="btn-secondary px-5">
+          List a product
         </Link>
         <Link
           href="/login"
-          className="rounded-xl px-4 py-3 text-sm font-semibold text-brand-200 hover:text-white hover:underline"
+          className="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
         >
-          Try 1-Click Demo Accounts →
+          Try demo accounts
+        </Link>
+      </div>
+    );
+  }
+
+  if (actor.user.role === 'CUSTOMER') {
+    return (
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/customer/offers" className="btn-primary px-5">
+          Explore offers
+        </Link>
+        <Link href="/customer/dashboard" className="btn-secondary px-5">
+          Customer hub
         </Link>
       </div>
     );
@@ -34,24 +41,15 @@ export function HeroCtaButtons() {
 
   if (actor.user.role === 'BUSINESS') {
     return (
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/business/products/new"
-          className="btn-primary rounded-xl px-5 py-3 text-sm"
-        >
-          + Post New Product
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/business/products/new" className="btn-primary px-5">
+          Post new product
         </Link>
-        <Link
-          href="/business/sales"
-          className="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-        >
-          Sales &amp; CSV Import
+        <Link href="/business/sales" className="btn-secondary px-5">
+          Sales &amp; CSV import
         </Link>
-        <Link
-          href="/business/wallet"
-          className="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-        >
-          Campaign Wallet
+        <Link href="/business/wallet" className="btn-secondary px-5">
+          Campaign wallet
         </Link>
       </div>
     );
@@ -59,27 +57,21 @@ export function HeroCtaButtons() {
 
   if (actor.user.role === 'INFLUENCER') {
     return (
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link
-          href="/influencer/campaigns"
-          className="btn-primary rounded-xl px-5 py-3 text-sm"
-        >
-          View My Promo Codes
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Link href="/influencer/campaigns" className="btn-primary px-5">
+          View my promo codes
         </Link>
-        <Link
-          href="/influencer/earnings"
-          className="rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20"
-        >
-          Open Earnings Wallet
+        <Link href="/influencer/earnings" className="btn-secondary px-5">
+          Open earnings wallet
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="mt-6 flex flex-wrap gap-3">
-      <Link href="/admin" className="btn-primary rounded-xl px-5 py-3 text-sm">
-        Open Admin &amp; Payout Console
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <Link href="/admin" className="btn-primary px-5">
+        Open admin &amp; payout console
       </Link>
     </div>
   );

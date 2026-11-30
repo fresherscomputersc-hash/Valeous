@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -105,7 +105,7 @@ export function NotificationBell({ userId }: { userId: string }) {
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 ? (
-          <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-extrabold text-white">
+          <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         ) : null}
@@ -114,7 +114,7 @@ export function NotificationBell({ userId }: { userId: string }) {
       {open ? (
         <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-ink-200 bg-white p-3 shadow-xl sm:w-96">
           <div className="flex items-center justify-between border-b border-ink-100 pb-2">
-            <p className="text-xs font-extrabold text-ink-950">
+            <p className="text-xs font-semibold text-ink-950">
               Notifications {unreadCount > 0 ? `(${unreadCount} unread)` : ''}
             </p>
             {unreadCount > 0 ? (

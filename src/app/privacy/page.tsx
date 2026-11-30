@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 export const metadata = {
   title: 'Privacy & Data Security Policy',
@@ -7,7 +7,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <div className="surface-card mx-auto max-w-3xl space-y-5 p-6 text-xs leading-relaxed text-ink-700 sm:p-8">
-      <h1 className="text-2xl font-extrabold text-ink-950">Privacy &amp; Data Policy</h1>
+      <h1 className="text-2xl font-semibold text-ink-950">Privacy &amp; Data Policy</h1>
       <p>
         <strong>1. Account &amp; Session Security:</strong> Passwords are hashed with scrypt/Argon2 parameters and never stored in plaintext. Active browser sessions can be inspected and revoked anytime from `/settings/security`.
       </p>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -49,8 +49,8 @@ export default function CreatorLayout({
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-creator-200 bg-creator-50/60 px-5 py-3.5">
         <div>
-          <p className="text-xs font-extrabold tracking-wider text-creator-900 uppercase">
-            Creator Studio — @{handle}
+          <p className="text-xs font-semibold text-creator-900 uppercase">
+            Creator Studio â€” @{handle}
           </p>
         </div>
 

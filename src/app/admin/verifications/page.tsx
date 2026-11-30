@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, ShieldCheck, XCircle } from 'lucide-react';
@@ -82,7 +82,7 @@ export default function AdminVerificationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Business KYC &amp; Creator 5k-Follower Verification Queue
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -104,9 +104,9 @@ export default function AdminVerificationsPage() {
                       ? 'Business KYC'
                       : 'Creator 5,000+ Followers'}
                   </span>
-                  <h2 className="mt-1 text-base font-extrabold text-ink-950">{item.name}</h2>
+                  <h2 className="mt-1 text-base font-semibold text-ink-950">{item.name}</h2>
                   <p className="text-xs text-ink-600">
-                    Contact: <span className="font-mono">{item.maskedContact}</span> · Submitted{' '}
+                    Contact: <span className="font-mono">{item.maskedContact}</span> Â· Submitted{' '}
                     {item.submittedAt}
                   </p>
                   {item.followerCount && (

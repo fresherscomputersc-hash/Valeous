@@ -31,7 +31,7 @@ export default async function RootLayout({
           <AuthProvider initialActor={actor}>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
             >
               Skip to main content
             </a>

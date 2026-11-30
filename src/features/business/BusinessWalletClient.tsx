@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { CreditCard, Download, PlusCircle, Wallet } from 'lucide-react';
@@ -75,7 +75,7 @@ export function BusinessWalletClient() {
         return;
       }
       setReference('');
-      notify(`Deposited ₹${amountRupees} into your Campaign Wallet!`, 'success');
+      notify(`Deposited â‚¹${amountRupees} into your Campaign Wallet!`, 'success');
       await Promise.all([loadWallet(), refreshActor()]);
     } catch {
       notify('Network error processing deposit', 'error');
@@ -112,7 +112,7 @@ export function BusinessWalletClient() {
   if (loading || !data) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Campaign Wallet…
+        Loading Campaign Walletâ€¦
       </div>
     );
   }
@@ -120,7 +120,7 @@ export function BusinessWalletClient() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Brand Campaign Wallet &amp; Billing
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -135,14 +135,14 @@ export function BusinessWalletClient() {
             <Wallet className="h-4 w-4" />
             <span>Available Campaign Balance</span>
           </div>
-          <p className="mt-2 text-2xl font-black text-emerald-900">
+          <p className="mt-2 text-2xl font-semibold text-emerald-900">
             {formatInr(data.wallet.walletBalancePaise)}
           </p>
         </div>
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Total Deposited</p>
-          <p className="mt-2 text-xl font-black text-ink-950">
+          <p className="mt-2 text-xl font-semibold text-ink-950">
             {formatInr(data.wallet.totalDepositedPaise)}
           </p>
         </div>
@@ -151,7 +151,7 @@ export function BusinessWalletClient() {
           <p className="text-xs font-semibold text-ink-500">
             Commissions + Platform Fees Settled
           </p>
-          <p className="mt-2 text-xl font-black text-ink-950">
+          <p className="mt-2 text-xl font-semibold text-ink-950">
             {formatInr(data.wallet.totalSpentPaise)}
           </p>
         </div>
@@ -161,7 +161,7 @@ export function BusinessWalletClient() {
       <section className="surface-card p-6">
         <div className="flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Add Campaign Budget (Instant Checkout)
           </h2>
         </div>
@@ -178,7 +178,7 @@ export function BusinessWalletClient() {
                   : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300'
               }`}
             >
-              + ₹{Number(preset).toLocaleString('en-IN')}
+              + â‚¹{Number(preset).toLocaleString('en-IN')}
             </button>
           ))}
         </div>
@@ -186,7 +186,7 @@ export function BusinessWalletClient() {
         <form onSubmit={handleTopup} className="mt-4 grid gap-4 sm:grid-cols-12">
           <div className="sm:col-span-4">
             <label htmlFor="w-amount" className="label-text">
-              Deposit Amount (₹, min ₹500)
+              Deposit Amount (â‚¹, min â‚¹500)
             </label>
             <input
               id="w-amount"
@@ -236,7 +236,7 @@ export function BusinessWalletClient() {
             <button type="submit" disabled={depositing} className="btn-primary text-xs">
               <PlusCircle className="h-4 w-4" />
               <span>
-                {depositing ? 'Processing deposit…' : `Deposit ₹${amountRupees} to Wallet`}
+                {depositing ? 'Processing depositâ€¦' : `Deposit â‚¹${amountRupees} to Wallet`}
               </span>
             </button>
           </div>
@@ -246,7 +246,7 @@ export function BusinessWalletClient() {
       {/* Transactions Table */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Wallet Statement ({data.transactions.length})
           </h2>
           <button
@@ -261,7 +261,7 @@ export function BusinessWalletClient() {
 
         <div className="surface-card overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+            <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Entry Type</th>
@@ -290,11 +290,11 @@ export function BusinessWalletClient() {
                       ) : null}
                     </td>
                     <td
-                      className={`px-4 py-3 font-extrabold ${
+                      className={`px-4 py-3 font-semibold ${
                         isCredit ? 'text-emerald-700' : 'text-amber-900'
                       }`}
                     >
-                      {isCredit ? '+' : '−'}
+                      {isCredit ? '+' : 'âˆ’'}
                       {formatInr(t.amountPaise)}
                     </td>
                     <td className="px-4 py-3 font-bold text-ink-950">

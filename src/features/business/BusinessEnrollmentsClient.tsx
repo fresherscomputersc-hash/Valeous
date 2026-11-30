@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -113,7 +113,7 @@ export function BusinessEnrollmentsClient({
                 <StatusBadge status={item.status} />
                 <Link
                   href={`/creators/${item.influencerHandle}`}
-                  className="inline-flex items-center gap-1 text-base font-extrabold text-ink-950 hover:text-brand-700 hover:underline"
+                  className="inline-flex items-center gap-1 text-base font-semibold text-ink-950 hover:text-brand-700 hover:underline"
                 >
                   <span>
                     {item.influencerName} (@{item.influencerHandle})
@@ -121,7 +121,7 @@ export function BusinessEnrollmentsClient({
                   <UserCheck className="h-4 w-4 text-brand-600" />
                 </Link>
                 <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-semibold text-ink-700">
-                  {formatCompactNumber(item.followerCount)} followers • {item.influencerNiche}
+                  {formatCompactNumber(item.followerCount)} followers â€¢ {item.influencerNiche}
                 </span>
               </div>
 
@@ -140,7 +140,7 @@ export function BusinessEnrollmentsClient({
                   href={`/creators/${item.influencerHandle}`}
                   className="font-bold text-brand-700 hover:underline"
                 >
-                  View Creator Portfolio →
+                  View Creator Portfolio â†’
                 </Link>
                 {item.instagramUrl ? (
                   <a
@@ -173,7 +173,7 @@ export function BusinessEnrollmentsClient({
                   Active Promo Code
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <span className="font-mono text-sm font-black tracking-wider text-ink-950">
+                  <span className="font-mono text-sm font-semibold text-ink-950">
                     {item.promoCode}
                   </span>
                   <button
@@ -259,7 +259,7 @@ export function BusinessEnrollmentsClient({
           {item.status === 'PENDING' || item.status === 'PAUSED' ? (
             <div className="grid gap-3 border-t border-ink-100 pt-3 sm:grid-cols-12">
               <div className="sm:col-span-5">
-                <label className="block text-[11px] font-bold text-ink-600 uppercase">
+                <label className="block text-[11px] font-medium text-ink-600">
                   Assign Simple Promo Code
                 </label>
                 <input
@@ -276,7 +276,7 @@ export function BusinessEnrollmentsClient({
               </div>
 
               <div className="sm:col-span-4">
-                <label className="block text-[11px] font-bold text-ink-600 uppercase">
+                <label className="block text-[11px] font-medium text-ink-600">
                   Optional Reject Reason
                 </label>
                 <input

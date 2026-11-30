@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -71,7 +71,7 @@ export function InfluencerCampaignsClient({
               c.buyerDiscountPercent > 0
                 ? `Use my code ${c.promoCode} for ${c.buyerDiscountPercent}% OFF`
                 : `Checkout with my promo code ${c.promoCode}`
-            } 👉 ${trackedShortLink} #ad #collab`
+            } ðŸ‘‰ ${trackedShortLink} #ad #collab`
           : '';
 
         return (
@@ -90,7 +90,7 @@ export function InfluencerCampaignsClient({
                 <StatusBadge status={c.status} />
               </div>
 
-              <h3 className="text-lg font-extrabold text-ink-950">
+              <h3 className="text-lg font-semibold text-ink-950">
                 <Link href={`/products/${c.productSlug}`} className="hover:text-brand-700">
                   {c.productTitle}
                 </Link>
@@ -116,7 +116,7 @@ export function InfluencerCampaignsClient({
                       <Ticket className="mr-1 inline h-3.5 w-3.5" />
                       Your Social Media Promo Code
                     </p>
-                    <code className="font-mono text-xl font-black tracking-wider text-ink-950">
+                    <code className="font-mono text-xl font-semibold text-ink-950">
                       {c.promoCode}
                     </code>
                   </div>
@@ -207,23 +207,23 @@ export function InfluencerCampaignsClient({
                   <MousePointerClick className="mr-0.5 inline h-3 w-3" />
                   Clicks
                 </p>
-                <p className="font-extrabold text-ink-950">{c.clicksCount ?? 0}</p>
+                <p className="font-semibold text-ink-950">{c.clicksCount ?? 0}</p>
               </div>
               <div>
                 <p className="text-[11px] text-ink-500">Orders</p>
-                <p className="font-extrabold text-ink-950">
+                <p className="font-semibold text-ink-950">
                   {c.totalSalesCount} ({c.totalUnitsSold}u)
                 </p>
               </div>
               <div>
                 <p className="text-[11px] text-ink-500">Conv %</p>
-                <p className="font-extrabold text-brand-700">
+                <p className="font-semibold text-brand-700">
                   {c.conversionRatePercent ?? 0}%
                 </p>
               </div>
               <div>
                 <p className="text-[11px] text-ink-500">Earned</p>
-                <p className="font-extrabold text-emerald-700">
+                <p className="font-semibold text-emerald-700">
                   {formatInr(c.totalCommissionPaise)}
                 </p>
               </div>

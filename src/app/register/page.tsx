@@ -1,9 +1,9 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Briefcase, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { Briefcase, ShieldCheck, Award, User } from 'lucide-react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { useToast } from '@/components/ui/ToastProvider';
 
@@ -107,7 +107,7 @@ function RegisterFormInner() {
   return (
     <div className="mx-auto max-w-xl py-6">
       <div className="surface-card p-6 sm:p-8">
-        <h1 className="text-2xl font-extrabold text-ink-950">Join VALUEOUS</h1>
+        <h1 className="text-2xl font-semibold text-ink-950">Join VALUEOUS</h1>
         <p className="mt-1 text-xs text-ink-600">
           Choose your account type to access specialized tools and workflows:
         </p>
@@ -125,7 +125,7 @@ function RegisterFormInner() {
             }`}
           >
             <User className="h-5 w-5 text-brand-600" />
-            <p className="mt-1.5 text-sm font-extrabold text-ink-950">I’m a Customer</p>
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Customer</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Discover trusted offers, save picks &amp; shop with value.
             </p>
@@ -141,8 +141,8 @@ function RegisterFormInner() {
                 : 'border-ink-200 bg-white hover:border-ink-300'
             }`}
           >
-            <Sparkles className="h-5 w-5 text-creator-600" />
-            <p className="mt-1.5 text-sm font-extrabold text-ink-950">I’m a Creator</p>
+            <Award className="h-5 w-5 text-creator-600" />
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Creator</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Enroll in products, share promo codes &amp; earn per sale.
             </p>
@@ -159,7 +159,7 @@ function RegisterFormInner() {
             }`}
           >
             <Briefcase className="h-5 w-5 text-business-600" />
-            <p className="mt-1.5 text-sm font-extrabold text-ink-950">I’m a Business</p>
+            <p className="mt-1.5 text-sm font-semibold text-ink-950">Iâ€™m a Business</p>
             <p className="mt-0.5 text-[11px] text-ink-600">
               Post products, set commissions &amp; grow via creators.
             </p>
@@ -298,7 +298,7 @@ function RegisterFormInner() {
                 </div>
                 <p className="text-[11px] text-ink-500">
                   {passwordStrength <= 2
-                    ? 'Weak password — use uppercase, lowercase and numbers.'
+                    ? 'Weak password â€” use uppercase, lowercase and numbers.'
                     : 'Strong cryptographic password.'}
                 </p>
               </div>
@@ -332,7 +332,7 @@ function RegisterFormInner() {
             className="btn-primary min-h-[44px] w-full py-3"
           >
             {loading ? (
-              'Creating account…'
+              'Creating accountâ€¦'
             ) : (
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4" />

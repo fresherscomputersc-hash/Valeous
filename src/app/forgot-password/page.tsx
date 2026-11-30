@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="mx-auto max-w-md py-6">
       <div className="surface-card p-6 sm:p-8">
-        <h1 className="text-2xl font-extrabold text-ink-950">Reset your password</h1>
+        <h1 className="text-2xl font-semibold text-ink-950">Reset your password</h1>
         <p className="mt-1 text-sm text-ink-600">
           Enter your email address and we will send a single-use recovery link valid for 30 minutes.
         </p>
@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-              {loading ? 'Sending recovery link…' : 'Send recovery link'}
+              {loading ? 'Sending recovery linkâ€¦' : 'Send recovery link'}
             </button>
 
             <div className="text-center">

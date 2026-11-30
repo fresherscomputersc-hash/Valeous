@@ -1,7 +1,7 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ShieldCheck, Award } from 'lucide-react';
 import { useToast } from '@/components/ui/ToastProvider';
 
 const PROOF_TYPES = ['Visited', 'Researched', 'Gifted', 'Paid'] as const;
@@ -57,9 +57,9 @@ export default function CreatorStudioPage() {
     {
       id: 'post-102',
       title: 'Coastal Tasting Menu Breakdown',
-      serviceName: 'Chef’s 5-Course Coastal Tasting Experience',
+      serviceName: 'Chefâ€™s 5-Course Coastal Tasting Experience',
       proofType: 'Paid',
-      caption: 'Sponsored tasting collaboration — transparent exclusions noted in listing.',
+      caption: 'Sponsored tasting collaboration â€” transparent exclusions noted in listing.',
       createdAt: '2026-11-26',
     },
   ]);
@@ -101,7 +101,7 @@ export default function CreatorStudioPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Creator Content Studio &amp; Disclosure Badges
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -112,8 +112,8 @@ export default function CreatorStudioPage() {
       </div>
 
       <form onSubmit={handlePublish} className="surface-card space-y-4 p-6">
-        <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
-          <Sparkles className="h-5 w-5 text-creator-700" />
+        <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
+          <Award className="h-5 w-5 text-creator-700" />
           Publish Proof-Badged Recommendation
         </h2>
 
@@ -151,7 +151,7 @@ export default function CreatorStudioPage() {
               className="input-field min-h-[44px]"
             >
               <option>Ayurvedic Deep Tissue & Recovery Session (60 min)</option>
-              <option>Chef’s 5-Course Coastal Tasting Experience</option>
+              <option>Chefâ€™s 5-Course Coastal Tasting Experience</option>
               <option>1-on-1 Mobility & Strength Diagnostic</option>
             </select>
           </div>
@@ -216,7 +216,7 @@ export default function CreatorStudioPage() {
 
       {/* Published Studio Posts */}
       <div className="space-y-3">
-        <h2 className="text-base font-extrabold text-ink-950">
+        <h2 className="text-base font-semibold text-ink-950">
           Your Published Recommendations ({posts.length})
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -232,7 +232,7 @@ export default function CreatorStudioPage() {
                   </span>
                   <span className="text-[11px] text-ink-500">{post.createdAt}</span>
                 </div>
-                <h3 className="text-sm font-extrabold text-ink-950">{post.title}</h3>
+                <h3 className="text-sm font-semibold text-ink-950">{post.title}</h3>
                 <p className="text-[11px] font-semibold text-brand-700">{post.serviceName}</p>
                 <p className="text-xs text-ink-700">{post.caption}</p>
               </article>

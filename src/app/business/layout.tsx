@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -28,7 +28,7 @@ export default function BusinessLayout({
   if (!ready || !actor || actor.user.role !== 'BUSINESS' || !actor.businessProfile) {
     return (
       <div className="py-12 text-center text-xs text-ink-500">
-        Loading Business Hub…
+        Loading Business Hubâ€¦
       </div>
     );
   }
@@ -44,8 +44,8 @@ export default function BusinessLayout({
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-sky-200 bg-sky-50/50 px-5 py-3.5">
         <div>
-          <p className="text-xs font-extrabold tracking-wider text-sky-900 uppercase">
-            Business Hub — {actor.businessProfile.brandName}
+          <p className="text-xs font-semibold text-sky-900 uppercase">
+            Business Hub â€” {actor.businessProfile.brandName}
           </p>
         </div>
 

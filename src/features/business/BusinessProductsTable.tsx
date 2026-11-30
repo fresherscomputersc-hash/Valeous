@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -61,7 +61,7 @@ export function BusinessProductsTable({ items }: { items: BusinessProductRow[] }
   return (
     <div className="surface-card overflow-x-auto">
       <table className="w-full text-left text-xs">
-        <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+        <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
           <tr>
             <th className="px-4 py-3">Product</th>
             <th className="px-4 py-3">Retail / Commission</th>
@@ -92,7 +92,7 @@ export function BusinessProductsTable({ items }: { items: BusinessProductRow[] }
                     ? `${formatInr(p.commissionFixedPaise)} / sale`
                     : `${p.commissionPercent}% commission`}
                   {p.buyerDiscountPercent > 0
-                    ? ` • ${p.buyerDiscountPercent}% buyer off`
+                    ? ` â€¢ ${p.buyerDiscountPercent}% buyer off`
                     : ''}
                 </p>
               </td>

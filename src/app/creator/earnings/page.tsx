@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { ArrowDownToLine, CheckCircle2, Wallet } from 'lucide-react';
@@ -58,7 +58,7 @@ export default function CreatorEarningsPage() {
     ]);
     notify(
       reqPaise > 1000000
-        ? 'Withdrawal requested (above ₹10,000 threshold: requires four-eyes admin approval).'
+        ? 'Withdrawal requested (above â‚¹10,000 threshold: requires four-eyes admin approval).'
         : 'Withdrawal requested and queued for settlement.',
       'success'
     );
@@ -67,7 +67,7 @@ export default function CreatorEarningsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Creator Earnings &amp; Withdrawals
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -81,11 +81,11 @@ export default function CreatorEarningsPage() {
           className="surface-card space-y-4 p-5 lg:col-span-2"
         >
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
               <Wallet className="h-5 w-5 text-brand-700" />
               Request Withdrawal
             </h2>
-            <span className="text-sm font-black text-brand-700">
+            <span className="text-sm font-semibold text-brand-700">
               {formatInr(availablePaise)}
             </span>
           </div>
@@ -125,7 +125,7 @@ export default function CreatorEarningsPage() {
         </form>
 
         <section className="surface-card space-y-3 p-5 lg:col-span-3">
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Payout History &amp; UTR Receipts
           </h2>
           <div className="space-y-3">
@@ -135,11 +135,11 @@ export default function CreatorEarningsPage() {
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-200 p-3.5 text-xs"
               >
                 <div>
-                  <p className="text-sm font-extrabold text-ink-950">
+                  <p className="text-sm font-semibold text-ink-950">
                     {formatInr(w.amountPaise)}
                   </p>
                   <p className="text-ink-600">
-                    To <span className="font-mono">{w.destination}</span> · {w.requestedAt}
+                    To <span className="font-mono">{w.destination}</span> Â· {w.requestedAt}
                   </p>
                   {w.utr && (
                     <p className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700">
