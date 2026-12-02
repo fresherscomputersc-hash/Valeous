@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -217,6 +217,7 @@ export function AdminConsoleClient({
 
           <div className="flex items-center gap-2">
             <select
+              aria-label="Filter payout requests by status"
               value={payoutFilter}
               onChange={(e) => setPayoutFilter(e.target.value)}
               className="input-field w-36 py-1.5 text-xs"
@@ -237,7 +238,7 @@ export function AdminConsoleClient({
           </div>
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
@@ -336,7 +337,7 @@ export function AdminConsoleClient({
           />
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
@@ -387,7 +388,7 @@ export function AdminConsoleClient({
         <h2 className="text-xl font-semibold text-ink-950">
           Immutable Security &amp; Ledger Audit Trail
         </h2>
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>

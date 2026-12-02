@@ -282,5 +282,21 @@ export async function resolveBookingAttribution(params: {
     .where(eq(attributionEvents.id, winningEvent.id))
     .returning();
 
+  await recordAuditLog({
+    actorUserId: params.bookingUserId,
+    action: 'ATTRIBUTION_RESOLVED',
+    targetType: 'BOOKING',
+    targetId: params.bookingId,
+    metadata: {
+      winningEventId: winningEvent.id,
+      winningCreatorId: winningEvent.creatorId,
+      winningEventType: winningEvent.eventType,
+      priorityRule:
+        params.explicitCode && winningEvent.code === params.explicitCode
+          ? 'EXPLICIT_CODE_PRIORITY'
+          : 'MOST_RECENT_CLICK_IN_WINDOW',
+    },
+  });
+
   return bound!;
 }

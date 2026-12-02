@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { toErrorResponse } from '@/lib/errors';
 import { verifyMutationOrigin } from '@/server/auth/session';
-import { requireActor } from '@/server/permissions/rbac';
+import { assertBookingAccess, requireActor } from '@/server/permissions/rbac';
 import { bookingStateEnum, type BookingState } from '@/server/db/schema';
-import { transitionBookingState } from '@/server/services/booking.service';
+import { getBookingWithEvents, transitionBookingState } from '@/server/services/booking.service';
 
 export async function POST(
   request: NextRequest,
@@ -21,6 +21,15 @@ export async function POST(
         { status: 400 }
       );
     }
+
+    const { booking: existing } = await getBookingWithEvents(id);
+    await assertBookingAccess({
+      actor,
+      booking: existing,
+      allowCustomerOwner: true,
+      allowedOrgRoles: ['ORG_OWNER', 'BRANCH_MANAGER', 'STAFF'],
+      attemptLabel: 'TRANSITION_BOOKING',
+    });
 
     const booking = await transitionBookingState({
       bookingId: id,

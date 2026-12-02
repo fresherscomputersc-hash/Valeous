@@ -8,6 +8,7 @@ import {
 } from '@/server/db/schema';
 import { recordAuditLog } from '@/server/audit/audit.service';
 import { createUserNotification } from '@/server/services/notification.service';
+import { assertPayeeEligibleForPayout } from '@/server/services/passport.service';
 
 export const FOUR_EYES_THRESHOLD_PAISE = 100_000; // ₹1,000
 
@@ -105,6 +106,12 @@ export async function approveFourEyesPayout(params: {
     if (payout.requestedByUserId === params.adminUserId) {
       throw new AppError('FORBIDDEN', 'Requester cannot approve their own payout.', 403);
     }
+
+    await assertPayeeEligibleForPayout({
+      payeeType: payout.payeeType as 'CREATOR' | 'ORGANISATION',
+      payeeId: payout.payeeId,
+      actorUserId: params.adminUserId,
+    });
 
     const requiresFourEyes = payout.amountPaise >= FOUR_EYES_THRESHOLD_PAISE;
 

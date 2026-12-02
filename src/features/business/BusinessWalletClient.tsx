@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { CreditCard, Download, PlusCircle, Wallet } from 'lucide-react';
@@ -259,7 +259,7 @@ export function BusinessWalletClient() {
           </button>
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Wallet transactions table">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
@@ -284,7 +284,7 @@ export function BusinessWalletClient() {
                     <td className="px-4 py-3 text-ink-800">
                       <p className="font-medium">{t.description}</p>
                       {t.reference ? (
-                        <p className="font-mono text-[10px] text-ink-400">
+                        <p className="font-mono text-[10px] text-ink-500">
                           Ref: {t.reference}
                         </p>
                       ) : null}

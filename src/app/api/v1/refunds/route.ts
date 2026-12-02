@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { toErrorResponse } from '@/lib/errors';
 import { verifyMutationOrigin } from '@/server/auth/session';
-import { requireActor } from '@/server/permissions/rbac';
+import { assertBookingAccess, requireActor } from '@/server/permissions/rbac';
+import { getBookingWithEvents } from '@/server/services/booking.service';
 import { requestAndProcessBookingRefund } from '@/server/services/refund.service';
 
 export async function POST(request: NextRequest) {
@@ -15,6 +16,14 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+    const { booking } = await getBookingWithEvents(body.bookingId);
+    await assertBookingAccess({
+      actor,
+      booking,
+      allowCustomerOwner: true,
+      allowedOrgRoles: ['ORG_OWNER', 'BRANCH_MANAGER', 'FINANCE'],
+      attemptLabel: 'REQUEST_REFUND',
+    });
     const refund = await requestAndProcessBookingRefund({
       bookingId: body.bookingId,
       actorUserId: actor.user.id,

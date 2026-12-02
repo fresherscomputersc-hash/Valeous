@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -176,7 +176,7 @@ export default function BusinessDashboardPage() {
             No promo-code sales logged yet.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable data table">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
