@@ -31,7 +31,11 @@ const config: Config = {
       },
       transitionDuration: {
         fast: '150ms',
-        normal: '200ms',
+        normal: '220ms',
+        focal: '420ms',
+      },
+      transitionTimingFunction: {
+        arrive: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       colors: {
         primary: '#2B68C4',
