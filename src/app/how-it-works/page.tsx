@@ -22,8 +22,7 @@ export default function HowItWorksPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 py-4">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-medium text-brand-600">Platform workflow</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
           How VALUEOUS works
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-600">

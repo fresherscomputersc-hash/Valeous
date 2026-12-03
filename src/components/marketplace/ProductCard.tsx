@@ -132,7 +132,10 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
             className="inline-flex min-h-[36px] items-center gap-1 font-medium text-brand-600 transition-colors hover:text-brand-700"
           >
             <span>View offer &amp; payout</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-fast group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>
