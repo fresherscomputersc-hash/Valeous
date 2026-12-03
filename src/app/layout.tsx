@@ -81,7 +81,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-ink-50 font-sans text-ink-950 antialiased">
+      <body className="flex min-h-screen flex-col bg-[#f8f7f4] font-sans text-ink-950 antialiased">
         <ToastProvider>
           <AuthProvider initialActor={actor}>
             <a

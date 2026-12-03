@@ -12,8 +12,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 py-4">
       <div>
-        <p className="text-xs font-medium text-brand-600">Support &amp; compliance</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink-950">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink-950">
           Support, onboarding &amp; compliance
         </h1>
         <p className="mt-2 text-sm text-ink-600">

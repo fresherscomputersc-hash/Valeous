@@ -12,8 +12,7 @@ export default function PricingPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10 py-4">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-medium text-brand-600">Transparent INR pricing</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink-950 sm:text-4xl">
           Simple, performance-only pricing
         </h1>
         <p className="mt-2 text-sm text-ink-600">

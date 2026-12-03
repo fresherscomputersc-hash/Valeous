@@ -1,15 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import {
   Award,
   BadgeCheck,
   Briefcase,
   FileCheck2,
-  Link2,
   ShieldCheck,
   User,
-  Wallet,
 } from 'lucide-react';
 import {
   listAllCategories,
@@ -17,20 +14,14 @@ import {
 } from '@/server/services/marketplace.service';
 import { ProductCard, type ProductCardItem } from '@/components/marketplace/ProductCard';
 import { HeroCtaButtons } from '@/components/marketplace/HeroCtaButtons';
+import { HeroValueStage } from '@/components/marketplace/HeroValueStage';
+import { PlatformBannerStrip } from '@/components/marketplace/PlatformBannerStrip';
+import { RoleShowcase } from '@/components/marketplace/RoleShowcase';
 import { FilterBar } from '@/components/marketplace/FilterBar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StepCard } from '@/components/ui/StepCard';
 import { TrustBadge } from '@/components/ui/TrustBadge';
-import { RoleCard } from '@/components/ui/RoleCard';
 import { Accordion, type AccordionItem } from '@/components/ui/Accordion';
-
-const HeroAmbientVisual = dynamic(
-  () =>
-    import('@/components/marketplace/HeroAmbientVisual').then(
-      (mod) => mod.HeroAmbientVisual
-    ),
-  { ssr: true }
-);
 
 const FAQ_ITEMS: AccordionItem[] = [
   {
@@ -98,64 +89,31 @@ export default async function HomeMarketplacePage({
 
   return (
     <div className="space-y-16">
-      {/* 1. Hero: Value Proposition + 3 Role CTAs */}
-      <section className="relative overflow-hidden rounded-2xl border border-ink-200 bg-white px-6 py-8 sm:px-10 sm:py-12">
-        <HeroAmbientVisual />
-
-        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/90 px-3 py-1 text-xs font-medium text-ink-700">
-              <span className="h-2 w-2 rounded-full bg-creator-500" aria-hidden="true" />
-              <span>INR-settled creator commerce for Indian D2C brands</span>
-            </div>
-
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink-950 sm:text-[44px] sm:leading-[1.12]">
-              Proof-backed offers for buyers. Verified INR payouts for creators.
+      {/* 1. Hero: Clear 3-Second Value Proposition + Interactive INR Settlement Stage */}
+      <section className="rounded-2xl border border-ink-200 bg-white px-5 py-7 sm:px-9 sm:py-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h1 className="text-3xl font-semibold tracking-tight text-ink-950 sm:text-[42px] sm:leading-[1.1]">
+              Pay only for verified sales. Earn in INR per order.
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-base">
-              D2C businesses fund an INR wallet and pay only when a tracked promo code drives a real sale. Creators earn transparent per-sale commissions with ASCI #ad kits. Customers discover honest, proof-tagged offers.
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-600 sm:text-base">
+              Indian D2C brands fund an INR wallet and set per-sale rewards. Creators share tracked promo codes with ASCI #ad kits—and buyers get real discounts backed by proof.
             </p>
 
             <HeroCtaButtons />
           </div>
 
-          <div className="rounded-xl border border-ink-200 bg-white/95 p-5 lg:col-span-4">
-            <p className="text-xs font-medium text-ink-500">Platform guarantees</p>
-            <ul className="mt-3 space-y-3 text-xs">
-              <li className="flex items-start gap-2.5">
-                <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-ink-950">100% INR double-entry ledger</p>
-                  <p className="mt-0.5 text-ink-600">
-                    Exact paise accounting with UPI/IMPS withdrawals &amp; UTR receipts.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-creator-700" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-ink-950">Tracked /r/CODE &amp; webhooks</p>
-                  <p className="mt-0.5 text-ink-600">
-                    Unique codes reconciled via HMAC webhooks, CSV, or order sync.
-                  </p>
-                </div>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-business-600" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-ink-950">ASCI #ad compliant by default</p>
-                  <p className="mt-0.5 text-ink-600">
-                    Built-in disclosure kits and proof-type tags on recommendations.
-                  </p>
-                </div>
-              </li>
-            </ul>
+          <div className="lg:col-span-6">
+            <HeroValueStage />
           </div>
         </div>
       </section>
 
-      {/* 2. How Value Flows (3 simple steps) */}
+      {/* Animated Platform Guarantee Banner */}
+      <PlatformBannerStrip />
+
+      {/* 2. How Value Flows */}
       <section aria-labelledby="how-value-flows-heading" className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -163,10 +121,10 @@ export default async function HomeMarketplacePage({
               id="how-value-flows-heading"
               className="text-2xl font-semibold tracking-tight text-ink-950"
             >
-              How value flows
+              How value flows on VALUEOUS
             </h2>
             <p className="mt-1 text-sm text-ink-600">
-              Three clear steps from product listing to verified UPI payout.
+              Every order moves through one accountable INR ledger from brand wallet to UPI.
             </p>
           </div>
           <Link
@@ -213,10 +171,10 @@ export default async function HomeMarketplacePage({
               id="campaigns-heading"
               className="text-2xl font-semibold tracking-tight text-ink-950 tabular-nums"
             >
-              Featured campaigns ({paginated.totalCount})
+              Open product campaigns ({paginated.totalCount})
             </h2>
             <p className="mt-1 text-sm text-ink-600">
-              Every card shows the exact retail price, buyer discount, and creator payout formula.
+              Every card shows the exact retail MRP, buyer discount, and creator payout formula.
             </p>
           </div>
           {sp.q || sp.category || sp.commissionType ? (
@@ -318,63 +276,18 @@ export default async function HomeMarketplacePage({
         </div>
       </section>
 
-      {/* 5. Role-Specific Benefits */}
+      {/* 5. Role-Specific Interactive Showcase */}
       <section aria-labelledby="roles-heading" className="space-y-6">
         <div className="max-w-2xl">
           <h2 id="roles-heading" className="text-2xl font-semibold tracking-tight text-ink-950">
             Built for all three sides of the transaction
           </h2>
           <p className="mt-1 text-sm text-ink-600">
-            Pick your role to see the tools and ledger tailored to your workflow.
+            Switch tabs to see how VALUEOUS protects your money, time, and trust.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <RoleCard
-            tone="business"
-            roleLabel="For Businesses"
-            headline="Outcome-only creator growth"
-            description="Launch campaigns in minutes with zero monthly retainers. Fund your INR wallet and pay only when a creator’s code converts."
-            bullets={[
-              'Fixed ₹/unit or % commission rules',
-              'HMAC store webhooks, CSV import, or manual sync',
-              '7-day return clearance hold & 1-click reversal',
-            ]}
-            ctaLabel="Create Business account"
-            ctaHref="/register?role=BUSINESS"
-            icon={<Briefcase className="h-4 w-4" />}
-          />
-
-          <RoleCard
-            tone="creator"
-            roleLabel="For Creators"
-            headline="Keep 100% of your payout"
-            description="Browse transparent INR offers, apply in one click, and turn honest recommendations into trackable income."
-            bullets={[
-              'Personal promo code + /r/CODE short-link',
-              'Public creator portfolio (/creators/handle)',
-              'Withdraw from ₹200 via UPI or Bank IMPS',
-            ]}
-            ctaLabel="Create Creator account"
-            ctaHref="/register?role=INFLUENCER"
-            icon={<Award className="h-4 w-4" />}
-          />
-
-          <RoleCard
-            tone="customer"
-            roleLabel="For Customers"
-            headline="Shop with proof-backed value"
-            description="Skip fake coupon sites. Discover verified brand discounts shared by creators who disclose how they tested the product."
-            bullets={[
-              'Verified promo codes directly from creators',
-              'Clear buyer discount % and retail MRP',
-              'Value Passport to save offers & track requests',
-            ]}
-            ctaLabel="Create Customer account"
-            ctaHref="/register?role=CUSTOMER"
-            icon={<User className="h-4 w-4" />}
-          />
-        </div>
+        <RoleShowcase />
       </section>
 
       {/* 6. FAQ */}
