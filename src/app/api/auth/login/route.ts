@@ -19,7 +19,18 @@ export async function POST(request: NextRequest) {
       windowMs: 15 * 60 * 1000,
     });
 
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
+    const normalizedEmail =
+      typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+    if (normalizedEmail) {
+      await enforcePersistentRateLimit({
+        namespace: 'auth:login:account',
+        key: normalizedEmail,
+        limit: 15,
+        windowMs: 15 * 60 * 1000,
+      });
+    }
+
     const { user, session } = await loginUser(body, meta);
 
     const response = NextResponse.json(
