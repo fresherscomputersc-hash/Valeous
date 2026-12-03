@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { asc, eq, sql } from 'drizzle-orm';
 import { AppError } from '@/lib/errors';
-import { getEnv } from '@/lib/env';
+import { getEnv, requireProductionSecret } from '@/lib/env';
 import { getDb } from '@/server/db';
 import { bookings, checkinScans, qrTokens, tickets } from '@/server/db/schema';
 import { transitionBookingState } from './booking.service';
@@ -9,7 +9,11 @@ import { recordAuditLog } from '@/server/audit/audit.service';
 import { isOrgMemberWithRole } from '@/server/permissions/rbac';
 
 function getQrSigningSecret(): string {
-  return getEnv().CLAIM_CODE_SECRET || getEnv().JWT_SECRET || 'dev-qr-signing-secret-32-chars';
+  const env = getEnv();
+  return requireProductionSecret(
+    'CLAIM_CODE_SECRET',
+    env.CLAIM_CODE_SECRET || env.JWT_SECRET
+  );
 }
 
 function signTokenPayload(payload: string): string {
@@ -120,11 +124,11 @@ export async function scanQrToken(
     );
     const qrRow = locked[0] as
       | {
-          id: string;
-          ticket_id: string;
-          consumed_at: string | null;
-          consumed_device_id: string | null;
-        }
+        id: string;
+        ticket_id: string;
+        consumed_at: string | null;
+        consumed_device_id: string | null;
+      }
       | undefined;
 
     if (!qrRow || qrRow.ticket_id !== ticketId) {
@@ -292,11 +296,11 @@ export async function syncOfflineCheckins(
       );
       const qrRow = lockedQr[0] as
         | {
-            id: string;
-            ticket_id: string;
-            consumed_at: string | null;
-            consumed_device_id: string | null;
-          }
+          id: string;
+          ticket_id: string;
+          consumed_at: string | null;
+          consumed_device_id: string | null;
+        }
         | undefined;
 
       if (!qrRow || qrRow.ticket_id !== scan.ticketId) {
