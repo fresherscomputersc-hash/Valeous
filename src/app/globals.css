@@ -60,7 +60,7 @@
 
   @keyframes stage-arrive {
     0% {
-      opacity: 0.72;
+      opacity: 1;
       transform: translateY(4px);
     }
     100% {
