@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -613,6 +613,7 @@ export function BusinessSalesLoggerClient({
               className="input-field w-48 py-1.5 text-xs"
             />
             <select
+              aria-label="Filter sales ledger by status"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
@@ -641,7 +642,7 @@ export function BusinessSalesLoggerClient({
             No matching promo-code sales found.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Sales ledger table">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
@@ -662,7 +663,7 @@ export function BusinessSalesLoggerClient({
                     <tr key={s.id} className="hover:bg-ink-50/40">
                       <td className="px-4 py-3 text-ink-600">
                         <p>{formatDateTime(s.soldAt)}</p>
-                        <p className="text-[10px] text-ink-400">
+                        <p className="text-[10px] text-ink-500">
                           {s.orderReference || 'No ref'} · {s.source || 'MANUAL'}
                         </p>
                       </td>
@@ -679,7 +680,7 @@ export function BusinessSalesLoggerClient({
                       <td
                         className={`px-4 py-3 font-semibold ${
                           st === 'REFUNDED'
-                            ? 'line-through text-ink-400'
+                            ? 'line-through text-ink-500'
                             : 'text-emerald-700'
                         }`}
                       >

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -515,12 +515,14 @@ export default function BusinessKycPage() {
               value={newBranchName}
               onChange={(e) => setNewBranchName(e.target.value)}
               placeholder="Branch name"
+              aria-label="New branch name"
               className="input-field min-h-[44px] text-xs"
             />
             <input
               value={newBranchCity}
               onChange={(e) => setNewBranchCity(e.target.value)}
               placeholder="City"
+              aria-label="New branch city"
               className="input-field min-h-[44px] text-xs"
             />
             <button
@@ -536,6 +538,7 @@ export default function BusinessKycPage() {
             value={newBranchAddress}
             onChange={(e) => setNewBranchAddress(e.target.value)}
             placeholder="Street address (optional)"
+            aria-label="New branch street address"
             className="input-field min-h-[44px] text-xs"
           />
         </section>
@@ -575,11 +578,13 @@ export default function BusinessKycPage() {
               value={newStaffName}
               onChange={(e) => setNewStaffName(e.target.value)}
               placeholder="Staff full name"
+              aria-label="Staff full name"
               className="input-field min-h-[44px] text-xs"
             />
             <select
               value={newStaffRole}
               onChange={(e) => setNewStaffRole(e.target.value)}
+              aria-label="Staff role"
               className="input-field min-h-[44px] text-xs"
             >
               <option>Check-in Coordinator</option>

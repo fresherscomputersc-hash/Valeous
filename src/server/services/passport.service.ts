@@ -1,12 +1,14 @@
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import { AppError } from '@/lib/errors';
 import { getDb } from '@/server/db';
 import {
   creatorProfiles,
   fourEyesPayouts,
+  moderationCases,
   needResponses,
   needs,
   offerClaims,
+  organisations,
   redemptions,
 } from '@/server/db/schema';
 import { recordAuditLog } from '@/server/audit/audit.service';
@@ -189,6 +191,79 @@ export async function redeemOfferClaimAtomic(params: {
   });
 }
 
+export async function assertPayeeEligibleForPayout(params: {
+  payeeType: 'CREATOR' | 'ORGANISATION';
+  payeeId: string;
+  actorUserId: string;
+}) {
+  const db = getDb();
+
+  if (params.payeeType === 'ORGANISATION') {
+    const [org] = await db
+      .select()
+      .from(organisations)
+      .where(eq(organisations.id, params.payeeId))
+      .limit(1);
+
+    if (!org) {
+      throw new AppError('NOT_FOUND', 'Organisation not found.', 404);
+    }
+    if (org.verificationStatus !== 'APPROVED') {
+      await recordAuditLog({
+        actorUserId: params.actorUserId,
+        action: 'PAYOUT_HELD_UNVERIFIED',
+        targetType: 'ORGANISATION',
+        targetId: params.payeeId,
+        reason: `Business KYC verification status is ${org.verificationStatus}`,
+      });
+      throw new AppError(
+        'VERIFICATION_INCOMPLETE',
+        `Payout held: business KYC verification is incomplete (${org.verificationStatus}).`,
+        403
+      );
+    }
+    return;
+  }
+
+  const [creator] = await db
+    .select()
+    .from(creatorProfiles)
+    .where(eq(creatorProfiles.id, params.payeeId))
+    .limit(1);
+
+  if (!creator || creator.status !== 'APPROVED') {
+    throw new AppError('FORBIDDEN', 'Only approved creators can request withdrawals.', 403);
+  }
+
+  const openDisputes = await db
+    .select({ id: moderationCases.id, reason: moderationCases.reason })
+    .from(moderationCases)
+    .where(
+      and(
+        inArray(moderationCases.category, ['DELIVERABLE_DISPUTE', 'DISPUTE']),
+        eq(moderationCases.subjectId, params.payeeId),
+        notInArray(moderationCases.status, ['DECIDED', 'CLOSED'])
+      )
+    )
+    .limit(1);
+
+  if (openDisputes.length > 0) {
+    await recordAuditLog({
+      actorUserId: params.actorUserId,
+      action: 'PAYOUT_HELD_DISPUTE',
+      targetType: 'CREATOR_PROFILE',
+      targetId: params.payeeId,
+      reason: openDisputes[0]!.reason,
+      metadata: { caseId: openDisputes[0]!.id },
+    });
+    throw new AppError(
+      'DISPUTE_HOLD',
+      `Payout held pending deliverable dispute review (case ${openDisputes[0]!.id}).`,
+      409
+    );
+  }
+}
+
 export async function requestCreatorWithdrawal(params: {
   creatorId: string;
   actorUserId: string;
@@ -202,17 +277,13 @@ export async function requestCreatorWithdrawal(params: {
     );
   }
 
+  await assertPayeeEligibleForPayout({
+    payeeType: 'CREATOR',
+    payeeId: params.creatorId,
+    actorUserId: params.actorUserId,
+  });
+
   const db = getDb();
-  const [creator] = await db
-    .select()
-    .from(creatorProfiles)
-    .where(eq(creatorProfiles.id, params.creatorId))
-    .limit(1);
-
-  if (!creator || creator.status !== 'APPROVED') {
-    throw new AppError('FORBIDDEN', 'Only approved creators can request withdrawals.', 403);
-  }
-
   const [payout] = await db
     .insert(fourEyesPayouts)
     .values({
@@ -230,6 +301,44 @@ export async function requestCreatorWithdrawal(params: {
     targetType: 'FOUR_EYES_PAYOUT',
     targetId: payout!.id,
     metadata: { creatorId: params.creatorId, amountPaise: params.amountPaise },
+  });
+
+  return payout!;
+}
+
+export async function requestOrganisationPayout(params: {
+  organisationId: string;
+  actorUserId: string;
+  amountPaise: number;
+}) {
+  if (!Number.isInteger(params.amountPaise) || params.amountPaise <= 0) {
+    throw new AppError('VALIDATION_ERROR', 'Payout amountPaise must be a positive integer.', 400);
+  }
+
+  await assertPayeeEligibleForPayout({
+    payeeType: 'ORGANISATION',
+    payeeId: params.organisationId,
+    actorUserId: params.actorUserId,
+  });
+
+  const db = getDb();
+  const [payout] = await db
+    .insert(fourEyesPayouts)
+    .values({
+      payeeType: 'ORGANISATION',
+      payeeId: params.organisationId,
+      amountPaise: params.amountPaise,
+      status: 'PENDING_FIRST_APPROVAL',
+      requestedByUserId: params.actorUserId,
+    })
+    .returning();
+
+  await recordAuditLog({
+    actorUserId: params.actorUserId,
+    action: 'ORG_PAYOUT_REQUESTED',
+    targetType: 'FOUR_EYES_PAYOUT',
+    targetId: payout!.id,
+    metadata: { organisationId: params.organisationId, amountPaise: params.amountPaise },
   });
 
   return payout!;

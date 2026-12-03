@@ -9,6 +9,7 @@ import {
   resolveActorFromRequest,
   type AuthenticatedActor,
 } from '@/server/auth/session';
+import { recordAuditLog } from '@/server/audit/audit.service';
 
 export async function requireActor(request?: NextRequest): Promise<AuthenticatedActor> {
   const actor = request
@@ -132,4 +133,65 @@ export async function requireOrgRole(
   }
 
   return actor;
+}
+
+export async function isOrgMemberWithRole(
+  userId: string,
+  organisationId: string,
+  allowedRoles: readonly OrgRole[],
+  branchId?: string | null
+): Promise<boolean> {
+  const db = getDb();
+  const branchCondition = branchId
+    ? or(eq(memberships.branchId, branchId), isNull(memberships.branchId))
+    : undefined;
+
+  const whereClause = branchCondition
+    ? and(
+        eq(memberships.userId, userId),
+        eq(memberships.organisationId, organisationId),
+        eq(memberships.status, 'ACTIVE'),
+        branchCondition
+      )
+    : and(
+        eq(memberships.userId, userId),
+        eq(memberships.organisationId, organisationId),
+        eq(memberships.status, 'ACTIVE')
+      );
+
+  const rows = await db.select().from(memberships).where(whereClause);
+  return rows.some((row) => allowedRoles.includes(row.orgRole as OrgRole));
+}
+
+export async function assertBookingAccess(params: {
+  actor: AuthenticatedActor;
+  booking: { id: string; userId: string; organisationId: string; branchId: string | null };
+  allowCustomerOwner: boolean;
+  allowedOrgRoles: readonly OrgRole[];
+  attemptLabel: string;
+}): Promise<void> {
+  if (params.actor.user.role === 'ADMIN') return;
+  if (params.allowCustomerOwner && params.booking.userId === params.actor.user.id) return;
+
+  const isOrgAuthorized = await isOrgMemberWithRole(
+    params.actor.user.id,
+    params.booking.organisationId,
+    params.allowedOrgRoles,
+    params.booking.branchId
+  );
+
+  if (isOrgAuthorized) return;
+
+  await recordAuditLog({
+    actorUserId: params.actor.user.id,
+    action: 'IDOR_ATTEMPT_BLOCKED',
+    targetType: 'BOOKING',
+    targetId: params.booking.id,
+    metadata: {
+      attempt: params.attemptLabel,
+      targetOrgId: params.booking.organisationId,
+    },
+  });
+
+  throw new AppError('FORBIDDEN', 'You do not have access to this booking.', 403);
 }

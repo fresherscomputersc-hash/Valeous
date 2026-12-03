@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -95,17 +95,24 @@ export function NotificationBell({ userId }: { userId: string }) {
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        aria-label="Notifications"
         onClick={() => {
           const next = !open;
           setOpen(next);
           if (next) void loadNotifications();
         }}
-        className="relative rounded-xl border border-ink-200 bg-white p-2 text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+        className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-ink-200 bg-white p-2 text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-4 w-4" aria-hidden="true" />
+        <span className="sr-only">
+          {unreadCount > 0
+            ? `Notifications (${unreadCount > 9 ? '9+' : unreadCount} unread)`
+            : 'Notifications'}
+        </span>
         {unreadCount > 0 ? (
-          <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white">
+          <span
+            aria-hidden="true"
+            className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white"
+          >
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         ) : null}
@@ -148,7 +155,7 @@ export function NotificationBell({ userId }: { userId: string }) {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-xs font-bold text-ink-950">{n.title}</p>
-                    <span className="shrink-0 text-[10px] text-ink-400">
+                    <span className="shrink-0 text-[10px] text-ink-500">
                       {formatShortDate(n.createdAt)}
                     </span>
                   </div>

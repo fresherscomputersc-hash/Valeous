@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -153,7 +153,7 @@ export function InfluencerWalletClient({
           <p className="mt-1 text-2xl font-semibold text-sky-800">
             {formatInr(wallet.pendingClearancePaise ?? 0)}
           </p>
-          <p className="mt-0.5 text-[10px] text-ink-400">7-day return hold</p>
+          <p className="mt-0.5 text-[10px] text-ink-500">7-day return hold</p>
         </div>
 
         <div className="surface-card p-5">
@@ -265,7 +265,7 @@ export function InfluencerWalletClient({
             No payout withdrawals requested yet.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable earnings table">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
@@ -331,7 +331,7 @@ export function InfluencerWalletClient({
             Sales made using your promo codes will appear here automatically.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable earnings table">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
@@ -367,7 +367,7 @@ export function InfluencerWalletClient({
                       <td
                         className={`px-4 py-3 font-semibold ${
                           st === 'REFUNDED'
-                            ? 'line-through text-ink-400'
+                            ? 'line-through text-ink-500'
                             : 'text-emerald-700'
                         }`}
                       >

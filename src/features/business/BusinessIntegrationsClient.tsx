@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Eye, EyeOff, RefreshCw, Send, Webhook } from 'lucide-react';
@@ -234,6 +234,7 @@ await fetch('${endpointUrl}', {
 
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="Select promo code for sample webhook payload"
             value={selectedCode}
             onChange={(e) => setSelectedCode(e.target.value)}
             className="input-field w-56 font-mono text-xs"
@@ -277,7 +278,7 @@ await fetch('${endpointUrl}', {
             {copiedField === 'code' ? 'Copied!' : 'Copy Snippet'}
           </button>
         </div>
-        <pre className="overflow-x-auto rounded-xl bg-ink-950 p-4 font-mono text-xs text-ink-100">
+        <pre tabIndex={0} aria-label="Webhook payload example" className="overflow-x-auto rounded-xl bg-ink-950 p-4 font-mono text-xs text-ink-100">
           {sampleCodeSnippet}
         </pre>
       </section>

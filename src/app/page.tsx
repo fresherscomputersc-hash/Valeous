@@ -212,7 +212,7 @@ export default async function HomeMarketplacePage({
 
             {paginated.totalPages > 1 ? (
               <div className="flex items-center justify-between pt-2 text-xs tabular-nums">
-                <span className="text-ink-500">
+                <span className="text-ink-600">
                   Page {paginated.page} of {paginated.totalPages} ({paginated.totalCount}{' '}
                   campaigns)
                 </span>
