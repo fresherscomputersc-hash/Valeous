@@ -143,7 +143,7 @@ export default function PayoutReceiptPage() {
           </div>
         ) : null}
 
-        <p className="border-t border-ink-100 pt-4 text-[11px] text-ink-400">
+        <p className="border-t border-ink-100 pt-4 text-[11px] text-ink-500">
           System-generated statement from VALUEOUS Affiliate Commission Ledger.
         </p>
       </div>

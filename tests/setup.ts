@@ -33,6 +33,13 @@ afterAll(async () => {
 });
 
 const APP_TABLES = [
+  'four_eyes_payouts',
+  'moderation_cases',
+  'attribution_events',
+  'campaign_creators',
+  'campaigns',
+  'creator_content',
+  'creator_profiles',
   'refunds',
   'reconciliation_items',
   'commission_records',

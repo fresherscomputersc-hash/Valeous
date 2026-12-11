@@ -163,7 +163,7 @@ export function HeroValueStage() {
         </div>
 
         {/* Receipt Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-ink-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-ink-600">
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5 text-creator-700" aria-hidden="true" />
             ASCI #ad kit attached · 7-day COD return protection

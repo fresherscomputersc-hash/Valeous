@@ -30,6 +30,7 @@ export function CampaignGridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <div
       className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      role="status"
       aria-busy="true"
       aria-label="Loading campaigns"
     >

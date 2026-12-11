@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -26,7 +26,7 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
   const [resendingVerify, setResendingVerify] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const { actor, clearSession } = useAuth();
+  const { actor } = useAuth();
   const { notify } = useToast();
 
   async function handleLogout() {
@@ -36,11 +36,8 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
       // clear client session even on network hiccup
     }
     setMobileOpen(false);
-    router.replace('/');
-    setTimeout(() => {
-      clearSession();
-    }, 60);
     notify('Signed out', 'info');
+    window.location.assign('/');
   }
 
   async function handleSendVerification() {
@@ -222,6 +219,7 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
               <Link
                 href="/settings/security"
                 title="Password & Active Sessions"
+                aria-label="Password & Active Sessions"
                 className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-700 transition-colors hover:bg-ink-50 hover:text-ink-950"
               >
                 <Lock className="h-4 w-4" />
@@ -472,23 +470,23 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
 
       {/* Mobile Sticky CTA Bar for logged-out visitors */}
       {!actor ? (
-        <div
+        <nav
           aria-label="Mobile quick actions"
           className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-ink-200 bg-white/95 px-4 py-2.5 backdrop-blur md:hidden"
         >
           <Link
             href="/#campaigns"
-            className="btn-secondary flex-1 justify-center py-2 text-xs"
+            className="btn-secondary min-h-[44px] flex-1 justify-center py-2 text-xs"
           >
             Browse offers
           </Link>
           <Link
             href="/register"
-            className="btn-primary flex-1 justify-center py-2 text-xs"
+            className="btn-primary min-h-[44px] flex-1 justify-center py-2 text-xs"
           >
             Join VALUEOUS
           </Link>
-        </div>
+        </nav>
       ) : null}
     </header>
   );

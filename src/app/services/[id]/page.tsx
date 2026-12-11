@@ -320,7 +320,11 @@ export default function ServiceDetailPage() {
                   <Clock className="h-3.5 w-3.5 text-brand-600" />
                   {slot.label}
                 </span>
-                <span className="mt-0.5 text-[11px] text-ink-500">
+                <span
+                  className={`mt-0.5 text-[11px] ${
+                    isSelected ? 'text-brand-900' : 'text-ink-600'
+                  }`}
+                >
                   {slot.remainingCapacity} {slot.remainingCapacity === 1 ? 'spot' : 'spots'} left
                 </span>
               </button>

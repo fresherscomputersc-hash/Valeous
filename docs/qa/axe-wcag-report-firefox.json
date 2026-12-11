@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-03T09:28:07.751Z",
+  "browser": "firefox",
+  "standard": "WCAG 2.2 AA",
+  "totalRoutesAudited": 33,
+  "blockingViolations": 0,
+  "routes": [
+    {
+      "route": "/",
+      "role": "guest@320px",
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "role": "guest@320px",
+      "violations": []
+    },
+    {
+      "route": "/register",
+      "role": "guest@320px",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "role": "guest@390px",
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "role": "guest@390px",
+      "violations": []
+    },
+    {
+      "route": "/register",
+      "role": "guest@390px",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "role": "guest@768px",
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "role": "guest@768px",
+      "violations": []
+    },
+    {
+      "route": "/register",
+      "role": "guest@768px",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "role": "guest@1440px",
+      "violations": []
+    },
+    {
+      "route": "/login",
+      "role": "guest@1440px",
+      "violations": []
+    },
+    {
+      "route": "/register",
+      "role": "guest@1440px",
+      "violations": []
+    },
+    {
+      "route": "/how-it-works",
+      "role": "guest",
+      "violations": []
+    },
+    {
+      "route": "/pricing",
+      "role": "guest",
+      "violations": []
+    },
+    {
+      "route": "/customer/explore",
+      "role": "guest",
+      "violations": []
+    },
+    {
+      "route": "/services/svc-wellness-01",
+      "role": "guest",
+      "violations": []
+    },
+    {
+      "route": "/customer/dashboard",
+      "role": "customer",
+      "violations": []
+    },
+    {
+      "route": "/customer/checkout",
+      "role": "customer",
+      "violations": []
+    },
+    {
+      "route": "/customer/bookings",
+      "role": "customer",
+      "violations": []
+    },
+    {
+      "route": "/customer/requests",
+      "role": "customer",
+      "violations": []
+    },
+    {
+      "route": "/customer/passport",
+      "role": "customer",
+      "violations": []
+    },
+    {
+      "route": "/business/dashboard",
+      "role": "business@320px",
+      "violations": []
+    },
+    {
+      "route": "/business/kyc",
+      "role": "business@320px",
+      "violations": []
+    },
+    {
+      "route": "/business/services",
+      "role": "business@320px",
+      "violations": []
+    },
+    {
+      "route": "/business/availability",
+      "role": "business@320px",
+      "violations": []
+    },
+    {
+      "route": "/creator/dashboard",
+      "role": "creator@320px",
+      "violations": []
+    },
+    {
+      "route": "/creator/studio",
+      "role": "creator@320px",
+      "violations": []
+    },
+    {
+      "route": "/creator/campaigns",
+      "role": "creator@320px",
+      "violations": []
+    },
+    {
+      "route": "/creator/earnings",
+      "role": "creator@320px",
+      "violations": []
+    },
+    {
+      "route": "/admin",
+      "role": "admin@320px",
+      "violations": []
+    },
+    {
+      "route": "/admin/verifications",
+      "role": "admin@320px",
+      "violations": []
+    },
+    {
+      "route": "/admin/moderation",
+      "role": "admin@320px",
+      "violations": []
+    },
+    {
+      "route": "/admin/payouts",
+      "role": "admin@320px",
+      "violations": []
+    }
+  ]
+}

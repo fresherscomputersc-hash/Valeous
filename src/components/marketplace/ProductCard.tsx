@@ -56,7 +56,7 @@ export function ProductCard({ item }: { item: ProductCardItem }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs font-medium text-ink-400">
+          <div className="flex h-full items-center justify-center text-xs font-medium text-ink-500">
             Product campaign
           </div>
         )}

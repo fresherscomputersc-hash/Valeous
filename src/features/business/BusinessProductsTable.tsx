@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -59,7 +59,7 @@ export function BusinessProductsTable({ items }: { items: BusinessProductRow[] }
   }
 
   return (
-    <div className="surface-card overflow-x-auto">
+    <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Products table">
       <table className="w-full text-left text-xs">
         <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
           <tr>

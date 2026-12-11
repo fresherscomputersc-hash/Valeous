@@ -20,7 +20,7 @@ export function StepCard({
     <div className="surface-card flex flex-col justify-between p-5 sm:p-6">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs font-semibold text-ink-400 tabular-nums">
+          <span className="font-mono text-xs font-semibold text-ink-500 tabular-nums">
             Step {stepNumber}
           </span>
           <span
