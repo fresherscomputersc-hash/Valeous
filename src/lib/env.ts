@@ -74,6 +74,31 @@ export function getEnv(): ServerEnv {
   return cachedEnv;
 }
 
+export function isPlaceholderSecret(value: string | undefined): boolean {
+  if (!value || value.trim().length < 32) return true;
+  return (
+    value.startsWith('dev-') ||
+    value.startsWith('build-time-placeholder-')
+  );
+}
+
+/**
+ * Ensures runtime production paths never silently operate with hardcoded dev/build
+ * placeholder secrets, while allowing `next build` and local dev/test runs.
+ */
+export function requireProductionSecret(name: string, value: string | undefined): string {
+  const isRuntimeProduction =
+    process.env.NODE_ENV === 'production' &&
+    process.env.NEXT_PHASE !== 'phase-production-build';
+
+  if (isRuntimeProduction && isPlaceholderSecret(value)) {
+    throw new Error(
+      `Security misconfiguration: ${name} must be configured with a non-placeholder >=32-char secret in production.`
+    );
+  }
+  return value || '';
+}
+
 export function resetEnvCacheForTests(): void {
   cachedEnv = null;
 }
