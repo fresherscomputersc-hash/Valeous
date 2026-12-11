@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { and, eq } from 'drizzle-orm';
 import { getDb } from '@/server/db';
 import { payments, webhookEvents } from '@/server/db/schema';
-import { getPaymentProvider } from '@/server/payments/mock-provider';
+import { getConfiguredPaymentProvider } from '@/server/payments';
 import { recordAuditLog } from '@/server/audit/audit.service';
 
 export async function POST(request: NextRequest) {
-  const provider = getPaymentProvider();
+  const provider = getConfiguredPaymentProvider();
   const rawBody = await request.text();
-  const signatureHeader = request.headers.get('x-provider-signature');
+  const signatureHeader =
+    request.headers.get('x-razorpay-signature') ?? request.headers.get('x-provider-signature');
 
   const signatureValid = provider.verifyWebhookSignature(rawBody, signatureHeader);
   if (!signatureValid) {

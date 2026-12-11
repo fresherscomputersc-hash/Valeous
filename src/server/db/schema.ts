@@ -874,11 +874,14 @@ export const services = pgTable(
     title: text('title').notNull(),
     description: text('description').notNull(),
     durationMin: integer('duration_min').notNull().default(60),
+    defaultCapacity: integer('default_capacity').notNull().default(5),
     basePricePaise: bigint('base_price_paise', { mode: 'number' }).notNull(),
+    mrpPaise: bigint('mrp_paise', { mode: 'number' }),
     currency: text('currency').notNull().default('INR'),
     inclusionsJson: text('inclusions_json').notNull().default('[]'),
     exclusionsJson: text('exclusions_json').notNull().default('[]'),
     policyId: uuid('policy_id').references(() => policies.id, { onDelete: 'set null' }),
+    cancellationPolicyText: text('cancellation_policy_text'),
     status: text('status').notNull().default('ACTIVE'),
     requiresApproval: boolean('requires_approval').notNull().default(false),
     createdAt: utcNow(),
@@ -888,6 +891,11 @@ export const services = pgTable(
     index('services_org_status_idx').on(t.organisationId, t.status),
     check('services_price_positive', sql`${t.basePricePaise} > 0`),
     check('services_duration_positive', sql`${t.durationMin} > 0`),
+    check('services_default_capacity_positive', sql`${t.defaultCapacity} > 0`),
+    check(
+      'services_mrp_valid',
+      sql`${t.mrpPaise} IS NULL OR ${t.mrpPaise} >= ${t.basePricePaise}`
+    ),
   ]
 );
 
@@ -1201,4 +1209,61 @@ export const refunds = pgTable(
     index('refunds_booking_idx').on(t.bookingId),
     check('refunds_amount_positive', sql`${t.amountPaise} > 0`),
   ]
+);
+
+export const reviews = pgTable(
+  'reviews',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    itemType: text('item_type').notNull(), // 'service' | 'event' | 'product'
+    itemId: uuid('item_id').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    rating: integer('rating').notNull(),
+    comment: text('comment'),
+    createdAt: utcNow(),
+    updatedAt: utcUpdated(),
+  },
+  (t) => [
+    uniqueIndex('reviews_user_item_unique').on(t.userId, t.itemType, t.itemId),
+    index('reviews_item_idx').on(t.itemType, t.itemId),
+    check('reviews_rating_range', sql`${t.rating} >= 1 AND ${t.rating} <= 5`),
+  ]
+);
+
+export const savedItems = pgTable(
+  'saved_items',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    itemType: text('item_type').notNull(), // 'service' | 'event' | 'product'
+    itemId: uuid('item_id').notNull(),
+    createdAt: utcNow(),
+  },
+  (t) => [
+    uniqueIndex('saved_items_user_item_unique').on(t.userId, t.itemType, t.itemId),
+    index('saved_items_user_idx').on(t.userId),
+  ]
+);
+
+export const storeWebhookLogs = pgTable(
+  'store_webhook_logs',
+  {
+    id: uuid('id').notNull().primaryKey().$defaultFn(uuidv7),
+    businessId: uuid('business_id')
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: 'cascade' }),
+    provider: text('provider').notNull().default('custom'), // 'custom' | 'shopify' | 'woocommerce'
+    orderReference: text('order_reference'),
+    promoCode: text('promo_code'),
+    signatureValid: boolean('signature_valid').notNull(),
+    status: text('status').notNull(), // 'PROCESSED' | 'IGNORED' | 'DUPLICATE' | 'FAILED'
+    httpStatus: integer('http_status').notNull(),
+    errorMessage: text('error_message'),
+    createdAt: utcNow(),
+  },
+  (t) => [index('store_webhook_logs_biz_idx').on(t.businessId, t.createdAt)]
 );

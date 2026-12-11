@@ -22,6 +22,27 @@
       "when": 1795853522098,
       "tag": "0002_gray_firelord",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796833550382,
+      "tag": "0003_redundant_naoko",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796834127301,
+      "tag": "0004_perfect_bloodscream",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797006860956,
+      "tag": "0005_even_blackheart",
+      "breakpoints": true
     }
   ]
 }

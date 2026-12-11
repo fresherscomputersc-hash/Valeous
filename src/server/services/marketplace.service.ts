@@ -112,6 +112,10 @@ export async function listMarketplaceProducts(filters: {
         SELECT count(*) FROM enrollments e
         WHERE e.product_id = ${products.id} AND e.status = 'APPROVED'
       )`,
+      verifiedSalesCount: sql<number>`(
+        SELECT count(*) FROM promo_sales ps
+        WHERE ps.product_id = ${products.id} AND ps.status IN ('CONFIRMED', 'CLEARED')
+      )`,
     })
     .from(products)
     .innerJoin(businessProfiles, eq(products.businessId, businessProfiles.id))
@@ -195,6 +199,10 @@ export async function getProductDetailBySlug(
       activeInfluencersCount: sql<number>`(
         SELECT count(*) FROM enrollments e
         WHERE e.product_id = ${products.id} AND e.status = 'APPROVED'
+      )`,
+      verifiedSalesCount: sql<number>`(
+        SELECT count(*) FROM promo_sales ps
+        WHERE ps.product_id = ${products.id} AND ps.status IN ('CONFIRMED', 'CLEARED')
       )`,
     })
     .from(products)

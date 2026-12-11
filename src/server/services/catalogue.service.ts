@@ -9,14 +9,53 @@ const createServiceSchema = z.object({
   branchId: z.string().uuid().optional().nullable(),
   categoryId: z.string().uuid().optional().nullable(),
   title: z.string().trim().min(3).max(160),
-  description: z.string().trim().min(10).max(2000),
+  description: z.string().trim().min(3).max(2000),
   durationMin: z.coerce.number().int().min(5).max(1440).default(60),
-  basePricePaise: z.coerce.number().int().positive(),
+  defaultCapacity: z.coerce.number().int().min(1).max(10_000).optional(),
+  capacity: z.coerce.number().int().min(1).max(10_000).optional(),
+  basePricePaise: z.coerce.number().int().positive().optional(),
+  pricePaise: z.coerce.number().int().positive().optional(),
+  mrpPaise: z.coerce.number().int().positive().optional().nullable(),
   inclusions: z.array(z.string().trim().min(1).max(200)).default([]),
   exclusions: z.array(z.string().trim().min(1).max(200)).default([]),
   policyId: z.string().uuid().optional().nullable(),
+  cancellationPolicy: z.string().trim().min(1).max(500).optional().nullable(),
   requiresApproval: z.boolean().default(false),
 });
+
+function parseJsonStringArray(raw: string): string[] {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function computeDiscountPercent(
+  mrpPaise: number | null | undefined,
+  basePricePaise: number
+): number {
+  if (!mrpPaise || mrpPaise <= basePricePaise) return 0;
+  return Math.round(((mrpPaise - basePricePaise) / mrpPaise) * 100);
+}
+
+export function serializeService(svc: typeof services.$inferSelect) {
+  const discountPercent = computeDiscountPercent(svc.mrpPaise, svc.basePricePaise);
+  const savingsPaise =
+    svc.mrpPaise && svc.mrpPaise > svc.basePricePaise ? svc.mrpPaise - svc.basePricePaise : 0;
+  return {
+    ...svc,
+    pricePaise: svc.basePricePaise,
+    discountPercent,
+    savingsPaise,
+    capacity: svc.defaultCapacity,
+    inclusions: parseJsonStringArray(svc.inclusionsJson),
+    exclusions: parseJsonStringArray(svc.exclusionsJson),
+    cancellationPolicy:
+      svc.cancellationPolicyText ?? 'Free cancellation up to 24 hours before slot.',
+  };
+}
 
 const updateServiceSchema = createServiceSchema.partial().extend({
   status: z.enum(['ACTIVE', 'PAUSED', 'ARCHIVED']).optional(),
@@ -48,6 +87,19 @@ export async function createService(
   }
 
   const d = parsed.data;
+  const effectivePricePaise = d.basePricePaise ?? d.pricePaise;
+  if (!effectivePricePaise) {
+    throw new AppError('VALIDATION_ERROR', 'Price in paise is required.', 400);
+  }
+  if (d.mrpPaise != null && d.mrpPaise < effectivePricePaise) {
+    throw new AppError(
+      'VALIDATION_ERROR',
+      'MRP must be greater than or equal to the selling price.',
+      400
+    );
+  }
+  const effectiveCapacity = d.defaultCapacity ?? d.capacity ?? 5;
+
   const db = getDb();
   const [svc] = await db
     .insert(services)
@@ -58,11 +110,14 @@ export async function createService(
       title: d.title,
       description: d.description,
       durationMin: d.durationMin,
-      basePricePaise: d.basePricePaise,
+      defaultCapacity: effectiveCapacity,
+      basePricePaise: effectivePricePaise,
+      mrpPaise: d.mrpPaise ?? null,
       currency: 'INR',
       inclusionsJson: JSON.stringify(d.inclusions),
       exclusionsJson: JSON.stringify(d.exclusions),
       policyId: d.policyId ?? null,
+      cancellationPolicyText: d.cancellationPolicy ?? null,
       status: 'ACTIVE',
       requiresApproval: d.requiresApproval,
     })
@@ -73,16 +128,32 @@ export async function createService(
     action: 'SERVICE_CREATED',
     targetType: 'SERVICE',
     targetId: svc!.id,
-    metadata: { organisationId, basePricePaise: d.basePricePaise },
+    metadata: {
+      organisationId,
+      basePricePaise: effectivePricePaise,
+      defaultCapacity: effectiveCapacity,
+    },
   });
 
-  return svc!;
+  return serializeService(svc!);
+}
+
+export async function listBusinessServices(organisationId: string) {
+  const db = getDb();
+  const rows = await db
+    .select()
+    .from(services)
+    .where(and(eq(services.organisationId, organisationId), sql`${services.status} != 'ARCHIVED'`))
+    .orderBy(desc(services.createdAt));
+
+  return rows.map(serializeService);
 }
 
 export async function updateService(
   actorUserId: string,
   serviceId: string,
-  rawInput: unknown
+  rawInput: unknown,
+  organisationId?: string
 ) {
   const parsed = updateServiceSchema.safeParse(rawInput);
   if (!parsed.success) {
@@ -94,21 +165,44 @@ export async function updateService(
   }
 
   const d = parsed.data;
+  const effectivePricePaise = d.basePricePaise ?? d.pricePaise;
+  const effectiveCapacity = d.defaultCapacity ?? d.capacity;
+  if (
+    d.mrpPaise != null &&
+    effectivePricePaise != null &&
+    d.mrpPaise < effectivePricePaise
+  ) {
+    throw new AppError(
+      'VALIDATION_ERROR',
+      'MRP must be greater than or equal to the selling price.',
+      400
+    );
+  }
+
   const db = getDb();
+  const whereClause = organisationId
+    ? and(eq(services.id, serviceId), eq(services.organisationId, organisationId))
+    : eq(services.id, serviceId);
+
   const [updated] = await db
     .update(services)
     .set({
       ...(d.title !== undefined ? { title: d.title } : {}),
       ...(d.description !== undefined ? { description: d.description } : {}),
       ...(d.durationMin !== undefined ? { durationMin: d.durationMin } : {}),
-      ...(d.basePricePaise !== undefined ? { basePricePaise: d.basePricePaise } : {}),
+      ...(effectiveCapacity !== undefined ? { defaultCapacity: effectiveCapacity } : {}),
+      ...(effectivePricePaise !== undefined ? { basePricePaise: effectivePricePaise } : {}),
+      ...(d.mrpPaise !== undefined ? { mrpPaise: d.mrpPaise } : {}),
       ...(d.inclusions !== undefined ? { inclusionsJson: JSON.stringify(d.inclusions) } : {}),
       ...(d.exclusions !== undefined ? { exclusionsJson: JSON.stringify(d.exclusions) } : {}),
+      ...(d.cancellationPolicy !== undefined
+        ? { cancellationPolicyText: d.cancellationPolicy }
+        : {}),
       ...(d.status !== undefined ? { status: d.status } : {}),
       ...(d.requiresApproval !== undefined ? { requiresApproval: d.requiresApproval } : {}),
       updatedAt: new Date().toISOString(),
     })
-    .where(eq(services.id, serviceId))
+    .where(whereClause)
     .returning();
 
   if (!updated) {
@@ -122,7 +216,7 @@ export async function updateService(
     targetId: serviceId,
   });
 
-  return updated;
+  return serializeService(updated);
 }
 
 export async function getServiceById(serviceId: string) {
@@ -217,6 +311,16 @@ export async function searchCatalogue(filters: {
       service: services,
       organisation: organisations,
       branch: branches,
+      avgRating: sql<number>`coalesce((
+        SELECT round(avg(r.rating)::numeric, 1)::float8
+        FROM reviews r
+        WHERE r.item_type = 'service' AND r.item_id = ${services.id}
+      ), 0)`,
+      reviewCount: sql<number>`coalesce((
+        SELECT count(*)::int
+        FROM reviews r
+        WHERE r.item_type = 'service' AND r.item_id = ${services.id}
+      ), 0)`,
     })
     .from(services)
     .innerJoin(organisations, eq(services.organisationId, organisations.id))
@@ -225,19 +329,33 @@ export async function searchCatalogue(filters: {
     .orderBy(desc(services.createdAt))
     .limit(Math.min(50, Math.max(1, filters.limit ?? 20)));
 
+  const enriched = rows.map((row) => ({
+    ...row,
+    service: serializeService(row.service),
+    metrics: {
+      avgRating: Number(row.avgRating ?? 0),
+      reviewCount: Number(row.reviewCount ?? 0),
+      discountPercent: computeDiscountPercent(row.service.mrpPaise, row.service.basePricePaise),
+      savingsPaise:
+        row.service.mrpPaise && row.service.mrpPaise > row.service.basePricePaise
+          ? row.service.mrpPaise - row.service.basePricePaise
+          : 0,
+    },
+  }));
+
   if (
     typeof filters.lat === 'number' &&
     typeof filters.lng === 'number' &&
     typeof filters.radiusKm === 'number'
   ) {
-    return rows.filter((row) => {
+    return enriched.filter((row) => {
       if (row.branch?.lat == null || row.branch?.lng == null) return false;
       const distKm = haversineKm(filters.lat!, filters.lng!, row.branch.lat, row.branch.lng);
       return distKm <= filters.radiusKm!;
     });
   }
 
-  return rows;
+  return enriched;
 }
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
