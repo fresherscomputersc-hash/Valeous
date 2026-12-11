@@ -14,6 +14,7 @@ import {
   products,
   promoSales,
   sessions,
+  storeWebhookLogs,
   users,
 } from '@/server/db/schema';
 import { recordAuditLog } from '@/server/audit/audit.service';
@@ -714,11 +715,133 @@ export async function resolvePromoSaleByBusiness(params: {
   });
 }
 
+export type StoreWebhookProvider = 'custom' | 'shopify' | 'woocommerce';
+
+export function verifyStoreWebhookSignature(params: {
+  secret: string;
+  rawBody: string;
+  signatureHeader: string | null;
+  provider: StoreWebhookProvider;
+}): boolean {
+  if (!params.signatureHeader) return false;
+  const hmac = crypto.createHmac('sha256', params.secret).update(params.rawBody, 'utf8');
+
+  if (params.provider === 'shopify' || params.provider === 'woocommerce') {
+    const expectedBase64 = hmac.digest('base64');
+    const provided = params.signatureHeader.trim();
+    const a = Buffer.from(provided, 'utf8');
+    const b = Buffer.from(expectedBase64, 'utf8');
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  }
+
+  const expectedHex = hmac.digest('hex');
+  const provided = params.signatureHeader.replace(/^sha256=/i, '').trim();
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expectedHex, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+export function parseStoreOrderPayload(
+  payload: Record<string, unknown>,
+  provider: StoreWebhookProvider
+): {
+  promoCode: string;
+  quantity: number;
+  grossAmountRupees: unknown;
+  orderReference: string;
+  customerNote: string;
+  settlementMode: 'INSTANT' | 'HOLD_7_DAYS';
+} {
+  if (provider === 'shopify') {
+    const discountCodes = Array.isArray(payload.discount_codes)
+      ? (payload.discount_codes as Array<{ code?: unknown }>)
+      : [];
+    const lineItems = Array.isArray(payload.line_items)
+      ? (payload.line_items as Array<{ quantity?: unknown }>)
+      : [];
+    const qty = lineItems.reduce((sum, item) => sum + Math.max(1, Number(item.quantity ?? 1)), 0);
+    return {
+      promoCode: String(discountCodes[0]?.code ?? '').trim().toUpperCase(),
+      quantity: qty || 1,
+      grossAmountRupees: payload.total_price ?? payload.current_total_price,
+      orderReference: String(payload.id ?? payload.order_number ?? payload.name ?? ''),
+      customerNote: 'Synced automatically via Shopify Webhook',
+      settlementMode: payload.settlementMode === 'HOLD_7_DAYS' ? 'HOLD_7_DAYS' : 'INSTANT',
+    };
+  }
+
+  if (provider === 'woocommerce') {
+    const couponLines = Array.isArray(payload.coupon_lines)
+      ? (payload.coupon_lines as Array<{ code?: unknown }>)
+      : [];
+    const lineItems = Array.isArray(payload.line_items)
+      ? (payload.line_items as Array<{ quantity?: unknown }>)
+      : [];
+    const qty = lineItems.reduce((sum, item) => sum + Math.max(1, Number(item.quantity ?? 1)), 0);
+    return {
+      promoCode: String(couponLines[0]?.code ?? '').trim().toUpperCase(),
+      quantity: qty || 1,
+      grossAmountRupees: payload.total,
+      orderReference: String(payload.id ?? payload.number ?? ''),
+      customerNote: 'Synced automatically via WooCommerce Webhook',
+      settlementMode: payload.settlementMode === 'HOLD_7_DAYS' ? 'HOLD_7_DAYS' : 'INSTANT',
+    };
+  }
+
+  return {
+    promoCode: String(payload.promoCode || payload.discount_code || '').trim().toUpperCase(),
+    quantity: Number(payload.quantity ?? 1),
+    grossAmountRupees: payload.grossAmountRupees ?? payload.total_price,
+    orderReference: String(payload.orderReference || payload.order_id || ''),
+    customerNote: String(payload.customerNote || 'Synced automatically via Store Webhook'),
+    settlementMode: payload.settlementMode === 'HOLD_7_DAYS' ? 'HOLD_7_DAYS' : 'INSTANT',
+  };
+}
+
+async function recordStoreWebhookLog(entry: {
+  businessId: string;
+  provider: StoreWebhookProvider;
+  orderReference?: string | null;
+  promoCode?: string | null;
+  signatureValid: boolean;
+  status: 'PROCESSED' | 'IGNORED' | 'DUPLICATE' | 'FAILED';
+  httpStatus: number;
+  errorMessage?: string | null;
+}) {
+  try {
+    const db = getDb();
+    await db.insert(storeWebhookLogs).values({
+      businessId: entry.businessId,
+      provider: entry.provider,
+      orderReference: entry.orderReference ?? null,
+      promoCode: entry.promoCode ?? null,
+      signatureValid: entry.signatureValid,
+      status: entry.status,
+      httpStatus: entry.httpStatus,
+      errorMessage: entry.errorMessage ?? null,
+    });
+  } catch {
+    // Best-effort observability log; never mask primary webhook response
+  }
+}
+
+export async function listStoreWebhookLogs(businessId: string, limit = 50) {
+  const db = getDb();
+  return db
+    .select()
+    .from(storeWebhookLogs)
+    .where(eq(storeWebhookLogs.businessId, businessId))
+    .orderBy(desc(storeWebhookLogs.createdAt))
+    .limit(Math.min(100, Math.max(1, limit)));
+}
+
 export async function ingestExternalStoreOrderWebhook(params: {
   webhookKey: string;
   rawBody: string;
   signatureHeader: string | null;
+  provider?: StoreWebhookProvider;
 }) {
+  const provider: StoreWebhookProvider = params.provider ?? 'custom';
   const db = getDb();
   const [biz] = await db
     .select({
@@ -735,24 +858,37 @@ export async function ingestExternalStoreOrderWebhook(params: {
   }
 
   if (!params.signatureHeader) {
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      signatureValid: false,
+      status: 'FAILED',
+      httpStatus: 401,
+      errorMessage: 'Missing HMAC signature header.',
+    });
     throw new AppError(
       'INVALID_WEBHOOK_SIGNATURE',
-      'Missing X-PromoBridge-Signature HMAC header.',
+      'Missing webhook HMAC signature header.',
       401
     );
   }
 
-  const expectedHex = crypto
-    .createHmac('sha256', biz.webhookSecret)
-    .update(params.rawBody, 'utf8')
-    .digest('hex');
-
-  const provided = params.signatureHeader.replace(/^sha256=/i, '').trim();
-  const safeEqual =
-    provided.length === expectedHex.length &&
-    crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expectedHex));
+  const safeEqual = verifyStoreWebhookSignature({
+    secret: biz.webhookSecret,
+    rawBody: params.rawBody,
+    signatureHeader: params.signatureHeader,
+    provider,
+  });
 
   if (!safeEqual) {
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      signatureValid: false,
+      status: 'FAILED',
+      httpStatus: 401,
+      errorMessage: 'Invalid webhook HMAC-SHA256 signature.',
+    });
     throw new AppError(
       'INVALID_WEBHOOK_SIGNATURE',
       'Invalid webhook HMAC-SHA256 signature.',
@@ -764,15 +900,29 @@ export async function ingestExternalStoreOrderWebhook(params: {
   try {
     payload = JSON.parse(params.rawBody) as Record<string, unknown>;
   } catch {
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      signatureValid: true,
+      status: 'FAILED',
+      httpStatus: 400,
+      errorMessage: 'Webhook body must be valid JSON.',
+    });
     throw new AppError('VALIDATION_ERROR', 'Webhook body must be valid JSON.', 400);
   }
 
-  const promoCode = String(
-    payload.promoCode || payload.discount_code || ''
-  )
-    .trim()
-    .toUpperCase();
-  if (!promoCode) {
+  const parsed = parseStoreOrderPayload(payload, provider);
+  if (!parsed.promoCode) {
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      orderReference: parsed.orderReference || null,
+      promoCode: null,
+      signatureValid: true,
+      status: 'IGNORED',
+      httpStatus: 200,
+      errorMessage: 'No promo code attached to order',
+    });
     return { ignored: true, reason: 'No promo code attached to order' };
   }
 
@@ -782,21 +932,51 @@ export async function ingestExternalStoreOrderWebhook(params: {
       actorUserId: biz.userId,
       source: 'STORE_WEBHOOK',
       rawInput: {
-        promoCode,
-        quantity: Number(payload.quantity ?? 1),
-        grossAmountRupees: payload.grossAmountRupees ?? payload.total_price,
-        orderReference: String(payload.orderReference || payload.order_id || ''),
-        customerNote: String(payload.customerNote || 'Synced automatically via Store Webhook'),
-        settlementMode: payload.settlementMode === 'HOLD_7_DAYS' ? 'HOLD_7_DAYS' : 'INSTANT',
+        promoCode: parsed.promoCode,
+        quantity: parsed.quantity,
+        grossAmountRupees: parsed.grossAmountRupees,
+        orderReference: parsed.orderReference,
+        customerNote: parsed.customerNote,
+        settlementMode: parsed.settlementMode,
         dryRun: false,
       },
+    });
+
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      orderReference: parsed.orderReference || null,
+      promoCode: parsed.promoCode,
+      signatureValid: true,
+      status: 'PROCESSED',
+      httpStatus: 200,
     });
 
     return { ignored: false, sale: result };
   } catch (err) {
     if (err instanceof AppError && err.code === 'DUPLICATE_ORDER_REFERENCE') {
+      await recordStoreWebhookLog({
+        businessId: biz.id,
+        provider,
+        orderReference: parsed.orderReference || null,
+        promoCode: parsed.promoCode,
+        signatureValid: true,
+        status: 'DUPLICATE',
+        httpStatus: 200,
+        errorMessage: err.message,
+      });
       return { ignored: true, duplicate: true, reason: err.message };
     }
+    await recordStoreWebhookLog({
+      businessId: biz.id,
+      provider,
+      orderReference: parsed.orderReference || null,
+      promoCode: parsed.promoCode,
+      signatureValid: true,
+      status: 'FAILED',
+      httpStatus: err instanceof AppError ? err.status : 500,
+      errorMessage: err instanceof Error ? err.message : 'Webhook processing failed',
+    });
     throw err;
   }
 }

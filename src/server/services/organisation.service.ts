@@ -103,6 +103,23 @@ export async function listUserOrganisations(userId: string) {
   return rows;
 }
 
+export async function ensureBusinessOrganisationId(
+  userId: string,
+  brandName: string
+): Promise<string> {
+  const existing = await listUserOrganisations(userId);
+  if (existing.length > 0) {
+    return existing[0]!.organisation.id;
+  }
+  const safeName = brandName.trim().length >= 2 ? brandName.trim() : 'Business Account';
+  const created = await createOrganisation(userId, {
+    legalName: safeName,
+    tradeName: safeName,
+    type: 'BUSINESS',
+  });
+  return created.id;
+}
+
 export async function submitKycVerification(
   actorUserId: string,
   organisationId: string,

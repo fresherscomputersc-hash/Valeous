@@ -1,8 +1,9 @@
-import { and, eq, lte, sql } from 'drizzle-orm';
+import { and, eq, gte, lte, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { AppError } from '@/lib/errors';
 import { getDb } from '@/server/db';
-import { availability, reservations } from '@/server/db/schema';
+import { availability, bookings, events, reservations, services } from '@/server/db/schema';
+import { serializeService } from '@/server/services/catalogue.service';
 import { recordAuditLog } from '@/server/audit/audit.service';
 import { createRedisConnection, createValueousQueue } from '@/workers/queues';
 
@@ -12,6 +13,148 @@ const createReservationSchema = z.object({
   slotId: z.string().uuid(),
   quantity: z.coerce.number().int().min(1).max(20).default(1),
 });
+
+export function computeReservationPricing(
+  unitPayablePaise: number,
+  unitMrpPaise: number | null | undefined,
+  quantity: number
+) {
+  const safeQty = Math.max(1, quantity);
+  const effectiveUnitMrp =
+    unitMrpPaise && unitMrpPaise > unitPayablePaise ? unitMrpPaise : unitPayablePaise;
+  const payablePaise = unitPayablePaise * safeQty;
+  const originalPricePaise = effectiveUnitMrp * safeQty;
+  const savingsPaise = Math.max(0, originalPricePaise - payablePaise);
+  const discountPercent =
+    originalPricePaise > 0 && savingsPaise > 0
+      ? Math.round((savingsPaise / originalPricePaise) * 100)
+      : 0;
+
+  return {
+    originalPricePaise,
+    payablePaise,
+    savingsPaise,
+    discountPercent,
+    currency: 'INR' as const,
+  };
+}
+
+export async function getReservationSummary(reservationId: string, actorUserId: string) {
+  const db = getDb();
+  const [row] = await db
+    .select({
+      reservation: reservations,
+      slot: availability,
+    })
+    .from(reservations)
+    .innerJoin(availability, eq(reservations.availabilityId, availability.id))
+    .where(eq(reservations.id, reservationId))
+    .limit(1);
+
+  if (!row) {
+    throw new AppError('NOT_FOUND', 'Reservation not found.', 404);
+  }
+  if (row.reservation.userId !== actorUserId) {
+    throw new AppError('FORBIDDEN', 'You do not have access to this reservation.', 403);
+  }
+
+  const secondsRemaining = Math.max(
+    0,
+    Math.floor((new Date(row.reservation.expiresAt).getTime() - Date.now()) / 1000)
+  );
+
+  const sevenDaysAgoIso = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const [recentBookings] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(bookings)
+    .innerJoin(availability, eq(bookings.availabilityId, availability.id))
+    .where(
+      and(
+        eq(availability.itemType, row.slot.itemType),
+        eq(availability.itemId, row.slot.itemId),
+        gte(bookings.createdAt, sevenDaysAgoIso),
+        sql`lower(${bookings.state}) != 'cancelled'`
+      )
+    );
+
+  if (row.slot.itemType === 'service') {
+    const [svc] = await db
+      .select()
+      .from(services)
+      .where(eq(services.id, row.slot.itemId))
+      .limit(1);
+
+    if (!svc) {
+      throw new AppError('NOT_FOUND', 'Linked service not found.', 404);
+    }
+    const serialized = serializeService(svc);
+    return {
+      reservation_id: row.reservation.id,
+      status: row.reservation.status,
+      expires_at: row.reservation.expiresAt,
+      seconds_remaining: secondsRemaining,
+      quantity: row.reservation.quantity,
+      slot: {
+        id: row.slot.id,
+        startsAt: row.slot.startsAt,
+        endsAt: row.slot.endsAt,
+      },
+      item: {
+        type: 'service' as const,
+        id: serialized.id,
+        title: serialized.title,
+        description: serialized.description,
+        inclusions: serialized.inclusions,
+        exclusions: serialized.exclusions,
+        cancellationPolicy: serialized.cancellationPolicy,
+      },
+      pricing: computeReservationPricing(
+        serialized.basePricePaise,
+        serialized.mrpPaise,
+        row.reservation.quantity
+      ),
+      socialProof: {
+        bookedLast7Days: Number(recentBookings?.count ?? 0),
+      },
+    };
+  }
+
+  const [evt] = await db
+    .select()
+    .from(events)
+    .where(eq(events.id, row.slot.itemId))
+    .limit(1);
+
+  if (!evt) {
+    throw new AppError('NOT_FOUND', 'Linked event not found.', 404);
+  }
+
+  return {
+    reservation_id: row.reservation.id,
+    status: row.reservation.status,
+    expires_at: row.reservation.expiresAt,
+    seconds_remaining: secondsRemaining,
+    quantity: row.reservation.quantity,
+    slot: {
+      id: row.slot.id,
+      startsAt: row.slot.startsAt,
+      endsAt: row.slot.endsAt,
+    },
+    item: {
+      type: 'event' as const,
+      id: evt.id,
+      title: evt.title,
+      description: evt.description,
+      inclusions: [] as string[],
+      exclusions: [] as string[],
+      cancellationPolicy: 'Free cancellation up to 24 hours before event.',
+    },
+    pricing: computeReservationPricing(evt.basePricePaise, null, row.reservation.quantity),
+    socialProof: {
+      bookedLast7Days: Number(recentBookings?.count ?? 0),
+    },
+  };
+}
 
 export async function createReservationHold(
   userId: string,

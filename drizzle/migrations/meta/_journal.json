@@ -29,6 +29,13 @@
       "when": 1795967310725,
       "tag": "0003_conscious_vulcan",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797008673510,
+      "tag": "0004_black_shiver_man",
+      "breakpoints": true
     }
   ]
 }
