@@ -73,6 +73,7 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
     }`;
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 backdrop-blur">
       {actor && !actor.user.emailVerified ? (
         <div className="flex flex-wrap items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-950">
@@ -468,7 +469,9 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
         </div>
       ) : null}
 
-      {/* Mobile Sticky CTA Bar for logged-out visitors */}
+    </header>
+
+      {/* Mobile Sticky CTA Bar rendered outside <header> so backdrop-blur does not trap position:fixed */}
       {!actor ? (
         <nav
           aria-label="Mobile quick actions"
@@ -488,6 +491,6 @@ export function Navbar({ demoMode: _demoMode }: { demoMode?: boolean }) {
           </Link>
         </nav>
       ) : null}
-    </header>
+    </>
   );
 }
