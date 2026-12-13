@@ -120,7 +120,7 @@ export function BusinessWalletClient() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Brand Campaign Wallet &amp; Billing
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -135,14 +135,14 @@ export function BusinessWalletClient() {
             <Wallet className="h-4 w-4" />
             <span>Available Campaign Balance</span>
           </div>
-          <p className="mt-2 text-2xl font-black text-emerald-900">
+          <p className="mt-2 text-2xl font-semibold text-emerald-900">
             {formatInr(data.wallet.walletBalancePaise)}
           </p>
         </div>
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Total Deposited</p>
-          <p className="mt-2 text-xl font-black text-ink-950">
+          <p className="mt-2 text-xl font-semibold text-ink-950">
             {formatInr(data.wallet.totalDepositedPaise)}
           </p>
         </div>
@@ -151,7 +151,7 @@ export function BusinessWalletClient() {
           <p className="text-xs font-semibold text-ink-500">
             Commissions + Platform Fees Settled
           </p>
-          <p className="mt-2 text-xl font-black text-ink-950">
+          <p className="mt-2 text-xl font-semibold text-ink-950">
             {formatInr(data.wallet.totalSpentPaise)}
           </p>
         </div>
@@ -161,7 +161,7 @@ export function BusinessWalletClient() {
       <section className="surface-card p-6">
         <div className="flex items-center gap-2">
           <CreditCard className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Add Campaign Budget (Instant Checkout)
           </h2>
         </div>
@@ -246,7 +246,7 @@ export function BusinessWalletClient() {
       {/* Transactions Table */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Wallet Statement ({data.transactions.length})
           </h2>
           <button
@@ -259,9 +259,9 @@ export function BusinessWalletClient() {
           </button>
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Wallet transactions table">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+            <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Entry Type</th>
@@ -284,13 +284,13 @@ export function BusinessWalletClient() {
                     <td className="px-4 py-3 text-ink-800">
                       <p className="font-medium">{t.description}</p>
                       {t.reference ? (
-                        <p className="font-mono text-[10px] text-ink-400">
+                        <p className="font-mono text-[10px] text-ink-500">
                           Ref: {t.reference}
                         </p>
                       ) : null}
                     </td>
                     <td
-                      className={`px-4 py-3 font-extrabold ${
+                      className={`px-4 py-3 font-semibold ${
                         isCredit ? 'text-emerald-700' : 'text-amber-900'
                       }`}
                     >

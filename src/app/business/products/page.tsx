@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -35,7 +35,7 @@ export default function BusinessProductsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">My Product Campaigns</h1>
+          <h1 className="text-2xl font-semibold text-ink-950">My Product Campaigns</h1>
           <p className="mt-1 text-xs text-ink-600">
             Manage retail pricing, creator commission rates, and buyer discounts.
           </p>

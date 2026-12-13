@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -225,7 +225,7 @@ export function ProductCampaignForm({
 
       {/* Commission Structure */}
       <div className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
-        <p className="text-sm font-extrabold text-ink-950">
+        <p className="text-sm font-semibold text-ink-950">
           How much will you pay Influencers per sale?
         </p>
 
@@ -239,7 +239,7 @@ export function ProductCampaignForm({
                 : 'border-ink-200 bg-white/60'
             }`}
           >
-            <p className="text-xs font-extrabold text-ink-950">
+            <p className="text-xs font-semibold text-ink-950">
               Percentage (%) Commission
             </p>
             <p className="mt-0.5 text-[11px] text-ink-600">
@@ -256,7 +256,7 @@ export function ProductCampaignForm({
                 : 'border-ink-200 bg-white/60'
             }`}
           >
-            <p className="text-xs font-extrabold text-ink-950">
+            <p className="text-xs font-semibold text-ink-950">
               Fixed ₹ Amount Per Unit Sold
             </p>
             <p className="mt-0.5 text-[11px] text-ink-600">

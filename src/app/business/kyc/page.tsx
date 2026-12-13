@@ -215,7 +215,7 @@ export default function BusinessKycPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">
+          <h1 className="text-2xl font-semibold text-ink-950">
             Business KYC &amp; Branch Manager
           </h1>
           <p className="mt-1 text-xs text-ink-600">
@@ -481,7 +481,7 @@ export default function BusinessKycPage() {
       {/* Branch & Staff Manager */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="surface-card space-y-4 p-5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <Building2 className="h-5 w-5 text-business-700" />
             Branches ({branches.length})
           </h2>
@@ -515,12 +515,14 @@ export default function BusinessKycPage() {
               value={newBranchName}
               onChange={(e) => setNewBranchName(e.target.value)}
               placeholder="Branch name"
+              aria-label="New branch name"
               className="input-field min-h-[44px] text-xs"
             />
             <input
               value={newBranchCity}
               onChange={(e) => setNewBranchCity(e.target.value)}
               placeholder="City"
+              aria-label="New branch city"
               className="input-field min-h-[44px] text-xs"
             />
             <button
@@ -536,12 +538,13 @@ export default function BusinessKycPage() {
             value={newBranchAddress}
             onChange={(e) => setNewBranchAddress(e.target.value)}
             placeholder="Street address (optional)"
+            aria-label="New branch street address"
             className="input-field min-h-[44px] text-xs"
           />
         </section>
 
         <section className="surface-card space-y-4 p-5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
             <Users className="h-5 w-5 text-business-700" />
             Check-in &amp; Branch Staff ({staff.length})
           </h2>
@@ -575,11 +578,13 @@ export default function BusinessKycPage() {
               value={newStaffName}
               onChange={(e) => setNewStaffName(e.target.value)}
               placeholder="Staff full name"
+              aria-label="Staff full name"
               className="input-field min-h-[44px] text-xs"
             />
             <select
               value={newStaffRole}
               onChange={(e) => setNewStaffRole(e.target.value)}
+              aria-label="Staff role"
               className="input-field min-h-[44px] text-xs"
             >
               <option>Check-in Coordinator</option>

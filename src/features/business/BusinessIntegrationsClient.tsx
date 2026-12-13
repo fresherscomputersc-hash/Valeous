@@ -134,7 +134,7 @@ await fetch('${endpointUrl}', {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Automated Store Order Webhooks
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -146,7 +146,7 @@ await fetch('${endpointUrl}', {
       <section className="surface-card space-y-5 p-6">
         <div className="flex items-center gap-2">
           <Webhook className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Your Brand Webhook Credentials
           </h2>
         </div>
@@ -225,7 +225,7 @@ await fetch('${endpointUrl}', {
 
       {/* 1-Click Live Self Test */}
       <section className="surface-card space-y-4 border-emerald-200 bg-emerald-50/40 p-6">
-        <h2 className="text-base font-extrabold text-ink-950">
+        <h2 className="text-base font-semibold text-ink-950">
           Test Live HMAC Webhook Delivery
         </h2>
         <p className="text-xs text-ink-600">
@@ -234,6 +234,7 @@ await fetch('${endpointUrl}', {
 
         <div className="flex flex-wrap items-center gap-3">
           <select
+            aria-label="Select promo code for sample webhook payload"
             value={selectedCode}
             onChange={(e) => setSelectedCode(e.target.value)}
             className="input-field w-56 font-mono text-xs"
@@ -266,7 +267,7 @@ await fetch('${endpointUrl}', {
       {/* Integration Snippet */}
       <section className="surface-card space-y-3 p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-extrabold text-ink-950">
+          <h2 className="text-base font-semibold text-ink-950">
             Node.js / Checkout Webhook Example
           </h2>
           <button
@@ -277,7 +278,7 @@ await fetch('${endpointUrl}', {
             {copiedField === 'code' ? 'Copied!' : 'Copy Snippet'}
           </button>
         </div>
-        <pre className="overflow-x-auto rounded-xl bg-ink-950 p-4 font-mono text-xs text-ink-100">
+        <pre tabIndex={0} aria-label="Webhook payload example" className="overflow-x-auto rounded-xl bg-ink-950 p-4 font-mono text-xs text-ink-100">
           {sampleCodeSnippet}
         </pre>
       </section>

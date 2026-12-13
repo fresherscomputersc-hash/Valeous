@@ -142,7 +142,7 @@ export function InfluencerWalletClient({
           </p>
           <p
             data-testid="available-wallet-balance"
-            className="mt-1 text-2xl font-black text-emerald-950"
+            className="mt-1 text-2xl font-semibold text-emerald-950"
           >
             {formatInr(wallet.availableBalancePaise)}
           </p>
@@ -150,29 +150,29 @@ export function InfluencerWalletClient({
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Pending Clearance</p>
-          <p className="mt-1 text-2xl font-black text-sky-800">
+          <p className="mt-1 text-2xl font-semibold text-sky-800">
             {formatInr(wallet.pendingClearancePaise ?? 0)}
           </p>
-          <p className="mt-0.5 text-[10px] text-ink-400">7-day return hold</p>
+          <p className="mt-0.5 text-[10px] text-ink-500">7-day return hold</p>
         </div>
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Pending Payouts</p>
-          <p className="mt-1 text-2xl font-black text-amber-700">
+          <p className="mt-1 text-2xl font-semibold text-amber-700">
             {formatInr(wallet.pendingPayoutPaise)}
           </p>
         </div>
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Total Paid Out</p>
-          <p className="mt-1 text-2xl font-black text-ink-950">
+          <p className="mt-1 text-2xl font-semibold text-ink-950">
             {formatInr(wallet.totalPaidPaise)}
           </p>
         </div>
 
         <div className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Lifetime Earned</p>
-          <p className="mt-1 text-2xl font-black text-ink-950">
+          <p className="mt-1 text-2xl font-semibold text-ink-950">
             {formatInr(wallet.totalEarnedPaise)}
           </p>
         </div>
@@ -182,7 +182,7 @@ export function InfluencerWalletClient({
       <section className="surface-card p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-extrabold text-ink-950">
+            <h2 className="text-lg font-semibold text-ink-950">
               Withdraw Earnings to UPI / Bank (Min ₹{minRupees})
             </h2>
             <p className="mt-0.5 text-xs text-ink-600">
@@ -257,7 +257,7 @@ export function InfluencerWalletClient({
 
       {/* Payout Requests History */}
       <section className="space-y-3">
-        <h2 className="text-lg font-extrabold text-ink-950">
+        <h2 className="text-lg font-semibold text-ink-950">
           Payout History &amp; UTR Receipts ({payouts.length})
         </h2>
         {payouts.length === 0 ? (
@@ -265,9 +265,9 @@ export function InfluencerWalletClient({
             No payout withdrawals requested yet.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable earnings table">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+              <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
                   <th className="px-4 py-3">Requested</th>
                   <th className="px-4 py-3">Amount</th>
@@ -283,7 +283,7 @@ export function InfluencerWalletClient({
                     <td className="px-4 py-3 text-ink-600">
                       {formatDateTime(p.requestedAt)}
                     </td>
-                    <td className="px-4 py-3 font-extrabold text-ink-950">
+                    <td className="px-4 py-3 font-semibold text-ink-950">
                       {formatInr(p.amountPaise)}
                     </td>
                     <td className="px-4 py-3 text-ink-800">{p.payoutMethodSnapshot}</td>
@@ -313,7 +313,7 @@ export function InfluencerWalletClient({
       {/* Commission Ledger */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Sale-by-Sale Commission Ledger ({sales.length})
           </h2>
           <button
@@ -331,9 +331,9 @@ export function InfluencerWalletClient({
             Sales made using your promo codes will appear here automatically.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable earnings table">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+              <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Brand / Product</th>
@@ -365,9 +365,9 @@ export function InfluencerWalletClient({
                         <StatusBadge status={st} />
                       </td>
                       <td
-                        className={`px-4 py-3 font-extrabold ${
+                        className={`px-4 py-3 font-semibold ${
                           st === 'REFUNDED'
-                            ? 'line-through text-ink-400'
+                            ? 'line-through text-ink-500'
                             : 'text-emerald-700'
                         }`}
                       >

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Download, FileText, Sparkles } from 'lucide-react';
+import { Download, FileText, Award } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useToast } from '@/components/ui/ToastProvider';
 import { formatDateTime, formatInr } from '@/lib/format';
@@ -190,7 +190,7 @@ export function AdminConsoleClient({
       {/* Maintenance Bar */}
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-purple-200 bg-purple-50/40 p-4 text-xs">
         <div>
-          <p className="font-extrabold text-ink-950">
+          <p className="font-semibold text-ink-950">
             Automated Platform Housekeeping &amp; Clearance Release
           </p>
           <p className="text-ink-600">
@@ -203,7 +203,7 @@ export function AdminConsoleClient({
           onClick={runHousekeeping}
           className="btn-secondary py-2 text-xs"
         >
-          <Sparkles className="h-4 w-4 text-purple-700" />
+          <Award className="h-4 w-4 text-purple-700" />
           <span>{runningCron ? 'Running…' : 'Run Housekeeping Now'}</span>
         </button>
       </div>
@@ -211,12 +211,13 @@ export function AdminConsoleClient({
       {/* Payout Settlement Queue */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-ink-950">
+          <h2 className="text-xl font-semibold text-ink-950">
             Creator Payout Requests ({filteredPayouts.length})
           </h2>
 
           <div className="flex items-center gap-2">
             <select
+              aria-label="Filter payout requests by status"
               value={payoutFilter}
               onChange={(e) => setPayoutFilter(e.target.value)}
               className="input-field w-36 py-1.5 text-xs"
@@ -237,9 +238,9 @@ export function AdminConsoleClient({
           </div>
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+            <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
                 <th className="px-4 py-3">Creator</th>
                 <th className="px-4 py-3">Amount</th>
@@ -260,7 +261,7 @@ export function AdminConsoleClient({
                     </Link>
                     <p className="text-ink-500">@{p.influencerHandle}</p>
                   </td>
-                  <td className="px-4 py-3 font-extrabold text-ink-950">
+                  <td className="px-4 py-3 font-semibold text-ink-950">
                     {formatInr(p.amountPaise)}
                   </td>
                   <td className="px-4 py-3">{p.payoutMethodSnapshot}</td>
@@ -324,7 +325,7 @@ export function AdminConsoleClient({
       {/* Accounts Governance */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-ink-950">
+          <h2 className="text-xl font-semibold text-ink-950">
             Accounts Directory ({filteredUsers.length})
           </h2>
           <input
@@ -336,9 +337,9 @@ export function AdminConsoleClient({
           />
         </div>
 
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+            <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
                 <th className="px-4 py-3">Name / Email</th>
                 <th className="px-4 py-3">Role</th>
@@ -384,12 +385,12 @@ export function AdminConsoleClient({
 
       {/* Audit Trail */}
       <section className="space-y-3">
-        <h2 className="text-xl font-extrabold text-ink-950">
+        <h2 className="text-xl font-semibold text-ink-950">
           Immutable Security &amp; Ledger Audit Trail
         </h2>
-        <div className="surface-card overflow-x-auto">
+        <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable admin table">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+            <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
               <tr>
                 <th className="px-4 py-3">Timestamp</th>
                 <th className="px-4 py-3">Actor</th>

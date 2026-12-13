@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { AppError, toErrorResponse } from '@/lib/errors';
-import { requireActor } from '@/server/permissions/rbac';
+import { toErrorResponse } from '@/lib/errors';
+import { assertBookingAccess, requireActor } from '@/server/permissions/rbac';
 import { getBookingWithEvents } from '@/server/services/booking.service';
 
 export async function GET(
@@ -11,9 +11,13 @@ export async function GET(
     const actor = await requireActor(request);
     const { id } = await context.params;
     const result = await getBookingWithEvents(id);
-    if (result.booking.userId !== actor.user.id && actor.user.role !== 'ADMIN') {
-      throw new AppError('FORBIDDEN', 'You do not have access to this booking.', 403);
-    }
+    await assertBookingAccess({
+      actor,
+      booking: result.booking,
+      allowCustomerOwner: true,
+      allowedOrgRoles: ['ORG_OWNER', 'BRANCH_MANAGER', 'STAFF', 'FINANCE', 'READ_ONLY_ANALYST'],
+      attemptLabel: 'READ_BOOKING',
+    });
     return NextResponse.json(result);
   } catch (err) {
     return toErrorResponse(err);

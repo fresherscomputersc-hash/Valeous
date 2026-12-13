@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -266,7 +266,7 @@ export default function SecuritySettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Account Security &amp; Authentication
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -282,7 +282,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2.5">
             <Smartphone className="h-5 w-5 text-brand-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Two-Factor Authentication (TOTP MFA)
               </h2>
               <p className="text-xs text-ink-600">
@@ -325,7 +325,7 @@ export default function SecuritySettingsPage() {
           </div>
         ) : (
           <div className="mt-5 space-y-4 rounded-2xl border border-brand-200 bg-brand-50/50 p-5 text-xs">
-            <p className="font-extrabold text-ink-950">
+            <p className="font-semibold text-ink-950">
               Step 1: Add to your Authenticator App
             </p>
             <p className="text-ink-600">
@@ -363,7 +363,7 @@ export default function SecuritySettingsPage() {
             ) : null}
 
             <form onSubmit={handleVerifyTotpMfa} className="space-y-3 pt-2">
-              <p className="font-extrabold text-ink-950">
+              <p className="font-semibold text-ink-950">
                 Step 2: Enter 6-digit Authenticator Code to confirm
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -403,7 +403,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2.5">
             <Phone className="h-5 w-5 text-brand-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Phone Number &amp; OTP Verification
               </h2>
               <p className="text-xs text-ink-600">
@@ -463,7 +463,7 @@ export default function SecuritySettingsPage() {
             </p>
             {otpDevCode ? (
               <div className="rounded-lg border border-brand-200 bg-brand-50 p-2 text-xs font-semibold text-brand-900 max-w-sm">
-                [Dev Mode OTP Code]: <span className="font-mono font-black">{otpDevCode}</span>
+                [Dev Mode OTP Code]: <span className="font-mono font-semibold">{otpDevCode}</span>
               </div>
             ) : null}
             <div className="flex flex-wrap items-center gap-2">
@@ -500,7 +500,7 @@ export default function SecuritySettingsPage() {
       <div className="surface-card p-6">
         <div className="flex items-center gap-2">
           <KeyRound className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-extrabold text-ink-950">Change Password</h2>
+          <h2 className="text-base font-semibold text-ink-950">Change Password</h2>
         </div>
         <p className="mt-1 text-xs text-ink-600">
           Updating your password automatically signs out any other logged-in browsers.
@@ -552,7 +552,7 @@ export default function SecuritySettingsPage() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <div>
-              <h2 className="text-base font-extrabold text-ink-950">
+              <h2 className="text-base font-semibold text-ink-950">
                 Active Browser Sessions ({sessions.length})
               </h2>
               <p className="text-xs text-ink-600">

@@ -15,7 +15,18 @@ export async function POST(request: NextRequest) {
       windowMs: 10 * 60 * 1000,
     });
 
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
+    const normalizedPhone =
+      typeof body?.phone === 'string' ? body.phone.trim() : '';
+    if (normalizedPhone) {
+      await enforcePersistentRateLimit({
+        namespace: 'auth:otp-verify:phone',
+        key: normalizedPhone,
+        limit: 10,
+        windowMs: 10 * 60 * 1000,
+      });
+    }
+
     const result = await verifyPhoneOtp(body);
     return NextResponse.json(result);
   } catch (err) {

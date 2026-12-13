@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -67,7 +67,7 @@ function VerifyEmailInner() {
           <MailWarning className="mx-auto h-11 w-11 text-amber-600" />
         )}
 
-        <h1 className="mt-3 text-xl font-extrabold text-ink-950">
+        <h1 className="mt-3 text-xl font-semibold text-ink-950">
           {status === 'loading'
             ? 'Confirming Email…'
             : status === 'verified'

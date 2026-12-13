@@ -36,7 +36,7 @@ export default function EditBusinessProductPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">Edit Product Campaign</h1>
+        <h1 className="text-2xl font-semibold text-ink-950">Edit Product Campaign</h1>
         <p className="mt-1 text-xs text-ink-600">
           Update pricing, commission terms, or campaign status.
         </p>

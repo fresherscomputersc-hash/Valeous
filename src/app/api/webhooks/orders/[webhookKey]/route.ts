@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { toErrorResponse } from '@/lib/errors';
 import { enforcePersistentRateLimit } from '@/lib/rate-limit';
 import { getRequestMeta } from '@/server/auth/session';
-import { ingestExternalStoreOrderWebhook } from '@/server/services/sales-wallet.service';
+import {
+  ingestExternalStoreOrderWebhook,
+  type StoreWebhookProvider,
+} from '@/server/services/sales-wallet.service';
 
 export async function POST(
   request: NextRequest,
@@ -19,12 +22,25 @@ export async function POST(
     });
 
     const rawBody = await request.text();
-    const signatureHeader = request.headers.get('x-promobridge-signature');
+    const shopifySig = request.headers.get('x-shopify-hmac-sha256');
+    const wooSig = request.headers.get('x-wc-webhook-signature');
+    const customSig = request.headers.get('x-promobridge-signature');
+
+    let provider: StoreWebhookProvider = 'custom';
+    let signatureHeader = customSig;
+    if (shopifySig) {
+      provider = 'shopify';
+      signatureHeader = shopifySig;
+    } else if (wooSig) {
+      provider = 'woocommerce';
+      signatureHeader = wooSig;
+    }
 
     const result = await ingestExternalStoreOrderWebhook({
       webhookKey,
       rawBody,
       signatureHeader,
+      provider,
     });
 
     return NextResponse.json(result, { status: 200 });

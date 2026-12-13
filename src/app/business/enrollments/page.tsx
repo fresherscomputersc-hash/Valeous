@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ function BusinessEnrollmentsInner() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-ink-950">
+          <h1 className="text-2xl font-semibold text-ink-950">
             Influencer Enrollment Requests &amp; Active Promo Codes
           </h1>
           <p className="mt-1 text-xs text-ink-600">

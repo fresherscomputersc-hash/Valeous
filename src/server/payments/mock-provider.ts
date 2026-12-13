@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
-import { getEnv } from '@/lib/env';
+import { getEnv, requireProductionSecret } from '@/lib/env';
 import type {
   CreatePaymentIntentInput,
   PaymentIntentResult,
@@ -15,7 +15,10 @@ export class MockPaymentProvider implements PaymentProvider {
   readonly name = 'mock';
 
   private getWebhookSecret(): string {
-    return getEnv().WEBHOOK_HMAC_SECRET || 'dev-webhook-hmac-secret-32-chars-min';
+    return requireProductionSecret(
+      'WEBHOOK_HMAC_SECRET',
+      getEnv().WEBHOOK_HMAC_SECRET
+    );
   }
 
   async createPaymentIntent(input: CreatePaymentIntentInput): Promise<PaymentIntentResult> {

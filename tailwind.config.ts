@@ -9,6 +9,34 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          'var(--font-sans)',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: [
+          'var(--font-mono)',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
+      },
+      transitionDuration: {
+        fast: '150ms',
+        normal: '220ms',
+        focal: '420ms',
+      },
+      transitionTimingFunction: {
+        arrive: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
       colors: {
         primary: '#2B68C4',
         brand: {
@@ -67,17 +95,17 @@ const config: Config = {
           gold: '#F59E0B',
         },
         ink: {
-          50: '#f7f7f6',
-          100: '#e5e4e2',
-          200: '#cac8c4',
-          300: '#a8a59f',
-          400: '#85817a',
-          500: '#6a665f',
-          600: '#54514b',
-          700: '#45423e',
-          800: '#3a3834',
-          900: '#1f1e1b',
-          950: '#12110f',
+          50: '#f7f8fa',
+          100: '#eef1f6',
+          200: '#e3e8ee',
+          300: '#cbd5e1',
+          400: '#8898aa',
+          500: '#64748b',
+          600: '#425466',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
+          950: '#0a2540',
         },
       },
     },

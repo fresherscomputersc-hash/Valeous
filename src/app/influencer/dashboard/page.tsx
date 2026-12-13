@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -50,7 +50,7 @@ export default function InfluencerDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-ink-950">
+          <h1 className="text-3xl font-semibold text-ink-950">
             Welcome, {data.actor.influencerProfile.displayName}
           </h1>
           <p className="mt-1 text-xs text-ink-600">
@@ -79,31 +79,31 @@ export default function InfluencerDashboardPage() {
           <p className="text-xs font-bold text-emerald-800 uppercase">
             Available Wallet
           </p>
-          <p className="mt-1.5 text-2xl font-black text-emerald-950">
+          <p className="mt-1.5 text-2xl font-semibold text-emerald-950">
             {formatInr(data.wallet.availableBalancePaise)}
           </p>
         </Link>
 
         <Link href="/influencer/earnings" className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Pending Clearance</p>
-          <p className="mt-1.5 text-xl font-black text-sky-800">
+          <p className="mt-1.5 text-xl font-semibold text-sky-800">
             {formatInr(data.wallet.pendingClearancePaise)}
           </p>
         </Link>
 
         <Link href="/influencer/campaigns" className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Active Promo Codes</p>
-          <p className="mt-1.5 text-xl font-black text-ink-950">{activeCount}</p>
+          <p className="mt-1.5 text-xl font-semibold text-ink-950">{activeCount}</p>
         </Link>
 
         <Link href="/influencer/campaigns" className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Tracked Link Clicks</p>
-          <p className="mt-1.5 text-xl font-black text-ink-950">{totalClicks}</p>
+          <p className="mt-1.5 text-xl font-semibold text-ink-950">{totalClicks}</p>
         </Link>
 
         <Link href="/influencer/earnings" className="surface-card p-5">
           <p className="text-xs font-semibold text-ink-500">Lifetime Earned</p>
-          <p className="mt-1.5 text-xl font-black text-ink-950">
+          <p className="mt-1.5 text-xl font-semibold text-ink-950">
             {formatInr(data.wallet.totalEarnedPaise)}
           </p>
         </Link>
@@ -111,7 +111,7 @@ export default function InfluencerDashboardPage() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Your Enrolled Product Campaigns
           </h2>
           <Link

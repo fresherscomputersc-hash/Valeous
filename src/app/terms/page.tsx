@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 export const metadata = {
   title: 'Terms of Service & ASCI Disclosure Rules',
@@ -7,7 +7,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <div className="surface-card mx-auto max-w-3xl space-y-5 p-6 text-xs leading-relaxed text-ink-700 sm:p-8">
-      <h1 className="text-2xl font-extrabold text-ink-950">
+      <h1 className="text-2xl font-semibold text-ink-950">
         VALUEOUS Terms of Service
       </h1>
       <p>

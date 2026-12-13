@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -174,7 +174,7 @@ function CheckoutContent() {
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-red-200 p-6 text-center">
         <XCircle className="mx-auto h-10 w-10 text-red-600" />
-        <h1 className="text-xl font-extrabold text-ink-950">Slot No Longer Available</h1>
+        <h1 className="text-xl font-semibold text-ink-950">Slot No Longer Available</h1>
         <p className="text-xs text-ink-600">
           {errorInfo?.message || 'This slot just reached full capacity.'}
         </p>
@@ -197,7 +197,7 @@ function CheckoutContent() {
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-amber-200 p-6 text-center">
         <AlertTriangle className="mx-auto h-10 w-10 text-amber-600" />
-        <h1 className="text-xl font-extrabold text-ink-950">5-Minute Slot Hold Expired</h1>
+        <h1 className="text-xl font-semibold text-ink-950">5-Minute Slot Hold Expired</h1>
         <p className="text-xs text-ink-600">
           Your temporary reservation expired to keep slots fair for other customers.
         </p>
@@ -228,9 +228,15 @@ function CheckoutContent() {
     const bookingId = reservationId || `bkg-${Date.now()}`;
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-brand-200 p-6 text-center">
+
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
         <h1 className="text-xl font-extrabold text-ink-950">
           Payment Submitted — Awaiting Webhook Confirmation
+
+        <CheckCircle2 className="mx-auto h-10 w-10 text-brand-600" />
+        <h1 className="text-xl font-semibold text-ink-950">
+          Payment Submitted — Awaiting Confirmation
+
         </h1>
         <p className="text-xs text-ink-600">
           Your payment is being verified via signed HMAC webhook. Bookings are never confirmed
@@ -279,8 +285,12 @@ function CheckoutContent() {
           <Clock className="h-4 w-4 text-amber-700" />
           Your slot is reserved exclusively for you • Complete reservation before timer expires
         </span>
+ feat/arpita-sprint3
         <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 font-mono text-xs font-extrabold text-white shadow-xs">
           <Clock className="h-3.5 w-3.5" />
+
+        <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-semibold">
+
           {mm}:{ss}
         </span>
       </div>
@@ -296,6 +306,7 @@ function CheckoutContent() {
           )}
         </div>
       )}
+
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Booking Summary & Value Assurance */}
@@ -319,6 +330,18 @@ function CheckoutContent() {
               </p>
               <p className="font-mono text-[10px] text-ink-500">Hold ID: {reservationId}</p>
             </div>
+
+      <div className="grid gap-6 md:grid-cols-5">
+        {/* Summary + Mandatory Pre-Checkout Policies */}
+        <div className="surface-card space-y-4 p-5 md:col-span-2">
+          <h1 className="text-lg font-semibold text-ink-950">Booking Summary</h1>
+          <div className="space-y-1 text-xs">
+            <p className="font-bold text-ink-900">{serviceTitle}</p>
+            <p className="text-ink-600">
+              {dateParam} · {slotLabel}
+            </p>
+            <p className="font-mono text-[11px] text-ink-500">Hold ID: {reservationId}</p>
+
           </div>
 
           <div className="space-y-2 text-xs">
@@ -350,6 +373,7 @@ function CheckoutContent() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 pt-3">
             <span className="text-xs font-bold text-ink-700">Total Payable</span>
+
             <div className="flex items-center gap-2">
               <span className="text-xs text-ink-400 line-through">
                 {formatInr(originalPaise)}
@@ -369,6 +393,24 @@ function CheckoutContent() {
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
               <Lock className="h-3 w-3" />
               256-bit SSL Encrypted
+
+            <span className="text-xl font-semibold text-brand-700">
+              {formatInr(pricePaise)}
+            </span>
+          </div>
+        </div>
+
+        {/* Mock Payment Simulator */}
+        <form onSubmit={handlePaymentSubmit} className="surface-card space-y-4 p-5 md:col-span-3">
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-ink-950">
+              <CreditCard className="h-5 w-5 text-brand-600" />
+              Mock Payment Simulator
+            </h2>
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500">
+              <Lock className="h-3.5 w-3.5" />
+              Idempotent
+
             </span>
           </div>
 
@@ -450,7 +492,11 @@ function CheckoutContent() {
           <button
             type="submit"
             disabled={submittingPayment}
+
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
+
+            className="btn-primary min-h-[48px] w-full text-sm font-semibold"
+
           >
             <span>
               {submittingPayment

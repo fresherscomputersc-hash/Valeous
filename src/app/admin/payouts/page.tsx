@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import { CheckCircle2, ShieldAlert, ShieldCheck, XCircle } from 'lucide-react';
@@ -112,7 +112,7 @@ export default function AdminFourEyesPayoutsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Four-Eyes Payout Approval Queue
         </h1>
         <p className="mt-1 text-xs text-ink-600">
@@ -131,7 +131,7 @@ export default function AdminFourEyesPayoutsPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-lg font-black text-ink-950">
+                    <span className="text-lg font-semibold text-ink-950">
                       {formatInr(p.amountPaise)}
                     </span>
                     {requiresFourEyes && (

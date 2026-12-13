@@ -8,7 +8,9 @@ import {
   bookingEvents,
   bookings,
   bookingStateEnum,
+  events,
   reservations,
+  services,
   type BookingState,
 } from '@/server/db/schema';
 import { recordAuditLog } from '@/server/audit/audit.service';
@@ -59,7 +61,8 @@ const createBookingSchema = z.object({
 
 export async function createBookingFromReservation(
   userId: string,
-  rawInput: unknown
+  rawInput: unknown,
+  options?: { verifyAuthoritativePrice?: boolean }
 ) {
   const parsed = createBookingSchema.safeParse(rawInput);
   if (!parsed.success) {
@@ -85,6 +88,13 @@ export async function createBookingFromReservation(
       throw new AppError('NOT_FOUND', 'Reservation hold not found.', 404);
     }
     if (res.userId !== userId) {
+      await recordAuditLog({
+        actorUserId: userId,
+        action: 'IDOR_ATTEMPT_BLOCKED',
+        targetType: 'RESERVATION',
+        targetId: res.id,
+        metadata: { attempt: 'BOOK_OTHER_USER_RESERVATION' },
+      });
       throw new AppError('FORBIDDEN', 'Reservation belongs to another user.', 403);
     }
     if (res.status !== 'held') {
@@ -105,6 +115,58 @@ export async function createBookingFromReservation(
       throw new AppError('HOLD_EXPIRED', '5-minute reservation hold has expired.', 409);
     }
 
+    let authoritativeTotalPaise = d.totalPaise;
+    if (options?.verifyAuthoritativePrice) {
+      const [slotRow] = await tx
+        .select()
+        .from(availability)
+        .where(eq(availability.id, res.availabilityId))
+        .limit(1);
+
+      if (!slotRow) {
+        throw new AppError('NOT_FOUND', 'Availability slot not found.', 404);
+      }
+
+      let unitPricePaise: number | null = null;
+      if (slotRow.itemType === 'service') {
+        const [svc] = await tx
+          .select({ basePricePaise: services.basePricePaise })
+          .from(services)
+          .where(eq(services.id, slotRow.itemId))
+          .limit(1);
+        unitPricePaise = svc?.basePricePaise ?? null;
+      } else if (slotRow.itemType === 'event') {
+        const [evt] = await tx
+          .select({ basePricePaise: events.basePricePaise })
+          .from(events)
+          .where(eq(events.id, slotRow.itemId))
+          .limit(1);
+        unitPricePaise = evt?.basePricePaise ?? null;
+      }
+
+      if (unitPricePaise !== null) {
+        authoritativeTotalPaise = unitPricePaise * res.quantity;
+        if (d.totalPaise !== authoritativeTotalPaise) {
+          await recordAuditLog({
+            actorUserId: userId,
+            action: 'PRICE_TAMPERING_REJECTED',
+            targetType: 'RESERVATION',
+            targetId: res.id,
+            metadata: {
+              clientTotalPaise: d.totalPaise,
+              serverTotalPaise: authoritativeTotalPaise,
+              quantity: res.quantity,
+            },
+          });
+          throw new AppError(
+            'PRICE_TAMPERING',
+            `Client-supplied total (${d.totalPaise}) does not match authoritative server price (${authoritativeTotalPaise}).`,
+            400
+          );
+        }
+      }
+    }
+
     const bookingNo = `BK-${new Date().getFullYear()}-${randomUUID().slice(0, 6).toUpperCase()}`;
     const [booking] = await tx
       .insert(bookings)
@@ -118,7 +180,7 @@ export async function createBookingFromReservation(
         availabilityId: res.availabilityId,
         state: 'Pending Payment',
         quantity: res.quantity,
-        totalPaise: d.totalPaise,
+        totalPaise: authoritativeTotalPaise,
         priceBreakupJson: JSON.stringify(d.priceBreakup),
         policySnapshotJson: JSON.stringify(d.policySnapshot),
         attributionId: d.attributionId ?? null,

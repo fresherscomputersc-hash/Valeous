@@ -59,9 +59,9 @@ export function BusinessProductsTable({ items }: { items: BusinessProductRow[] }
   }
 
   return (
-    <div className="surface-card overflow-x-auto">
+    <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Products table">
       <table className="w-full text-left text-xs">
-        <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+        <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
           <tr>
             <th className="px-4 py-3">Product</th>
             <th className="px-4 py-3">Retail / Commission</th>

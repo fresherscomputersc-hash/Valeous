@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { InfluencerWalletClient } from '@/features/influencer/InfluencerWalletClient';
@@ -29,7 +29,7 @@ export default function InfluencerEarningsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold text-ink-950">
+        <h1 className="text-2xl font-semibold text-ink-950">
           Earnings Wallet, Commission Ledger &amp; UTR Receipts
         </h1>
         <p className="mt-1 text-xs text-ink-600">

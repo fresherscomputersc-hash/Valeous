@@ -134,7 +134,7 @@ function BookingDetailContent() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] text-ink-500">Booking ID: {bookingId}</p>
-            <h1 className="mt-1 text-2xl font-extrabold text-ink-950">{info.title}</h1>
+            <h1 className="mt-1 text-2xl font-semibold text-ink-950">{info.title}</h1>
           </div>
           <StatusBadge status={bookingState.toUpperCase().replace(/\s+/g, '_')} />
         </div>
@@ -152,7 +152,7 @@ function BookingDetailContent() {
           </div>
           <div>
             <p className="font-semibold text-ink-500">Amount</p>
-            <p className="font-extrabold text-brand-700">{formatInr(amountPaise)}</p>
+            <p className="font-semibold text-brand-700">{formatInr(amountPaise)}</p>
           </div>
         </div>
 
@@ -187,7 +187,7 @@ function BookingDetailContent() {
       {/* High-Contrast Single-Use QR Pass */}
       {canShowQr && (
         <section className="surface-card flex flex-col items-center space-y-4 border-2 border-ink-950 bg-white p-6 text-center">
-          <div className="flex items-center gap-2 text-sm font-extrabold text-ink-950">
+          <div className="flex items-center gap-2 text-sm font-semibold text-ink-950">
             <QrCode className="h-5 w-5" />
             High-Contrast Single-Use Check-In Pass
           </div>
@@ -231,7 +231,7 @@ function BookingDetailContent() {
             </svg>
           </div>
 
-          <p className="rounded-lg bg-ink-950 px-4 py-2 font-mono text-xs font-bold tracking-wider text-white">
+          <p className="rounded-lg bg-ink-950 px-4 py-2 font-mono text-xs font-bold text-white">
             {qrToken}
           </p>
 
@@ -253,7 +253,7 @@ function BookingDetailContent() {
         <section className="surface-card space-y-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-ink-950">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-950">
                 <ShieldCheck className="h-4 w-4 text-brand-600" />
                 Need to Cancel or Request a Refund?
               </h2>
@@ -299,7 +299,7 @@ function BookingDetailContent() {
 
       {/* 12-State Lifecycle Preview Switcher (for QA / Edge-case inspection) */}
       <section className="surface-card space-y-3 p-5">
-        <h2 className="text-xs font-extrabold tracking-wider text-ink-600 uppercase">
+        <h2 className="text-xs font-semibold text-ink-600 uppercase">
           Booking Lifecycle State Preview (12 Valid States)
         </h2>
         <div className="flex flex-wrap gap-1.5">

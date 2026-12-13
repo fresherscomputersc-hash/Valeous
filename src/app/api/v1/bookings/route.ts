@@ -9,7 +9,9 @@ export async function POST(request: NextRequest) {
     verifyMutationOrigin(request);
     const actor = await requireActor(request);
     const body = await request.json();
-    const booking = await createBookingFromReservation(actor.user.id, body);
+    const booking = await createBookingFromReservation(actor.user.id, body, {
+      verifyAuthoritativePrice: true,
+    });
     return NextResponse.json({ booking }, { status: 201 });
   } catch (err) {
     return toErrorResponse(err);

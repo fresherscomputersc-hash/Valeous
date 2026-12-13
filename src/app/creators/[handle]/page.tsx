@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   ExternalLink,
   MousePointerClick,
-  Sparkles,
+  Award,
   Ticket,
 } from 'lucide-react';
 import { AppError } from '@/lib/errors';
@@ -66,7 +66,7 @@ export default async function PublicCreatorPortfolioPage({
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-800">
-                <Sparkles className="h-3.5 w-3.5" />
+                <Award className="h-3.5 w-3.5" />
                 <span>{creator.niche}</span>
               </span>
               {creator.verified ? (
@@ -77,7 +77,7 @@ export default async function PublicCreatorPortfolioPage({
               ) : null}
             </div>
 
-            <h1 className="text-3xl font-extrabold text-ink-950">
+            <h1 className="text-3xl font-semibold text-ink-950">
               {creator.displayName}{' '}
               <span className="text-lg font-semibold text-ink-500">
                 @{creator.handle}
@@ -117,13 +117,13 @@ export default async function PublicCreatorPortfolioPage({
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="rounded-2xl border border-ink-200 bg-ink-50/60 px-4 py-3">
               <p className="text-[11px] font-semibold text-ink-500">Audience</p>
-              <p className="mt-1 text-lg font-black text-ink-950">
+              <p className="mt-1 text-lg font-semibold text-ink-950">
                 {formatCompactNumber(creator.followerCount)}
               </p>
             </div>
             <div className="rounded-2xl border border-ink-200 bg-ink-50/60 px-4 py-3">
               <p className="text-[11px] font-semibold text-ink-500">Link Clicks</p>
-              <p className="mt-1 text-lg font-black text-ink-950">
+              <p className="mt-1 text-lg font-semibold text-ink-950">
                 {stats.totalLinkClicks}
               </p>
             </div>
@@ -131,7 +131,7 @@ export default async function PublicCreatorPortfolioPage({
               <p className="text-[11px] font-semibold text-emerald-800">
                 Verified Orders
               </p>
-              <p className="mt-1 text-lg font-black text-emerald-900">
+              <p className="mt-1 text-lg font-semibold text-emerald-900">
                 {stats.totalVerifiedSales}
               </p>
             </div>
@@ -141,7 +141,7 @@ export default async function PublicCreatorPortfolioPage({
 
       {/* Active Brand Collaborations */}
       <section className="space-y-4">
-        <h2 className="text-xl font-extrabold text-ink-950">
+        <h2 className="text-xl font-semibold text-ink-950">
           Active Brand Picks &amp; Follower Promo Codes ({activeCampaigns.length})
         </h2>
 
@@ -161,7 +161,7 @@ export default async function PublicCreatorPortfolioPage({
                     >
                       {c.brandName}
                     </Link>
-                    <h3 className="mt-0.5 text-base font-extrabold text-ink-950">
+                    <h3 className="mt-0.5 text-base font-semibold text-ink-950">
                       <Link
                         href={`/products/${c.productSlug}`}
                         className="hover:text-brand-700"
@@ -183,7 +183,7 @@ export default async function PublicCreatorPortfolioPage({
                         <Ticket className="mr-0.5 inline h-3 w-3" />
                         Code
                       </p>
-                      <p className="font-mono text-sm font-black text-ink-950">
+                      <p className="font-mono text-sm font-semibold text-ink-950">
                         {c.promoCode}
                       </p>
                     </div>

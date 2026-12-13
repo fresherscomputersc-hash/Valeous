@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -113,7 +113,7 @@ export function BusinessEnrollmentsClient({
                 <StatusBadge status={item.status} />
                 <Link
                   href={`/creators/${item.influencerHandle}`}
-                  className="inline-flex items-center gap-1 text-base font-extrabold text-ink-950 hover:text-brand-700 hover:underline"
+                  className="inline-flex items-center gap-1 text-base font-semibold text-ink-950 hover:text-brand-700 hover:underline"
                 >
                   <span>
                     {item.influencerName} (@{item.influencerHandle})
@@ -173,7 +173,7 @@ export function BusinessEnrollmentsClient({
                   Active Promo Code
                 </p>
                 <div className="mt-0.5 flex items-center gap-2">
-                  <span className="font-mono text-sm font-black tracking-wider text-ink-950">
+                  <span className="font-mono text-sm font-semibold text-ink-950">
                     {item.promoCode}
                   </span>
                   <button
@@ -259,7 +259,7 @@ export function BusinessEnrollmentsClient({
           {item.status === 'PENDING' || item.status === 'PAUSED' ? (
             <div className="grid gap-3 border-t border-ink-100 pt-3 sm:grid-cols-12">
               <div className="sm:col-span-5">
-                <label className="block text-[11px] font-bold text-ink-600 uppercase">
+                <label className="block text-[11px] font-medium text-ink-600">
                   Assign Simple Promo Code
                 </label>
                 <input
@@ -276,7 +276,7 @@ export function BusinessEnrollmentsClient({
               </div>
 
               <div className="sm:col-span-4">
-                <label className="block text-[11px] font-bold text-ink-600 uppercase">
+                <label className="block text-[11px] font-medium text-ink-600">
                   Optional Reject Reason
                 </label>
                 <input

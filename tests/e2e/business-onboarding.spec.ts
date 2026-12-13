@@ -1,24 +1,31 @@
 import { expect, test } from '@playwright/test';
+import { resetTestRateLimits } from './helpers/reset-rate-limits';
 
-const runSuffix = Date.now().toString().slice(-6);
+test.beforeEach(async () => {
+  await resetTestRateLimits();
+});
 
 test('Business Onboarding E2E (VLS-210): Register -> KYC Wizard & Branch/Staff -> Create Service -> Availability Slot & Overlap Guard', async ({
   page,
-}) => {
+}, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
+  const browserTag = testInfo.project.name.slice(0, 2).toLowerCase();
+  const runSuffix = `${Date.now().toString().slice(-5)}${browserTag}`;
   const brandName = `Prana Studio ${runSuffix}`;
   const email = `biz.onboard.${runSuffix}@demo.local`;
 
   // 1. Register as Business
-  await page.goto('/register?role=BUSINESS');
-  await page.getByLabel(/Brand \/ Business Name/i).fill(brandName);
+  await page.goto('/register?role=BUSINESS', { waitUntil: 'networkidle' });
+  const nameInput = page.getByLabel(/Brand \/ Business Name/i);
+  await nameInput.fill(brandName);
+  await expect(nameInput).toHaveValue(brandName);
   await page.getByLabel(/Brand URL slug/i).fill(`prana-${runSuffix}`);
   await page.getByLabel(/City/i).fill('Bhubaneswar');
   await page.getByLabel(/Email address/i).fill(email);
   await page.getByLabel(/^Password/i).fill('DemoPass123!');
   await page.getByRole('button', { name: /Create Business Account/i }).click();
-  await page.waitForURL((u) => u.pathname === '/business/dashboard');
+  await page.waitForURL((u) => u.pathname === '/business/dashboard', { waitUntil: 'domcontentloaded' });
 
   // 2. Complete Business KYC Wizard & Branch/Staff Manager
   await page.goto('/business/kyc');

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
@@ -51,7 +51,7 @@ export default function InfluencerLayout({
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-brand-200 bg-brand-50/50 px-5 py-3.5">
         <div>
-          <p className="text-xs font-extrabold tracking-wider text-brand-900 uppercase">
+          <p className="text-xs font-semibold text-brand-900 uppercase">
             Creator Studio — @{actor.influencerProfile.handle}
           </p>
         </div>

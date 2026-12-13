@@ -325,7 +325,7 @@ export function BusinessSalesLoggerClient({
       <section className="surface-card p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink-950">
+            <h2 className="text-lg font-semibold text-ink-950">
               Record or Bulk-Import Promo-Code Purchases
             </h2>
             <p className="mt-1 text-xs text-ink-600">
@@ -346,7 +346,7 @@ export function BusinessSalesLoggerClient({
         {csvOpen ? (
           <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-extrabold text-ink-950">
+              <p className="text-xs font-semibold text-ink-950">
                 Paste CSV Rows (`promo_code,quantity,gross_amount_rupees,order_reference,note`)
               </p>
               <button
@@ -561,7 +561,7 @@ export function BusinessSalesLoggerClient({
                 : 'border-brand-200 bg-brand-50/60'
             }`}
           >
-            <p className="font-extrabold tracking-wider text-ink-900 uppercase">
+            <p className="font-semibold text-ink-900 uppercase">
               {calcResult.mode === 'RECORDED'
                 ? 'Sale Recorded'
                 : 'Commission Preview (Not Yet Saved)'}
@@ -585,7 +585,7 @@ export function BusinessSalesLoggerClient({
               </div>
               <div>
                 <p className="text-ink-500">Creator Commission</p>
-                <p className="text-base font-black text-emerald-800">
+                <p className="text-base font-semibold text-emerald-800">
                   {formatInr(calcResult.commissionAmountPaise)}
                 </p>
               </div>
@@ -597,7 +597,7 @@ export function BusinessSalesLoggerClient({
       {/* Sales Ledger */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-extrabold text-ink-950">
+          <h2 className="text-lg font-semibold text-ink-950">
             Promo-Code Sales Ledger ({filteredSales.length})
           </h2>
 
@@ -613,6 +613,7 @@ export function BusinessSalesLoggerClient({
               className="input-field w-48 py-1.5 text-xs"
             />
             <select
+              aria-label="Filter sales ledger by status"
               value={statusFilter}
               onChange={(e) => {
                 setStatusFilter(e.target.value);
@@ -641,9 +642,9 @@ export function BusinessSalesLoggerClient({
             No matching promo-code sales found.
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
+          <div className="surface-card overflow-x-auto" tabIndex={0} role="region" aria-label="Sales ledger table">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-ink-200 bg-ink-50/70 font-bold text-ink-600 uppercase">
+              <thead className="border-b border-ink-200 bg-ink-50/70 font-medium text-ink-600">
                 <tr>
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Promo Code</th>
@@ -662,7 +663,7 @@ export function BusinessSalesLoggerClient({
                     <tr key={s.id} className="hover:bg-ink-50/40">
                       <td className="px-4 py-3 text-ink-600">
                         <p>{formatDateTime(s.soldAt)}</p>
-                        <p className="text-[10px] text-ink-400">
+                        <p className="text-[10px] text-ink-500">
                           {s.orderReference || 'No ref'} · {s.source || 'MANUAL'}
                         </p>
                       </td>
@@ -677,9 +678,9 @@ export function BusinessSalesLoggerClient({
                         {s.quantity}u • {formatInr(s.grossAmountPaise)}
                       </td>
                       <td
-                        className={`px-4 py-3 font-extrabold ${
+                        className={`px-4 py-3 font-semibold ${
                           st === 'REFUNDED'
-                            ? 'line-through text-ink-400'
+                            ? 'line-through text-ink-500'
                             : 'text-emerald-700'
                         }`}
                       >
