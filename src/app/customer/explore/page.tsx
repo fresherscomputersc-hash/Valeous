@@ -404,59 +404,75 @@ export default function CustomerExplorePage() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((svc) => (
-            <article key={svc.id} className="surface-card flex flex-col justify-between p-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-ink-500">
-                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-bold text-brand-800">
-                    {svc.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {svc.city}
-                  </span>
+            <article
+              key={svc.id}
+              className="surface-card group flex flex-col justify-between overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div>
+                <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-surface-warm via-amber-50 to-brand-50 p-4 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-brand-800 shadow-xs">
+                      {svc.category}
+                    </span>
+                    <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-white shadow-xs">
+                      Instant QR Pass
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs font-bold text-ink-800">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5">
+                      <MapPin className="h-3 w-3 text-brand-600" />
+                      {svc.city}
+                    </span>
+                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-amber-700">
+                      ★ 4.9
+                    </span>
+                  </div>
                 </div>
 
-                <div>
-                  <h2 className="text-base font-extrabold text-ink-950">{svc.title}</h2>
-                  <p className="mt-0.5 text-xs font-semibold text-ink-600">{svc.providerName}</p>
-                </div>
+                <div className="space-y-2.5 p-4">
+                  <div>
+                    <p className="text-[11px] font-bold text-brand-700">{svc.providerName}</p>
+                    <h2 className="mt-0.5 line-clamp-2 text-base font-extrabold text-ink-950">
+                      {svc.title}
+                    </h2>
+                  </div>
 
-                <p className="text-xl font-extrabold text-brand-700">
-                  {formatInr(svc.pricePaise)}
-                </p>
+                  <div className="space-y-1 text-xs text-ink-700">
+                    {svc.inclusions.slice(0, 2).map((inc) => (
+                      <p key={inc} className="flex items-center gap-1.5 text-[11px]">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>{inc}</span>
+                      </p>
+                    ))}
+                  </div>
 
-                <div className="space-y-1 text-xs text-ink-700">
-                  <p className="font-bold text-ink-900">Key Inclusions:</p>
-                  {svc.inclusions.slice(0, 2).map((inc) => (
-                    <p key={inc} className="flex items-center gap-1.5 text-[11px]">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                      <span>{inc}</span>
+                  <div className="rounded-xl bg-surface-warm p-2.5 text-[11px] text-ink-700">
+                    <p className="flex items-center gap-1.5 font-semibold text-ink-900">
+                      <ShieldCheck className="h-3.5 w-3.5 text-brand-600" />
+                      {svc.cancellationPolicy}
                     </p>
-                  ))}
-                </div>
-
-                <div className="rounded-lg bg-ink-50 p-2.5 text-[11px] text-ink-700">
-                  <p className="flex items-center gap-1.5 font-semibold text-ink-900">
-                    <ShieldCheck className="h-3.5 w-3.5 text-brand-600" />
-                    {svc.cancellationPolicy}
-                  </p>
-                  {svc.nextAvailableSlot && (
-                    <p className="mt-1 flex items-center gap-1.5 text-ink-600">
-                      <Calendar className="h-3.5 w-3.5" />
-                      Next slot: {svc.nextAvailableSlot}
-                    </p>
-                  )}
+                    {svc.nextAvailableSlot && (
+                      <p className="mt-1 flex items-center gap-1.5 text-ink-600">
+                        <Calendar className="h-3.5 w-3.5" />
+                        Next slot: {svc.nextAvailableSlot}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-2">
+              <div className="flex items-center justify-between gap-3 border-t border-ink-100 px-4 py-3">
+                <div>
+                  <p className="text-[10px] font-semibold text-ink-500">Total Price</p>
+                  <p className="text-lg font-black text-brand-700">{formatInr(svc.pricePaise)}</p>
+                </div>
                 <Link
                   href={`/services/${svc.id}`}
-                  className="btn-primary flex min-h-[44px] w-full items-center justify-center text-xs"
+                  className="btn-primary min-h-[44px] inline-flex items-center justify-center px-4 text-xs"
                 >
-                  View Availability &amp; Book
+                  View &amp; Book
                 </Link>
               </div>
             </article>

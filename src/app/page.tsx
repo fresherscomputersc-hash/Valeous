@@ -1,12 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import { Briefcase, CheckCircle2, Search, Sparkles, Ticket, Wallet } from 'lucide-react';
+import { Flame, Layers, Search, Wallet } from 'lucide-react';
 import {
   listAllCategories,
   listMarketplaceProductsPaginated,
 } from '@/server/services/marketplace.service';
 import { ProductCard, type ProductCardItem } from '@/components/marketplace/ProductCard';
-import { HeroCtaButtons } from '@/components/marketplace/HeroCtaButtons';
+import { HeroSlider } from '@/components/marketplace/HeroSlider';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function HomeMarketplacePage({
@@ -47,71 +47,63 @@ export default async function HomeMarketplacePage({
   }
 
   return (
-    <div className="space-y-10">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-ink-200 bg-gradient-to-br from-ink-950 via-ink-900 to-brand-950 px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-200">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>VALUEOUS — Customer × Creator × Business</span>
+    <div className="space-y-6">
+      {/* Auto-Sliding Hero Showcase */}
+      <HeroSlider />
+
+      {/* Compact Quick-Explore Strip (Amazon/Myntra density, zero wasted space) */}
+      <section className="grid gap-3 sm:grid-cols-3">
+        <Link
+          href="/categories"
+          className="surface-card flex items-center gap-3 bg-gradient-to-r from-brand-50/70 to-white p-4 transition hover:border-brand-400"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white">
+            <Layers className="h-5 w-5" />
           </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-            Trusted creators recommend. Customers discover. Businesses grow.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-200 sm:text-base">
-            Customers find products curated by creators they trust. Creators enroll, share tracked codes + links, and withdraw verified earnings to UPI. Businesses fund campaign wallets and pay only for tracked outcomes.
-          </p>
+          <div>
+            <p className="text-sm font-extrabold text-ink-950">All Categories</p>
+            <p className="text-xs text-ink-600">Beauty, Wellness, Dining, Fitness &amp; Events</p>
+          </div>
+        </Link>
 
-          <HeroCtaButtons />
-        </div>
+        <Link
+          href="/pay-models"
+          className="surface-card flex items-center gap-3 bg-gradient-to-r from-creator-50/80 to-white p-4 transition hover:border-creator-400"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-creator-700 text-white">
+            <Wallet className="h-5 w-5" />
+          </span>
+          <div>
+            <p className="text-sm font-extrabold text-ink-950">Any Pay Model</p>
+            <p className="text-xs text-ink-600">Fixed ₹, % Commission, QR Pass &amp; Slot Holds</p>
+          </div>
+        </Link>
 
-        {/* 4 Simple Steps */}
-        <div className="mt-10 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-4">
-          {[
-            {
-              icon: Briefcase,
-              step: '1. Business Lists Product',
-              desc: 'Sets product price, buyer discount, and ₹ or % creator payout.',
-            },
-            {
-              icon: CheckCircle2,
-              step: '2. Creator Enrolls',
-              desc: 'Picks any product to promote and gets approved by the business.',
-            },
-            {
-              icon: Ticket,
-              step: '3. Tracked Code + Link',
-              desc: 'Gets a clean code (like GLOW-ANANYA) + tracked /r/CODE link.',
-            },
-            {
-              icon: Wallet,
-              step: '4. Paid Per Sale',
-              desc: 'Store webhooks, CSV, or manual logs credit UPI wallets with UTR slips.',
-            },
-          ].map((s) => (
-            <div
-              key={s.step}
-              className="rounded-2xl border border-white/10 bg-white/5 p-4"
-            >
-              <s.icon className="h-5 w-5 text-brand-300" />
-              <p className="mt-2 text-xs font-extrabold text-white">{s.step}</p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-300">{s.desc}</p>
-            </div>
-          ))}
-        </div>
+        <Link
+          href="/popular"
+          className="surface-card flex items-center gap-3 bg-gradient-to-r from-amber-50/80 to-white p-4 transition hover:border-amber-400"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-terracotta text-white">
+            <Flame className="h-5 w-5" />
+          </span>
+          <div>
+            <p className="text-sm font-extrabold text-ink-950">Newest &amp; Popular</p>
+            <p className="text-xs text-ink-600">Trending picks &amp; almost-gone deals</p>
+          </div>
+        </Link>
       </section>
 
-      {/* Filter & Search Bar */}
-      <section aria-label="Filter product campaigns" className="surface-card p-5">
-        <form method="get" action="/" className="grid gap-3 sm:grid-cols-12">
+      {/* Inline Filter Bar */}
+      <section aria-label="Filter product campaigns" className="surface-card p-4">
+        <form method="get" action="/" className="grid gap-2.5 sm:grid-cols-12">
           <div className="relative sm:col-span-4">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-400" />
             <input
               type="search"
               name="q"
               defaultValue={sp.q || ''}
-              placeholder="Search products or brands…"
-              className="input-field pl-9"
+              placeholder="Filter campaigns or brands…"
+              className="input-field pl-9 text-xs"
             />
           </div>
 
@@ -120,7 +112,7 @@ export default async function HomeMarketplacePage({
               name="category"
               aria-label="Category"
               defaultValue={sp.category || ''}
-              className="input-field"
+              className="input-field text-xs"
             >
               <option value="">All categories</option>
               {categories.map((c) => (
@@ -136,9 +128,9 @@ export default async function HomeMarketplacePage({
               name="commissionType"
               aria-label="Commission model"
               defaultValue={sp.commissionType || ''}
-              className="input-field"
+              className="input-field text-xs"
             >
-              <option value="">Any payout model</option>
+              <option value="">Any pay model</option>
               <option value="FIXED_PER_SALE">Fixed ₹ per sale</option>
               <option value="PERCENTAGE">% Commission</option>
             </select>
@@ -149,17 +141,17 @@ export default async function HomeMarketplacePage({
               name="sort"
               aria-label="Sort campaigns"
               defaultValue={sp.sort || 'newest'}
-              className="input-field"
+              className="input-field text-xs"
             >
               <option value="newest">Newest first</option>
               <option value="highest_payout">Highest payout / sale</option>
-              <option value="popular">Most creators enrolled</option>
+              <option value="popular">Popular choices</option>
             </select>
           </div>
 
           <div className="sm:col-span-1">
-            <button type="submit" className="btn-primary w-full justify-center py-2.5">
-              Go
+            <button type="submit" className="btn-primary w-full justify-center py-2 text-xs">
+              Apply
             </button>
           </div>
         </form>
@@ -169,11 +161,11 @@ export default async function HomeMarketplacePage({
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-extrabold text-ink-950">
+            <h2 className="text-xl font-extrabold tracking-tight text-ink-950 sm:text-2xl">
               Open Product Campaigns ({paginated.totalCount})
             </h2>
             <p className="text-xs text-ink-600">
-              Pick a product, check how much you earn per sale, and enroll to receive your personal promo code.
+              Compare buyer savings and creator INR payouts in one glance.
             </p>
           </div>
           {sp.q || sp.category || sp.commissionType ? (
@@ -192,14 +184,14 @@ export default async function HomeMarketplacePage({
           />
         ) : (
           <>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {paginated.items.map((item) => (
                 <ProductCard key={item.id} item={item as ProductCardItem} />
               ))}
             </div>
 
             {paginated.totalPages > 1 ? (
-              <div className="flex items-center justify-between pt-4 text-xs">
+              <div className="flex items-center justify-between pt-3 text-xs">
                 <span className="text-ink-500">
                   Page {paginated.page} of {paginated.totalPages} ({paginated.totalCount}{' '}
                   campaigns)

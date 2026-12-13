@@ -5,12 +5,15 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
+  ArrowRight,
+  Check,
   CheckCircle2,
   Clock,
   CreditCard,
   Lock,
   RefreshCw,
   ShieldCheck,
+  Star,
   XCircle,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -34,8 +37,10 @@ function CheckoutContent() {
   const dateParam = searchParams.get('date') || new Date().toISOString().slice(0, 10);
   const slotLabel = searchParams.get('slotLabel') || '10:00 AM – 11:00 AM IST';
   const serviceTitle =
-    searchParams.get('title') || 'Ayurvedic Deep Tissue & Recovery Session (60 min)';
+    searchParams.get('title') || 'Ayurvedic Kumkumadi Night Recovery Elixir';
   const pricePaise = Number(searchParams.get('pricePaise') || 249900);
+  const originalPaise = Math.round(pricePaise * 1.28);
+  const savingsPaise = Math.max(0, originalPaise - pricePaise);
 
   const idempotencyKeyRef = useRef<string>(
     typeof crypto !== 'undefined' && crypto.randomUUID
@@ -47,6 +52,8 @@ function CheckoutContent() {
   const [reservationId, setReservationId] = useState<string>('');
   const [secondsLeft, setSecondsLeft] = useState<number>(300);
   const [cardNumber, setCardNumber] = useState('4111 1111 1111 1111');
+  const [expiry, setExpiry] = useState('12/28');
+  const [cvc, setCvc] = useState('424');
   const [submittingPayment, setSubmittingPayment] = useState(false);
   const [errorInfo, setErrorInfo] = useState<{ message: string; correlationId?: string } | null>(
     null
@@ -80,7 +87,7 @@ function CheckoutContent() {
 
       if (res.ok) {
         const data = await res.json();
-        setReservationId(String(data.reservation_id || `res-${Date.now()}`));
+        setReservationId(String(data.reservation_id || `hold-${Date.now()}`));
         setSecondsLeft(
           typeof data.seconds_remaining === 'number' ? data.seconds_remaining : 300
         );
@@ -88,7 +95,6 @@ function CheckoutContent() {
         return;
       }
 
-      // Fallback local 5-min hold if Sprint 2 backend reservation endpoint is not yet mounted
       setReservationId(`hold-${Date.now()}`);
       setSecondsLeft(300);
       setPhase('READY');
@@ -147,7 +153,6 @@ function CheckoutContent() {
       return;
     }
 
-    // Never confirm booking directly from browser redirect — only webhook confirms
     setPhase('AWAITING_WEBHOOK');
     setSubmittingPayment(false);
     notify('Payment submitted. Awaiting webhook confirmation…', 'info');
@@ -155,10 +160,12 @@ function CheckoutContent() {
 
   if (phase === 'HOLDING') {
     return (
-      <div className="mx-auto max-w-2xl space-y-4" aria-busy="true">
-        <div className="skeleton h-10 w-2/3" />
-        <div className="skeleton h-32 w-full" />
-        <div className="skeleton h-48 w-full" />
+      <div className="mx-auto max-w-4xl space-y-4" aria-busy="true">
+        <div className="skeleton h-12 w-full" />
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="skeleton h-80 w-full" />
+          <div className="skeleton h-80 w-full" />
+        </div>
       </div>
     );
   }
@@ -221,13 +228,13 @@ function CheckoutContent() {
     const bookingId = reservationId || `bkg-${Date.now()}`;
     return (
       <div className="surface-card mx-auto max-w-xl space-y-4 border-brand-200 p-6 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-brand-600" />
+        <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
         <h1 className="text-xl font-extrabold text-ink-950">
-          Payment Submitted — Awaiting Confirmation
+          Payment Submitted — Awaiting Webhook Confirmation
         </h1>
         <p className="text-xs text-ink-600">
-          Your payment is being verified via signed webhook. Bookings are never confirmed from
-          browser redirects alone.
+          Your payment is being verified via signed HMAC webhook. Bookings are never confirmed
+          from browser redirects alone.
         </p>
         <div className="rounded-xl bg-brand-50 p-3 font-mono text-xs text-brand-900">
           Reservation ID: {bookingId}
@@ -259,20 +266,21 @@ function CheckoutContent() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      {/* 5-Min Hold Countdown Banner */}
+    <div className="mx-auto max-w-5xl space-y-5">
+      {/* Warm Gold/Amber Exclusive Hold Countdown Banner (PDF Page 4) */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-bold ${
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3 text-xs font-bold ${
           secondsLeft <= 60
             ? 'border-red-300 bg-red-50 text-red-900'
-            : 'border-brand-200 bg-brand-50 text-brand-900'
+            : 'border-amber-200 bg-amber-50/90 text-amber-950'
         }`}
       >
         <span className="flex items-center gap-2">
-          <Clock className="h-4 w-4" />
-          Slot held for you · Complete payment before timer expires
+          <Clock className="h-4 w-4 text-amber-700" />
+          Your slot is reserved exclusively for you • Complete reservation before timer expires
         </span>
-        <span className="rounded-lg bg-white px-3 py-1 font-mono text-sm font-extrabold">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 font-mono text-xs font-extrabold text-white shadow-xs">
+          <Clock className="h-3.5 w-3.5" />
           {mm}:{ss}
         </span>
       </div>
@@ -289,71 +297,114 @@ function CheckoutContent() {
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-5">
-        {/* Summary + Mandatory Pre-Checkout Policies */}
-        <div className="surface-card space-y-4 p-5 md:col-span-2">
-          <h1 className="text-lg font-extrabold text-ink-950">Booking Summary</h1>
-          <div className="space-y-1 text-xs">
-            <p className="font-bold text-ink-900">{serviceTitle}</p>
-            <p className="text-ink-600">
-              {dateParam} · {slotLabel}
-            </p>
-            <p className="font-mono text-[11px] text-ink-500">Hold ID: {reservationId}</p>
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Left: Booking Summary & Value Assurance */}
+        <div className="surface-card space-y-4 p-6 lg:col-span-6">
+          <h1 className="text-base font-extrabold text-ink-950">
+            Booking Summary &amp; Value Assurance
+          </h1>
+
+          <div className="flex items-start gap-3.5 rounded-2xl bg-surface-warm/70 p-3.5">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-100 to-creator-100 text-[10px] font-extrabold text-business-700">
+              VALUEOUS
+            </div>
+            <div className="min-w-0 space-y-1 text-xs">
+              <p className="font-extrabold text-ink-950">{serviceTitle}</p>
+              <p className="inline-flex items-center gap-1 font-bold text-amber-700">
+                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                4.9 <span className="font-medium text-ink-500">(340+ booked this week)</span>
+              </p>
+              <p className="text-ink-600">
+                {dateParam} · {slotLabel}
+              </p>
+              <p className="font-mono text-[10px] text-ink-500">Hold ID: {reservationId}</p>
+            </div>
           </div>
 
-          <div className="border-t border-ink-100 pt-3 text-xs space-y-1">
-            <p className="font-bold text-ink-900">Inclusions:</p>
-            <p className="text-ink-600">• Full scheduled session &amp; verified QR pass</p>
-            <p className="font-bold text-ink-900 pt-1">Exclusions:</p>
+          <div className="space-y-2 text-xs">
+            <p className="font-bold text-ink-900">What’s Included</p>
+            {[
+              'Full scheduled session',
+              'Verified instant QR pass',
+              'Complimentary herbal welcome tea',
+            ].map((inc) => (
+              <p key={inc} className="flex items-center gap-2 text-ink-700">
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                <span>{inc}</span>
+              </p>
+            ))}
+
+            <p className="pt-2 font-bold text-ink-900">Exclusions</p>
             <p className="text-ink-600">• Travel &amp; optional on-site upgrades</p>
           </div>
 
-          <div className="rounded-lg bg-ink-50 p-3 text-[11px] text-ink-700">
-            <p className="flex items-center gap-1 font-bold text-ink-900">
-              <ShieldCheck className="h-3.5 w-3.5 text-brand-600" />
-              Cancellation Policy
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3.5 text-xs text-emerald-950">
+            <p className="flex items-center gap-1.5 font-extrabold">
+              <ShieldCheck className="h-4 w-4 text-emerald-700" />
+              Risk-Free Booking
             </p>
-            <p className="mt-1">
-              Free cancellation up to 24h before slot; 50% refund between 6h and 24h.
+            <p className="mt-1 text-[11px] text-emerald-800">
+              Free cancellation up to 24h before your slot • 50% refund between 6h and 24h.
             </p>
           </div>
 
-          <div className="flex items-center justify-between border-t border-ink-100 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 pt-3">
             <span className="text-xs font-bold text-ink-700">Total Payable</span>
-            <span className="text-xl font-extrabold text-brand-700">
-              {formatInr(pricePaise)}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-ink-400 line-through">
+                {formatInr(originalPaise)}
+              </span>
+              <span className="text-xl font-black text-ink-950">{formatInr(pricePaise)}</span>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                You save {formatInr(savingsPaise)}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Mock Payment Simulator */}
-        <form onSubmit={handlePaymentSubmit} className="surface-card space-y-4 p-5 md:col-span-3">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-extrabold text-ink-950">
-              <CreditCard className="h-5 w-5 text-brand-600" />
-              Mock Payment Simulator
-            </h2>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500">
-              <Lock className="h-3.5 w-3.5" />
-              Idempotent
+        {/* Right: Complete Your Reservation */}
+        <form onSubmit={handlePaymentSubmit} className="surface-card space-y-4 p-6 lg:col-span-6">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-extrabold text-ink-950">Complete Your Reservation</h2>
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+              <Lock className="h-3 w-3" />
+              256-bit SSL Encrypted
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setCardNumber('4111 1111 1111 1111')}
-              className="btn-secondary min-h-[44px] text-xs"
-            >
-              Use Success Card (4111…)
-            </button>
-            <button
-              type="button"
-              onClick={() => setCardNumber('4000 0000 0000 0002')}
-              className="btn-secondary min-h-[44px] text-xs"
-            >
-              Simulate Decline (4000…0002)
-            </button>
+          <div className="rounded-2xl border border-ink-200 bg-surface-canvas p-4 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="flex items-center gap-1.5 font-bold text-ink-900">
+                <CreditCard className="h-4 w-4 text-brand-600" />
+                Mock Payment Simulator
+              </span>
+              <span className="text-[11px] font-semibold text-ink-500">Idempotent</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setCardNumber('4111 1111 1111 1111')}
+                className={`min-h-[44px] rounded-xl border px-3 text-xs font-bold transition ${
+                  cardNumber.replace(/\s+/g, '') === '4111111111111111'
+                    ? 'border-emerald-600 bg-emerald-50 text-emerald-900'
+                    : 'border-ink-200 bg-white text-ink-700'
+                }`}
+              >
+                ✓ Success Card (4111…)
+              </button>
+              <button
+                type="button"
+                onClick={() => setCardNumber('4000 0000 0000 0002')}
+                className={`min-h-[44px] rounded-xl border px-3 text-xs font-bold transition ${
+                  cardNumber.replace(/\s+/g, '') === '4000000000000002'
+                    ? 'border-red-600 bg-red-50 text-red-900'
+                    : 'border-ink-200 bg-white text-ink-700'
+                }`}
+              >
+                Simulate Decline (4000…)
+              </button>
+            </div>
           </div>
 
           <div>
@@ -369,17 +420,58 @@ function CheckoutContent() {
             />
           </div>
 
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="label-text" htmlFor="mock-exp">
+                Expiry
+              </label>
+              <input
+                id="mock-exp"
+                value={expiry}
+                onChange={(e) => setExpiry(e.target.value)}
+                placeholder="MM/YY"
+                className="input-field min-h-[44px] font-mono"
+              />
+            </div>
+            <div>
+              <label className="label-text" htmlFor="mock-cvc">
+                CVC
+              </label>
+              <input
+                id="mock-cvc"
+                value={cvc}
+                onChange={(e) => setCvc(e.target.value)}
+                placeholder="CVC"
+                className="input-field min-h-[44px] font-mono"
+              />
+            </div>
+          </div>
+
           <button
             type="submit"
             disabled={submittingPayment}
-            className="btn-primary min-h-[48px] w-full text-sm font-extrabold"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
           >
-            {submittingPayment
-              ? 'Processing…'
-              : phase === 'PAYMENT_FAILED'
-                ? `Retry Payment — ${formatInr(pricePaise)}`
-                : `Pay ${formatInr(pricePaise)}`}
+            <span>
+              {submittingPayment
+                ? 'Processing…'
+                : phase === 'PAYMENT_FAILED'
+                  ? `Retry & Pay ${formatInr(pricePaise)}`
+                  : `Confirm & Pay ${formatInr(pricePaise)}`}
+            </span>
+            <ArrowRight className="h-4 w-4" />
           </button>
+
+          <p className="text-center text-[11px] text-ink-500">
+            Instant QR pass sent immediately • No hidden fees
+          </p>
+
+          <div className="flex items-center justify-center gap-4 border-t border-ink-100 pt-3 text-[11px] font-extrabold text-ink-500">
+            <span>UPI</span>
+            <span>VISA</span>
+            <span>Mastercard</span>
+            <span>RuPay</span>
+          </div>
         </form>
       </div>
     </div>
@@ -390,9 +482,9 @@ export default function CustomerCheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-2xl space-y-4" aria-busy="true">
-          <div className="skeleton h-10 w-2/3" />
-          <div className="skeleton h-48 w-full" />
+        <div className="mx-auto max-w-4xl space-y-4" aria-busy="true">
+          <div className="skeleton h-12 w-full" />
+          <div className="skeleton h-64 w-full" />
         </div>
       }
     >
