@@ -8,8 +8,13 @@
   }
 
   html {
+
+    background-color: #FAF8F5;
+    color: #12110f;
+
     background-color: #f8f7f4;
     color: #0a2540;
+
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
     scrollbar-width: thin;
@@ -19,6 +24,10 @@
   body {
     min-height: 100vh;
     overflow-x: hidden;
+
+    background-color: #FAF8F5;
+    color: #12110f;
+
     background-color: #f8f7f4;
     color: #0a2540;
     caret-color: #2B68C4;
@@ -33,6 +42,7 @@
 
   a {
     text-underline-offset: 3px;
+
   }
 
   *:focus-visible {
