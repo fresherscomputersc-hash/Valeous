@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          'var(--font-sans)',
+          '"Plus Jakarta Sans"',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',
@@ -20,7 +20,7 @@ const config: Config = {
           'sans-serif',
         ],
         mono: [
-          'var(--font-mono)',
+          '"JetBrains Mono"',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',
