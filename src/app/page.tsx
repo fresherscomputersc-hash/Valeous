@@ -1,12 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import { Flame, Layers, Search, Wallet } from 'lucide-react';
+import { ArrowRight, Flame, IndianRupee, Layers, Search, TrendingUp, Wallet } from 'lucide-react';
 import {
   listAllCategories,
   listMarketplaceProductsPaginated,
 } from '@/server/services/marketplace.service';
 import { ProductCard, type ProductCardItem } from '@/components/marketplace/ProductCard';
 import { HeroSlider } from '@/components/marketplace/HeroSlider';
+import { TerracottaBistroCard } from '@/components/marketplace/TerracottaBistroCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 export default async function HomeMarketplacePage({
@@ -50,6 +51,66 @@ export default async function HomeMarketplacePage({
     <div className="space-y-6">
       {/* Auto-Sliding Hero Showcase */}
       <HeroSlider />
+
+      {/* Featured Editorial Guide, Live Revenue Metrics & Table Reservation Spotlight */}
+      <section
+        aria-label="Featured local guide and dining spotlight"
+        className="grid gap-4 lg:grid-cols-12"
+      >
+        <div className="surface-card flex flex-col justify-between bg-gradient-to-br from-surface-warm via-white to-brand-50/60 p-5 sm:p-6 lg:col-span-7">
+          <div className="space-y-3">
+            <span className="inline-flex items-center rounded-full border border-brand-200 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wide text-brand-800 uppercase">
+              FEATURED GUIDE • Bengaluru • Independent Edit
+            </span>
+            <div>
+              <h2 className="text-xl font-black tracking-tight text-ink-950 sm:text-2xl">
+                The Indiranagar Slow Living Edit
+              </h2>
+              <p className="mt-1 text-xs font-semibold text-ink-600">
+                Curated by <span className="font-bold text-ink-900">Ananya Sen</span>
+              </p>
+            </div>
+            <p className="max-w-xl text-xs leading-relaxed text-ink-600">
+              Hand-picked neighbourhood roasteries, Ayurvedic recovery studios, and independent
+              dining rooms with instant QR pass check-in and verified creator rewards.
+            </p>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-ink-200/80 bg-white p-3.5 shadow-xs">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-500">
+                <IndianRupee className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                Gross Ticket Revenue
+              </p>
+              <p className="mt-1 text-xl font-black tracking-tight text-ink-950">₹9,998</p>
+            </div>
+            <div className="rounded-2xl border border-creator-200 bg-creator-50/70 p-3.5 shadow-xs">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-creator-800">
+                <TrendingUp className="h-3.5 w-3.5 text-creator-700" aria-hidden="true" />
+                Organiser Net Earnings
+              </p>
+              <p className="mt-1 text-xl font-black tracking-tight text-creator-950">₹7,161</p>
+            </div>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between border-t border-ink-200/70 pt-3">
+            <span className="text-[11px] font-semibold text-ink-500">
+              Verified local venues · Instant QR check-in
+            </span>
+            <Link
+              href="/customer/explore?city=Bengaluru"
+              className="inline-flex items-center gap-1 text-xs font-extrabold text-brand-700 hover:text-brand-800 hover:underline"
+            >
+              <span>Explore 3 Venues →</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5">
+          <TerracottaBistroCard />
+        </div>
+      </section>
 
       {/* Compact Quick-Explore Strip (Amazon/Myntra density, zero wasted space) */}
       <section className="grid gap-3 sm:grid-cols-3">

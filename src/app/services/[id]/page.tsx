@@ -88,10 +88,30 @@ export default function ServiceDetailPage() {
           const data = await res.json();
           const match = (data?.products || []).find(
             (p: Record<string, unknown>) =>
-              String(p.id) === serviceId || String(p.slug) === serviceId
+              String(p.id) === serviceId ||
+              String(p.slug) === serviceId ||
+              (serviceId === 'svc-wellness-01' &&
+                String(p.slug) === 'ayurvedic-kumkumadi-night-elixir')
           );
           if (match && !cancelled) {
             const biz = (match.business as Record<string, unknown> | undefined) || {};
+            const rawRetail =
+              typeof match.retailPricePaise === 'number' ? match.retailPricePaise : null;
+            const rawDiscount =
+              typeof match.buyerDiscountPercent === 'number' ? match.buyerDiscountPercent : 0;
+            const computedPrice =
+              typeof match.discountedPricePaise === 'number'
+                ? match.discountedPricePaise
+                : typeof match.pricePaise === 'number'
+                  ? match.pricePaise
+                  : typeof match.price_paise === 'number'
+                    ? match.price_paise
+                    : rawRetail !== null
+                      ? rawDiscount > 0
+                        ? Math.round(rawRetail * (1 - rawDiscount / 100))
+                        : rawRetail
+                      : 249900;
+
             setService({
               id: String(match.id),
               title: String(match.title || match.name || 'Local Service'),
@@ -99,12 +119,7 @@ export default function ServiceDetailPage() {
                 match.description ||
                   'Verified VALUEOUS local service with transparent inclusions and instant QR check-in.'
               ),
-              pricePaise:
-                typeof match.pricePaise === 'number'
-                  ? match.pricePaise
-                  : typeof match.price_paise === 'number'
-                    ? match.price_paise
-                    : 249900,
+              pricePaise: computedPrice,
               inclusions: Array.isArray(match.inclusions)
                 ? match.inclusions.map(String)
                 : ['Full scheduled session', 'Verified provider check-in', 'Digital QR pass'],
@@ -112,8 +127,17 @@ export default function ServiceDetailPage() {
                 ? match.exclusions.map(String)
                 : ['Travel to venue', 'Optional add-ons purchased on-site'],
               providerName:
-                typeof biz.brandName === 'string' ? biz.brandName : 'VALUEOUS Verified Partner',
-              providerCity: typeof biz.city === 'string' ? biz.city : 'Bengaluru',
+                typeof match.brandName === 'string'
+                  ? match.brandName
+                  : typeof biz.brandName === 'string'
+                    ? biz.brandName
+                    : 'VALUEOUS Verified Partner',
+              providerCity:
+                typeof match.businessCity === 'string'
+                  ? match.businessCity
+                  : typeof biz.city === 'string'
+                    ? biz.city
+                    : 'Bengaluru',
               cancellationPolicy:
                 'Free cancellation up to 24 hours before your scheduled slot; 50% refund up to 6 hours prior.',
               availability: defaultDays,
@@ -129,28 +153,70 @@ export default function ServiceDetailPage() {
       }
 
       if (!cancelled) {
-        setService({
-          id: serviceId,
-          title: 'Ayurvedic Deep Tissue & Recovery Session (60 min)',
-          description:
-            'Restorative full-body therapy with herbal oils, posture assessment, and post-session hydration.',
-          pricePaise: 249900,
-          inclusions: [
-            '60-min certified therapist session',
-            'Warm herbal oil blend',
-            'Post-session herbal infusion',
-            'Instant single-use QR check-in pass',
-          ],
-          exclusions: [
-            'Home-visit travel surcharge',
-            'Additional steam or sauna upgrade',
-          ],
-          providerName: 'Prana Studio Indiranagar',
-          providerCity: 'Bengaluru',
-          cancellationPolicy:
-            'Free cancellation up to 24 hours before your scheduled slot; 50% refund between 6 and 24 hours.',
-          availability: defaultDays,
-        });
+        const isSummit = serviceId === 'evt-bengaluru-summit-2026';
+        const isTerracotta = serviceId === 'svc-terracotta-bistro';
+        setService(
+          isSummit
+            ? {
+                id: serviceId,
+                title: 'Bengaluru Founders & Consumer Craft Summit 2026',
+                description:
+                  'CONFERENCE | Expo Stalls — 12 Dec, 06:08 pm | 446/660 seats left. Curated founder keynotes, D2C craft expo stalls, and live creator-brand matchmaking.',
+                pricePaise: 49900,
+                inclusions: [
+                  'Full conference & keynote access',
+                  'Expo Stalls entry & tasting tokens',
+                  'Instant single-use QR check-in pass',
+                ],
+                exclusions: ['VIP dinner table upgrade', 'On-site parking'],
+                providerName: 'The Copper Roast Experiences',
+                providerCity: 'BIC Domlur Auditorium & Courtyard • Bengaluru',
+                cancellationPolicy:
+                  'Free cancellation up to 24 hours before event start; transferable QR pass.',
+                availability: defaultDays,
+              }
+            : isTerracotta
+              ? {
+                  id: serviceId,
+                  title: 'The Terracotta Bistro — Table Reservation (2 guests)',
+                  description:
+                    '4.7 (1.2k) • Modern Indian • ₹₹ • 1.8 km. Flat 20% Off on chef tasting & à la carte dining with instant QR table confirmation.',
+                  pricePaise: 160000,
+                  inclusions: [
+                    'Priority table reservation for 2 guests',
+                    'Flat 20% Off total dining bill',
+                    'Instant single-use QR check-in pass',
+                  ],
+                  exclusions: ['Craft cocktail pairings', 'Valet gratuity'],
+                  providerName: 'The Terracotta Bistro',
+                  providerCity: 'Bengaluru',
+                  cancellationPolicy:
+                    'Free cancellation up to 2 hours before your reserved dining slot.',
+                  availability: defaultDays,
+                }
+              : {
+                  id: serviceId,
+                  title: 'Ayurvedic Kumkumadi Night Recovery Elixir',
+                  description:
+                    'Rich overnight facial elixir & restorative studio ritual blended with 16 Ayurvedic herbs for deep overnight skin recovery.',
+                  pricePaise: 249900,
+                  inclusions: [
+                    'Ayurvedic Kumkumadi Night Recovery Elixir',
+                    '60-min herbal skin & recovery ritual',
+                    'Post-care herbal infusion',
+                    'Instant single-use QR check-in pass',
+                  ],
+                  exclusions: [
+                    'Home-visit travel surcharge',
+                    'Additional steam or sauna upgrade',
+                  ],
+                  providerName: 'Prana Studio Indiranagar',
+                  providerCity: 'Bengaluru',
+                  cancellationPolicy:
+                    'Free cancellation up to 24 hours before your scheduled slot; 50% refund between 6 and 24 hours.',
+                  availability: defaultDays,
+                }
+        );
         setSelectedDate(defaultDays[0].date);
         setSelectedSlotId(defaultDays[0].slots[0].id);
         setLoading(false);

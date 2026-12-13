@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, Calendar, Flame, MapPin, Sparkles, Ticket, TrendingUp } from 'lucide-react';
 import { formatInr } from '@/lib/format';
 
 export const metadata = {
@@ -37,11 +37,23 @@ const POPULAR_PICKS = [
     provider: 'Prana Studio Indiranagar · Bengaluru',
     rating: '4.9',
     pricePaise: 249900,
-    originalPaise: 320000,
-    href: '/services/svc-wellness-01',
+    originalPaise: 319872,
+    href: '/services/ayurvedic-kumkumadi-night-elixir',
     cta: 'Book Slot',
   },
 ];
+
+const FEATURED_EVENT = {
+  id: 'evt-bengaluru-summit-2026',
+  badge: 'CONFERENCE | Expo Stalls',
+  title: 'Bengaluru Founders & Consumer Craft Summit 2026',
+  priceLabel: 'From ₹499',
+  dateSeats: '12 Dec, 06:08 pm | 446/660 seats left',
+  venue: 'BIC Domlur Auditorium & Courtyard • Bengaluru',
+  organizer: 'By The Copper Roast Experiences',
+  href: '/services/evt-bengaluru-summit-2026',
+  cta: 'View Event & Book',
+};
 
 export default function PopularPage() {
   return (
@@ -109,6 +121,50 @@ export default function PopularPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section aria-label="Featured conferences and summits" className="space-y-4">
+        <h2 className="text-xl font-extrabold text-ink-950">Featured Events &amp; Summits</h2>
+        <article className="surface-card flex flex-col justify-between gap-4 border border-ink-200 bg-gradient-to-br from-surface-warm via-white to-brand-50/50 p-6 md:flex-row md:items-center">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full bg-business-700 px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase">
+                <Ticket className="h-3 w-3" aria-hidden="true" />
+                {FEATURED_EVENT.badge}
+              </span>
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-extrabold text-amber-900">
+                {FEATURED_EVENT.priceLabel}
+              </span>
+            </div>
+
+            <h3 className="text-lg font-black tracking-tight text-ink-950 sm:text-xl">
+              {FEATURED_EVENT.title}
+            </h3>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-ink-700">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                {FEATURED_EVENT.dateSeats}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-accent-terracotta" aria-hidden="true" />
+                {FEATURED_EVENT.venue}
+              </span>
+            </div>
+
+            <p className="text-xs font-bold text-brand-700">{FEATURED_EVENT.organizer}</p>
+          </div>
+
+          <div className="shrink-0">
+            <Link
+              href={FEATURED_EVENT.href}
+              className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 px-5 text-xs"
+            >
+              <span>{FEATURED_EVENT.cta}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </article>
       </section>
     </div>
   );

@@ -236,7 +236,7 @@ async function main() {
         imageUrl: nightOilSvg,
         imageAlt: 'Kumkumadi Night Recovery Oil bottle illustration',
         externalProductUrl: 'https://vedaglow.example.com/products/kumkumadi-oil',
-        retailPricePaise: 185000,
+        retailPricePaise: 294000,
         commissionType: 'FIXED_PER_SALE',
         commissionFixedPaise: 35000,
         buyerDiscountPercent: 15,

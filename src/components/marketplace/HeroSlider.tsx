@@ -117,7 +117,7 @@ export function HeroSlider() {
             {slide.title}
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-white/85">
+          <p className="max-w-2xl text-sm leading-relaxed tracking-[-0.015em] text-white/85">
             {slide.subtitle}
           </p>
 
