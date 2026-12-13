@@ -11,7 +11,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          'var(--font-sans)',
+          '"Plus Jakarta Sans"',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',
@@ -20,7 +20,7 @@ const config: Config = {
           'sans-serif',
         ],
         mono: [
-          'var(--font-mono)',
+          '"JetBrains Mono"',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',
@@ -82,10 +82,17 @@ const config: Config = {
           DEFAULT: '#183056',
         },
         surface: {
+          canvas: '#FAF8F5',
+          warm: '#F5EFE6',
           customer: '#E8F0FC',
           creator: '#EDF6EB',
           business: '#F4F7FB',
           warning: '#FAF1F1',
+        },
+        accent: {
+          terracotta: '#C25E3E',
+          amber: '#D97706',
+          gold: '#F59E0B',
         },
         ink: {
           50: '#f7f8fa',

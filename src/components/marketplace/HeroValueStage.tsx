@@ -75,7 +75,7 @@ export function HeroValueStage() {
                 aria-selected={active}
                 onClick={() => setSelectedId(item.id)}
                 className={clsx(
-                  'min-h-[36px] rounded-lg px-2.5 py-1 text-xs font-medium transition-colors duration-fast',
+                  'min-h-[44px] rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-fast',
                   active
                     ? 'bg-ink-950 text-white'
                     : 'border border-ink-200 bg-white text-ink-700 hover:bg-ink-100'
@@ -132,7 +132,7 @@ export function HeroValueStage() {
         {/* 3-Way INR Split */}
         <div className="grid gap-2.5 sm:grid-cols-3">
           <div className="rounded-xl border border-brand-200 bg-surface-customer p-3">
-            <p className="text-[11px] font-medium text-brand-700">Customer pays</p>
+            <p className="text-[11px] font-medium text-brand-800">Customer pays</p>
             <p className="mt-1 font-mono text-lg font-semibold text-ink-950 tabular-nums">
               ₹{buyerPays.toLocaleString('en-IN')}
             </p>
