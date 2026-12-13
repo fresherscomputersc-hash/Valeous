@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Sparkles, Wallet } from 'lucide-react';
-import { ValueousLogo } from '@/components/ui/ValueousLogo';
 
 export function Footer() {
   return (
@@ -9,7 +8,19 @@ export function Footer() {
       <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-3 lg:col-span-2">
-            <ValueousLogo size={38} inverted />
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-black text-white shadow-sm">
+                V
+              </span>
+              <div>
+                <span className="block text-base font-extrabold tracking-tight text-white">
+                  VALUEOUS
+                </span>
+                <span className="block text-[11px] font-medium text-brand-200">
+                  Customers × Creators × Businesses
+                </span>
+              </div>
+            </Link>
             <p className="max-w-sm text-xs leading-relaxed text-brand-100">
               India’s three-sided discovery-to-commerce marketplace connecting Customers seeking
               verified local value, Creators sharing proof-badged picks, and D2C Businesses

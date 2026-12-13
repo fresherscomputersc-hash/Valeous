@@ -23,7 +23,6 @@ import { formatInr } from '@/lib/format';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { NotificationBell } from '@/components/layout/NotificationBell';
 import { FilterDrawer } from '@/components/layout/FilterDrawer';
-import { ValueousLogo } from '@/components/ui/ValueousLogo';
 import { useToast } from '@/components/ui/ToastProvider';
 
 export function Navbar({ demoMode }: { demoMode?: boolean }) {
@@ -120,10 +119,20 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
           aria-label="Primary navigation"
           className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8"
         >
-          {/* Left: Creative V+$ Logo + Quick Links */}
+          {/* Left: Restored VALUEOUS Logo + Quick Links */}
           <div className="flex items-center gap-4">
-            <Link href="/" className="shrink-0">
-              <ValueousLogo size={38} />
+            <Link href="/" className="flex shrink-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-black text-white shadow-sm">
+                V
+              </span>
+              <div>
+                <span className="block text-base font-extrabold tracking-tight text-ink-950">
+                  VALUEOUS
+                </span>
+                <span className="hidden text-[11px] font-medium text-ink-500 sm:block">
+                  Customers × Creators × Businesses
+                </span>
+              </div>
             </Link>
 
             <div className="hidden items-center gap-1 xl:flex">
