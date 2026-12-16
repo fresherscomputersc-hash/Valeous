@@ -1,14 +1,24 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import '@fontsource/plus-jakarta-sans/400.css';
-import '@fontsource/plus-jakarta-sans/500.css';
-import '@fontsource/plus-jakarta-sans/600.css';
-import '@fontsource/plus-jakarta-sans/700.css';
-import '@fontsource/plus-jakarta-sans/800.css';
+import { Bricolage_Grotesque, Manrope } from 'next/font/google';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/600.css';
 import './globals.css';
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 import { getCurrentActor } from '@/server/auth/session';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import { ToastProvider } from '@/components/ui/ToastProvider';
@@ -42,7 +52,7 @@ export default async function RootLayout({
   const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${bricolage.variable} ${manrope.variable}`}>
       <body className="flex min-h-screen flex-col bg-surface-canvas text-ink-950 antialiased">
         <ToastProvider>
           <AuthProvider initialActor={actor}>

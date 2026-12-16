@@ -34,24 +34,28 @@ export default function BusinessLayout({
   }
 
   const subLinkClass = (href: string) =>
-    `rounded-lg px-3 py-1.5 transition ${
+    `inline-flex min-h-[36px] items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
       pathname === href
-        ? 'bg-sky-900 text-white font-bold'
-        : 'text-ink-800 hover:bg-white'
+        ? 'bg-ink-950 text-white'
+        : 'text-ink-600 hover:bg-ink-100/80 hover:text-ink-950'
     }`;
 
   return (
     <div className="space-y-6">
-      <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-sky-200 bg-sky-50/50 px-5 py-3.5">
-        <div>
-          <p className="text-xs font-semibold text-sky-900 uppercase">
-            Business Hub — {actor.businessProfile.brandName}
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-business-600" aria-hidden="true" />
+          <p className="text-sm font-bold tracking-tight text-ink-950">
+            {actor.businessProfile.brandName}
           </p>
+          <span className="rounded-full bg-business-50 px-2.5 py-0.5 text-[11px] font-semibold text-business-700">
+            Business Hub
+          </span>
         </div>
 
         <nav
           aria-label="Business navigation"
-          className="flex flex-wrap gap-1.5 text-xs font-semibold"
+          className="flex flex-wrap items-center gap-1"
         >
           <Link href="/business/dashboard" className={subLinkClass('/business/dashboard')}>
             Overview
@@ -70,7 +74,7 @@ export default function BusinessLayout({
           </Link>
           <Link
             href="/business/products/new"
-            className="rounded-lg px-3 py-1.5 font-bold text-brand-700 hover:bg-white"
+            className="inline-flex min-h-[36px] items-center rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700"
           >
             + Post Product
           </Link>
@@ -82,7 +86,7 @@ export default function BusinessLayout({
           </Link>
           <Link
             href="/business/sales"
-            className="rounded-lg px-3 py-1.5 font-bold text-emerald-800 hover:bg-white"
+            className={subLinkClass('/business/sales')}
           >
             Sales &amp; CSV
           </Link>

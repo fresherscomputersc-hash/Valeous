@@ -124,11 +124,20 @@ export async function listMarketplaceProducts(filters: {
     .where(and(...conditions))
     .orderBy(desc(products.createdAt));
 
-  const mapped = rows.map((r) => ({
-    ...r,
-    createdAt: r.createdAt,
-    estimatedUnitCommissionPaise: computeEstimatedCommissionPerUnitPaise(r as { commissionType: 'PERCENTAGE' | 'FIXED_PER_SALE'; commissionFixedPaise: number | null; commissionPercent: number | null; buyerDiscountPercent: number; retailPricePaise: number }),
-  }));
+  const mapped = rows.map((r) => {
+    const discountedPricePaise =
+      r.buyerDiscountPercent > 0
+        ? Math.round(r.retailPricePaise * (1 - r.buyerDiscountPercent / 100))
+        : r.retailPricePaise;
+    return {
+      ...r,
+      pricePaise: discountedPricePaise,
+      discountedPricePaise,
+      originalPricePaise: r.retailPricePaise,
+      createdAt: r.createdAt,
+      estimatedUnitCommissionPaise: computeEstimatedCommissionPerUnitPaise(r as { commissionType: 'PERCENTAGE' | 'FIXED_PER_SALE'; commissionFixedPaise: number | null; commissionPercent: number | null; buyerDiscountPercent: number; retailPricePaise: number }),
+    };
+  });
 
   if (filters.sort === 'highest_payout') {
     mapped.sort(

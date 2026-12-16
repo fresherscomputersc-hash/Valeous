@@ -5,11 +5,13 @@ import Link from 'next/link';
 import {
   Calendar,
   CheckCircle2,
+  Heart,
   List,
   MapPin,
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Star,
 } from 'lucide-react';
 import { formatInr } from '@/lib/format';
 
@@ -18,9 +20,12 @@ interface ExploreService {
   slug?: string;
   title: string;
   description?: string;
+  imageUrl?: string | null;
   category?: string;
   city?: string;
   pricePaise: number;
+  originalPricePaise?: number;
+  rating?: string;
   inclusions: string[];
   exclusions: string[];
   providerName: string;
@@ -33,13 +38,16 @@ interface ExploreService {
 const FALLBACK_SERVICES: ExploreService[] = [
   {
     id: 'svc-wellness-01',
-    title: 'Ayurvedic Deep Tissue & Recovery Session (60 min)',
+    slug: 'ayurvedic-kumkumadi-night-elixir',
+    title: 'Ayurvedic Kumkumadi Night Recovery Elixir',
     description:
-      'Restorative full-body therapy with herbal oils, posture assessment, and post-session hydration.',
+      'Rich overnight facial elixir & restorative studio ritual blended with 16 Ayurvedic herbs for deep overnight skin recovery.',
     category: 'Wellness',
     city: 'Bengaluru',
     pricePaise: 249900,
-    inclusions: ['60-min therapist session', 'Herbal oil blend', 'Post-care tea'],
+    originalPricePaise: 319872,
+    rating: '4.9',
+    inclusions: ['Ayurvedic Kumkumadi Night Recovery Elixir', 'Post-care herbal tea'],
     exclusions: ['Home visit surcharge', 'Add-on steam room'],
     providerName: 'Prana Studio Indiranagar',
     cancellationPolicy: 'Free cancellation up to 24 hours before slot',
@@ -84,31 +92,56 @@ const FALLBACK_SERVICES: ExploreService[] = [
 function mapProductToService(raw: Record<string, unknown>): ExploreService {
   const business = (raw.business as Record<string, unknown> | undefined) || {};
   const category = (raw.category as Record<string, unknown> | undefined) || {};
+  const retailPricePaise =
+    typeof raw.retailPricePaise === 'number' ? raw.retailPricePaise : null;
+  const buyerDiscountPercent =
+    typeof raw.buyerDiscountPercent === 'number' ? raw.buyerDiscountPercent : 0;
+
   const pricePaise =
-    typeof raw.pricePaise === 'number'
-      ? raw.pricePaise
-      : typeof raw.price_paise === 'number'
-        ? raw.price_paise
-        : 199900;
+    typeof raw.discountedPricePaise === 'number'
+      ? raw.discountedPricePaise
+      : typeof raw.pricePaise === 'number'
+        ? raw.pricePaise
+        : typeof raw.price_paise === 'number'
+          ? raw.price_paise
+          : retailPricePaise !== null
+            ? buyerDiscountPercent > 0
+              ? Math.round(retailPricePaise * (1 - buyerDiscountPercent / 100))
+              : retailPricePaise
+            : 249900;
+
+  const originalPricePaise =
+    typeof raw.originalPricePaise === 'number' && raw.originalPricePaise > pricePaise
+      ? raw.originalPricePaise
+      : retailPricePaise !== null && retailPricePaise > pricePaise
+        ? retailPricePaise
+        : Math.round(pricePaise * 1.28);
 
   return {
     id: String(raw.id || raw.slug || Math.random()),
     slug: typeof raw.slug === 'string' ? raw.slug : undefined,
     title: String(raw.title || raw.name || 'Local Service'),
     description: typeof raw.description === 'string' ? raw.description : '',
+    imageUrl: typeof raw.imageUrl === 'string' ? raw.imageUrl : null,
     category:
-      typeof category.name === 'string'
-        ? category.name
-        : typeof raw.category === 'string'
-          ? raw.category
-          : 'General',
+      typeof raw.categoryName === 'string'
+        ? raw.categoryName
+        : typeof category.name === 'string'
+          ? category.name
+          : typeof raw.category === 'string'
+            ? raw.category
+            : 'Wellness',
     city:
-      typeof business.city === 'string'
-        ? business.city
-        : typeof raw.city === 'string'
-          ? raw.city
-          : 'Bengaluru',
+      typeof raw.businessCity === 'string'
+        ? raw.businessCity
+        : typeof business.city === 'string'
+          ? business.city
+          : typeof raw.city === 'string'
+            ? raw.city
+            : 'Bengaluru',
     pricePaise,
+    originalPricePaise,
+    rating: '4.9',
     inclusions: Array.isArray(raw.inclusions)
       ? raw.inclusions.map(String)
       : ['Verified service delivery', 'Instant QR pass check-in'],
@@ -116,11 +149,13 @@ function mapProductToService(raw: Record<string, unknown>): ExploreService {
       ? raw.exclusions.map(String)
       : ['Personal add-ons not listed in package'],
     providerName:
-      typeof business.brandName === 'string'
-        ? business.brandName
-        : typeof raw.providerName === 'string'
-          ? raw.providerName
-          : 'VALUEOUS Partner',
+      typeof raw.brandName === 'string'
+        ? raw.brandName
+        : typeof business.brandName === 'string'
+          ? business.brandName
+          : typeof raw.providerName === 'string'
+            ? raw.providerName
+            : 'VALUEOUS Partner',
     cancellationPolicy:
       typeof raw.cancellationPolicy === 'string'
         ? raw.cancellationPolicy
@@ -136,6 +171,7 @@ export default function CustomerExplorePage() {
   const [cityFilter, setCityFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState<'featured' | 'price_asc' | 'price_desc'>('featured');
+  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
   const [errorInfo, setErrorInfo] = useState<{ message: string; correlationId?: string } | null>(
     null
   );
@@ -356,7 +392,7 @@ export default function CustomerExplorePage() {
               {filtered.map((svc, idx) => (
                 <Link
                   key={svc.id}
-                  href={`/services/${svc.id}`}
+                  href={`/services/${svc.slug || svc.id}`}
                   className="flex min-h-[44px] items-start gap-2.5 rounded-xl border border-brand-200 bg-white/95 p-3 shadow-sm transition hover:border-brand-600 hover:shadow"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-extrabold text-white">
@@ -394,7 +430,7 @@ export default function CustomerExplorePage() {
                   Policy: {svc.cancellationPolicy}
                 </p>
                 <Link
-                  href={`/services/${svc.id}`}
+                  href={`/services/${svc.slug || svc.id}`}
                   className="btn-primary flex min-h-[44px] w-full items-center justify-center text-xs"
                 >
                   View Slots &amp; Details
@@ -411,32 +447,60 @@ export default function CustomerExplorePage() {
               className="surface-card group flex flex-col justify-between overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <div>
-                <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-surface-warm via-amber-50 to-brand-50 p-4 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-brand-800 shadow-xs">
-                      {svc.category}
-                    </span>
-                    <span className="rounded-full bg-brand-700 px-2.5 py-0.5 text-white shadow-xs">
-                      Instant QR Pass
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs font-bold text-ink-800">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5">
-                      <MapPin className="h-3 w-3 text-brand-600" />
-                      {svc.city}
-                    </span>
-                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-amber-700">
-                      ★ 4.9
-                    </span>
-                  </div>
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-surface-warm via-amber-50 to-brand-50">
+                  {svc.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={svc.imageUrl}
+                      alt={svc.title}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs font-bold text-ink-500">
+                      {svc.category} · {svc.city}
+                    </div>
+                  )}
+
+                  <span className="absolute top-3 right-3 rounded-full bg-brand-700 px-3 py-1 text-[11px] font-extrabold text-white shadow-sm">
+                    Instant QR Pass
+                  </span>
                 </div>
 
                 <div className="space-y-2.5 p-4">
-                  <div>
-                    <p className="text-[11px] font-bold text-brand-700">{svc.providerName}</p>
-                    <h2 className="mt-0.5 line-clamp-2 text-base font-extrabold text-ink-950">
-                      {svc.title}
-                    </h2>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate text-[11px] font-bold text-brand-700">
+                        {svc.providerName} · {svc.city}
+                      </p>
+                      <h2 className="mt-0.5 line-clamp-2 text-base font-extrabold text-ink-950">
+                        {svc.title}
+                      </h2>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label={
+                        favorites[svc.id]
+                          ? `Remove ${svc.title} from favorites`
+                          : `Save ${svc.title} to favorites`
+                      }
+                      aria-pressed={Boolean(favorites[svc.id])}
+                      onClick={() =>
+                        setFavorites((prev) => ({ ...prev, [svc.id]: !prev[svc.id] }))
+                      }
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-ink-200 bg-white px-2.5 py-1 text-xs font-bold text-ink-900 shadow-xs transition hover:border-rose-300 hover:bg-rose-50"
+                    >
+                      <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
+                      <span>{svc.rating || '4.9'}</span>
+                      <Heart
+                        className={`h-3.5 w-3.5 transition ${
+                          favorites[svc.id]
+                            ? 'fill-rose-500 text-rose-500'
+                            : 'text-rose-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
 
                   <div className="space-y-1 text-xs text-ink-700">
@@ -466,13 +530,22 @@ export default function CustomerExplorePage() {
               <div className="flex items-center justify-between gap-3 border-t border-ink-100 px-4 py-3">
                 <div>
                   <p className="text-[10px] font-semibold text-ink-500">Total Price</p>
-                  <p className="text-lg font-black text-brand-700">{formatInr(svc.pricePaise)}</p>
+                  <div className="flex items-baseline gap-2">
+                    <p className="text-lg font-black text-brand-700">
+                      {formatInr(svc.pricePaise)}
+                    </p>
+                    {svc.originalPricePaise && svc.originalPricePaise > svc.pricePaise && (
+                      <span className="text-xs font-medium text-ink-400 line-through">
+                        {formatInr(svc.originalPricePaise)}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <Link
-                  href={`/services/${svc.id}`}
+                  href={`/services/${svc.slug || svc.id}`}
                   className="btn-primary min-h-[44px] inline-flex items-center justify-center px-4 text-xs"
                 >
-                  View &amp; Book
+                  Get Pass
                 </Link>
               </div>
             </article>

@@ -266,21 +266,32 @@ function CheckoutContent() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      {/* Warm Gold/Amber Exclusive Hold Countdown Banner (PDF Page 4) */}
+    <div className="mx-auto max-w-5xl space-y-5 pb-20">
+      {/* Compact Floating Bottom Slot Hold Pill (keeps Booking Summary above the fold) */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3 text-xs font-bold ${
+        role="status"
+        aria-live="polite"
+        className={`fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border px-4 py-2 text-xs font-semibold shadow-[0_10px_28px_-4px_rgba(10,37,64,0.22)] backdrop-blur-md ${
           secondsLeft <= 60
-            ? 'border-red-300 bg-red-50 text-red-900'
-            : 'border-amber-200 bg-amber-50/90 text-amber-950'
+            ? 'border-red-300 bg-red-50/95 text-red-950'
+            : 'border-ink-200 bg-white/95 text-ink-950'
         }`}
       >
-        <span className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-amber-700" />
-          Your slot is reserved exclusively for you • Complete reservation before timer expires
+        <span className="flex items-center gap-2 whitespace-nowrap">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              secondsLeft <= 60 ? 'animate-pulse bg-red-600' : 'bg-amber-500'
+            }`}
+            aria-hidden="true"
+          />
+          <span>Slot held exclusively</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 font-mono text-xs font-extrabold text-white shadow-xs">
-          <Clock className="h-3.5 w-3.5" />
+        <span
+          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold text-white tabular-nums ${
+            secondsLeft <= 60 ? 'bg-red-600' : 'bg-ink-950'
+          }`}
+        >
+          <Clock className="h-3 w-3" aria-hidden="true" />
           {mm}:{ss}
         </span>
       </div>

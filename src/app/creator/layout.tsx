@@ -37,24 +37,26 @@ export default function CreatorLayout({
   }
 
   const subLinkClass = (href: string) =>
-    `min-h-[44px] inline-flex items-center rounded-lg px-3.5 text-xs font-semibold transition ${
+    `min-h-[36px] inline-flex items-center rounded-full px-3.5 text-xs font-semibold transition-colors ${
       pathname === href
-        ? 'bg-creator-700 text-white font-bold'
-        : 'text-ink-800 hover:bg-white'
+        ? 'bg-creator-700 text-white'
+        : 'text-ink-600 hover:bg-ink-100/80 hover:text-ink-950'
     }`;
 
   const handle = actor.influencerProfile?.handle || 'creator';
 
   return (
     <div className="space-y-6">
-      <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-creator-200 bg-creator-50/60 px-5 py-3.5">
-        <div>
-          <p className="text-xs font-semibold text-creator-900 uppercase">
-            Creator Studio — @{handle}
-          </p>
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-creator-600" aria-hidden="true" />
+          <p className="text-sm font-bold tracking-tight text-ink-950">@{handle}</p>
+          <span className="rounded-full bg-creator-50 px-2.5 py-0.5 text-[11px] font-semibold text-creator-800">
+            Creator Studio
+          </span>
         </div>
 
-        <nav aria-label="Creator navigation" className="flex flex-wrap gap-1.5">
+        <nav aria-label="Creator navigation" className="flex flex-wrap gap-1">
           <Link href="/creator/dashboard" className={subLinkClass('/creator/dashboard')}>
             Overview &amp; Onboarding
           </Link>
