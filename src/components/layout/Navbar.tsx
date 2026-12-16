@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -30,6 +30,26 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [resendingVerify, setResendingVerify] = useState(false);
+  const [verifyDismissed, setVerifyDismissed] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem('valueous_verify_dismissed') === '1') {
+        setVerifyDismissed(true);
+      }
+    } catch {
+      // ignore storage access issues
+    }
+  }, []);
+
+  function dismissVerifyToast() {
+    setVerifyDismissed(true);
+    try {
+      window.sessionStorage.setItem('valueous_verify_dismissed', '1');
+    } catch {
+      // ignore storage access issues
+    }
+  }
   const pathname = usePathname();
   const router = useRouter();
   const { actor, clearSession } = useAuth();
@@ -82,36 +102,20 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
   }
 
   const navLinkClass = (href: string) =>
-    `inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition whitespace-nowrap ${
+    `inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors whitespace-nowrap ${
       pathname === href || (href !== '/' && pathname.startsWith(href))
-        ? 'bg-business-600 text-white shadow-sm'
-        : 'text-ink-700 hover:bg-surface-warm hover:text-ink-950'
+        ? 'bg-ink-950 text-white'
+        : 'text-ink-600 hover:bg-ink-100/80 hover:text-ink-950'
     }`;
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-200/80 bg-white/95 backdrop-blur-md shadow-xs">
+      <header className="sticky top-0 z-40 border-b border-ink-200/75 bg-white/95 backdrop-blur-md">
         {demoMode ? (
-          <div className="bg-business-700 px-4 py-1 text-center text-[11px] text-brand-100">
-            <span className="font-bold text-amber-300">Live Interactive Platform</span> —
-            Trusted Creator discovery, transparent INR booking &amp; verified outcomes.
-          </div>
-        ) : null}
-
-        {actor && !actor.user.emailVerified ? (
-          <div className="flex flex-wrap items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-950">
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <MailWarning className="h-3.5 w-3.5 text-amber-700" />
-              Please verify your email ({actor.user.email}) for full account protection.
-            </span>
-            <button
-              type="button"
-              disabled={resendingVerify}
-              onClick={handleSendVerification}
-              className="rounded-lg bg-amber-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-950"
-            >
-              {resendingVerify ? 'Sending…' : 'Verify Email Now'}
-            </button>
+          <div className="bg-ink-950 px-4 py-1.5 text-center text-[11px] font-medium text-ink-200">
+            <span className="font-semibold text-amber-300">Live Interactive Platform</span>
+            <span className="mx-2 text-ink-500">·</span>
+            Trusted Creator discovery, transparent INR booking &amp; verified outcomes
           </div>
         ) : null}
 
@@ -154,19 +158,22 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
 
           {/* Center: Top E-Commerce Search Bar + Filter Drawer Trigger */}
           <div className="order-3 flex w-full items-center gap-2 md:order-2 md:max-w-md lg:max-w-lg xl:max-w-md">
-            <form onSubmit={handleSearchSubmit} className="relative flex flex-1 items-center">
-              <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-ink-400" />
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative flex flex-1 items-center rounded-full border border-ink-200 bg-surface-canvas p-1 transition-colors focus-within:border-brand-600 focus-within:bg-white"
+            >
+              <Search className="pointer-events-none ml-3 h-4 w-4 shrink-0 text-ink-400" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products, brands, skincare, cafes…"
                 aria-label="Search marketplace"
-                className="min-h-[42px] w-full rounded-l-xl border border-r-0 border-ink-200 bg-surface-canvas pl-10 pr-3 text-xs text-ink-950 placeholder:text-ink-400 focus:border-brand-600 focus:bg-white focus:outline-none"
+                className="min-h-[34px] w-full bg-transparent px-2.5 text-[13px] text-ink-950 placeholder:text-ink-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="min-h-[42px] rounded-r-xl bg-brand-600 px-4 text-xs font-bold text-white transition hover:bg-brand-700"
+                className="min-h-[34px] shrink-0 rounded-full bg-brand-600 px-4 text-xs font-semibold text-white transition hover:bg-brand-700"
               >
                 Search
               </button>
@@ -176,9 +183,9 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
               type="button"
               onClick={() => setFilterOpen(true)}
               aria-label="Open filter menu"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-ink-200 bg-surface-warm px-3.5 text-xs font-bold text-business-700 transition hover:border-brand-400 hover:bg-white"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3.5 text-xs font-semibold text-ink-800 transition hover:border-ink-300 hover:bg-ink-50"
             >
-              <SlidersHorizontal className="h-4 w-4 text-brand-600" />
+              <SlidersHorizontal className="h-3.5 w-3.5 text-brand-600" />
               <span className="hidden sm:inline">Filters</span>
             </button>
           </div>
@@ -353,6 +360,34 @@ export function Navbar({ demoMode }: { demoMode?: boolean }) {
       </header>
 
       <FilterDrawer open={filterOpen} onClose={() => setFilterOpen(false)} />
+
+      {actor && !actor.user.emailVerified && !verifyDismissed ? (
+        <div
+          role="status"
+          className="fixed right-4 bottom-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full border border-amber-200 bg-white/95 py-1.5 pr-2 pl-3.5 text-xs text-ink-900 shadow-[0_8px_24px_-4px_rgba(10,37,64,0.16)] backdrop-blur-md"
+        >
+          <MailWarning className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+          <span className="truncate font-medium">
+            Verify <span className="font-semibold">{actor.user.email}</span>
+          </span>
+          <button
+            type="button"
+            disabled={resendingVerify}
+            onClick={handleSendVerification}
+            className="shrink-0 rounded-full bg-amber-600 px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-amber-700 disabled:opacity-60"
+          >
+            {resendingVerify ? 'Sending…' : 'Verify'}
+          </button>
+          <button
+            type="button"
+            aria-label="Dismiss email verification notice"
+            onClick={dismissVerifyToast}
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink-400 transition hover:bg-ink-100 hover:text-ink-700"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
     </>
   );
 }

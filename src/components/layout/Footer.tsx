@@ -4,39 +4,39 @@ import { ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="mt-14 border-t border-ink-200 bg-business-700 text-ink-200">
-      <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="space-y-3 lg:col-span-2">
+    <footer className="mt-16 border-t border-ink-200 bg-ink-950 text-ink-200">
+      <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-4 lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-black text-white shadow-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-base font-extrabold text-white">
                 V
               </span>
               <div>
                 <span className="block text-base font-extrabold tracking-tight text-white">
                   VALUEOUS
                 </span>
-                <span className="block text-[11px] font-medium text-brand-200">
+                <span className="block text-[11px] font-medium text-ink-300">
                   Customers × Creators × Businesses
                 </span>
               </div>
             </Link>
-            <p className="max-w-sm text-xs leading-relaxed text-brand-100">
+            <p className="max-w-sm text-xs leading-relaxed text-ink-300">
               India’s three-sided discovery-to-commerce marketplace connecting Customers seeking
               verified local value, Creators sharing proof-badged picks, and D2C Businesses
               settling outcomes in INR.
             </p>
-            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-brand-200">
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
-                <ShieldCheck className="h-3.5 w-3.5 text-creator-300" />
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-ink-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-creator-400" />
                 ASCI Compliant
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1">
                 <Wallet className="h-3.5 w-3.5 text-amber-300" />
                 INR Paise Ledger
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1">
-                <Sparkles className="h-3.5 w-3.5 text-brand-200" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1">
+                <Sparkles className="h-3.5 w-3.5 text-brand-300" />
                 5-Min Hold &amp; QR Pass
               </span>
             </div>

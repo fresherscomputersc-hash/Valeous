@@ -487,15 +487,18 @@ function LoginFormInner() {
       </div>
 
       {/* 1-Click Demo Switcher */}
-      <div className="surface-card space-y-3 border-brand-200 bg-surface-customer/50 p-6 md:col-span-6">
-        <p className="text-xs font-semibold text-brand-800">
-          1-Click demo accounts (Password: DemoPass123!)
-        </p>
-        <p className="text-xs text-ink-600">
-          Select an account below to test the Business, Creator, Customer, or Admin workflow.
-        </p>
+      <div className="surface-card space-y-4 p-6 md:col-span-6">
+        <div>
+          <h2 className="text-base font-bold tracking-tight text-ink-950">
+            1-Click Demo Accounts
+          </h2>
+          <p className="mt-1 text-xs text-ink-500">
+            Password: <span className="font-mono font-semibold text-ink-800">DemoPass123!</span> ·
+            Select any role to inspect its live workflow.
+          </p>
+        </div>
 
-        <div className="space-y-2 pt-1">
+        <div className="divide-y divide-ink-100 rounded-xl border border-ink-200/80 bg-surface-canvas/50">
           {DEMO_ACCOUNTS.map((acc) => (
             <button
               key={acc.email}
@@ -503,12 +506,12 @@ function LoginFormInner() {
               data-testid={acc.id}
               disabled={isBusy}
               onClick={() => void doLogin(acc.email, 'DemoPass123!')}
-              className="min-h-[44px] w-full rounded-lg border border-ink-200 bg-white p-3 text-left transition-colors hover:border-brand-400 disabled:opacity-60"
+              className="min-h-[48px] w-full px-4 py-3 text-left transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-white disabled:opacity-60"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-ink-950">{acc.label}</p>
+                <p className="text-xs font-bold text-ink-950">{acc.label}</p>
                 {loadingEmail === acc.email ? (
-                  <span className="text-xs font-medium text-brand-600">
+                  <span className="text-xs font-semibold text-brand-600">
                     Signing in…
                   </span>
                 ) : null}

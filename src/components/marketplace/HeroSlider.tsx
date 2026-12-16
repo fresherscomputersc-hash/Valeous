@@ -9,7 +9,6 @@ import {
   ChevronRight,
   QrCode,
   ShieldCheck,
-  Sparkles,
   Wallet,
 } from 'lucide-react';
 
@@ -103,77 +102,71 @@ export function HeroSlider() {
       aria-label="What VALUEOUS does"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative overflow-hidden rounded-3xl border border-ink-200/80 bg-gradient-to-br ${slide.gradient} px-6 py-8 text-white shadow-lg transition-all duration-500 sm:px-10 sm:py-10`}
+      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${slide.gradient} px-6 py-9 text-white shadow-[0_20px_50px_-15px_rgba(10,37,64,0.28)] transition-all duration-500 sm:px-10 sm:py-12`}
     >
-      <div className="grid items-center gap-6 lg:grid-cols-12">
+      <div className="grid items-center gap-8 lg:grid-cols-12">
         {/* Left Copy */}
-        <div className="space-y-4 lg:col-span-7">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-bold tracking-normal text-amber-200">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>{slide.badge}</span>
-          </span>
-
-          <h1 className="text-2xl font-black tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+        <div className="space-y-5 lg:col-span-7">
+          <h1 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl lg:text-[46px] lg:leading-[1.08]">
             {slide.title}
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed tracking-[-0.015em] text-white/85">
+          <p className="max-w-xl text-sm leading-relaxed text-white/85 sm:text-[15px]">
             {slide.subtitle}
           </p>
 
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold text-creator-200">
-            <ShieldCheck className="h-4 w-4" />
+          <p className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-200">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
             <span>{slide.highlight}</span>
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
               href={slide.ctaHref}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-business-700 shadow-sm transition hover:bg-brand-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-brand-50"
             >
               <span>{slide.ctaLabel}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href={slide.secondaryHref}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
             >
               <span>{slide.secondaryLabel}</span>
             </Link>
           </div>
         </div>
 
-        {/* Right Live Snapshot Card */}
-        <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md lg:col-span-5">
+        {/* Right Live Snapshot Panel */}
+        <div className="rounded-2xl border border-white/15 bg-black/25 p-5 backdrop-blur-md lg:col-span-5">
           <div className="flex items-center justify-between border-b border-white/15 pb-3 text-xs">
-            <span className="font-bold text-white">Live VALUEOUS Snapshot</span>
-            <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200">
-              Slide {active + 1} / {SLIDES.length}
+            <span className="font-semibold text-white">Live Unit Economics</span>
+            <span className="font-mono text-[11px] text-emerald-300 tabular-nums">
+              {active + 1} / {SLIDES.length}
             </span>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
+          <div className="mt-4 grid grid-cols-3 divide-x divide-white/15 py-2">
             {slide.stats.map((st) => (
-              <div
-                key={st.label}
-                className="rounded-xl border border-white/15 bg-black/20 p-3 text-center"
-              >
-                <p className="text-[11px] font-medium text-white/75">{st.label}</p>
-                <p className="mt-1 text-sm font-black text-white sm:text-base">{st.value}</p>
+              <div key={st.label} className="px-3 text-center first:pl-0 last:pr-0">
+                <p className="text-[11px] font-medium text-white/70">{st.label}</p>
+                <p className="mt-1 font-mono text-sm font-bold text-white tabular-nums sm:text-base">
+                  {st.value}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/80">
-            <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="h-3.5 w-3.5 text-creator-300" />
-              ASCI #ad &amp; proof_type verified
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] text-white/80">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+              ASCI #ad verified
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5">
               <Wallet className="h-3.5 w-3.5 text-amber-300" />
               UPI UTR settled
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5">
               <QrCode className="h-3.5 w-3.5 text-brand-200" />
               QR pass ready
             </span>

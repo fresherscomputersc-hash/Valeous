@@ -98,10 +98,10 @@ export function RoleShowcase() {
   const current = ROLES.find((r) => r.id === activeRole) ?? ROLES[0];
 
   return (
-    <div className="rounded-2xl border border-ink-200 bg-white p-5 sm:p-8">
+    <div className="surface-card p-6 sm:p-8">
       {/* Role Tabs */}
       <div
-        className="flex flex-wrap gap-2 border-b border-ink-200 pb-4"
+        className="flex items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-ink-100 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="Select your role on VALUEOUS"
       >
@@ -117,13 +117,13 @@ export function RoleShowcase() {
               aria-selected={selected}
               onClick={() => setActiveRole(r.id)}
               className={clsx(
-                'inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-colors duration-fast',
+                'inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-fast',
                 selected
                   ? 'bg-ink-950 text-white'
-                  : 'border border-ink-200 bg-[#fbfaf7] text-ink-700 hover:bg-ink-100'
+                  : 'border border-ink-200/80 bg-surface-canvas text-ink-700 hover:bg-ink-100/80 hover:text-ink-950'
               )}
             >
-              <Icon className="h-4 w-4" aria-hidden="true" />
+              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{r.tabLabel}</span>
             </button>
           );
@@ -133,17 +133,17 @@ export function RoleShowcase() {
       {/* Role Detail Split */}
       <div
         key={current.id}
-        className="animate-stage-arrive mt-6 grid items-center gap-8 lg:grid-cols-12"
+        className="animate-stage-arrive mt-7 grid items-center gap-8 lg:grid-cols-12"
       >
         <div className="space-y-4 lg:col-span-7">
-          <h3 className="text-xl font-semibold tracking-tight text-ink-950 sm:text-2xl">
+          <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink-950 sm:text-[28px] sm:leading-[1.15]">
             {current.headline}
           </h3>
-          <p className="max-w-2xl text-sm leading-relaxed text-ink-600">
+          <p className="max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-[15px]">
             {current.psychologyHook}
           </p>
 
-          <ul className="space-y-2.5 pt-1 text-xs text-ink-800">
+          <ul className="space-y-2.5 pt-1 text-[13px] text-ink-800">
             {current.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-creator-700" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function RoleShowcase() {
             <Link
               href={current.ctaHref}
               className={clsx(
-                'inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium transition-colors duration-fast',
+                'inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-colors duration-fast',
                 current.badgeClass
               )}
             >
@@ -167,9 +167,9 @@ export function RoleShowcase() {
         </div>
 
         {/* Role Artifact Preview */}
-        <div className={clsx('rounded-xl border p-5 lg:col-span-5', current.toneClass)}>
+        <div className={clsx('rounded-2xl border p-5 sm:p-6 lg:col-span-5', current.toneClass)}>
           <div className="flex items-center justify-between gap-2 border-b border-current/15 pb-3">
-            <span className="text-xs font-semibold">{current.artifactTitle}</span>
+            <span className="text-xs font-bold tracking-tight">{current.artifactTitle}</span>
             <ShieldCheck className="h-4 w-4 opacity-80" aria-hidden="true" />
           </div>
           <dl className="mt-3 divide-y divide-current/10 text-xs">

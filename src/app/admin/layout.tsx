@@ -35,22 +35,24 @@ export default function AdminLayout({
   }
 
   const subLinkClass = (href: string) =>
-    `min-h-[44px] inline-flex items-center rounded-lg px-3.5 text-xs font-semibold transition ${
+    `min-h-[36px] inline-flex items-center rounded-full px-3.5 text-xs font-semibold transition-colors ${
       pathname === href
-        ? 'bg-ink-950 text-white font-bold'
-        : 'text-ink-800 hover:bg-white'
+        ? 'bg-ink-950 text-white'
+        : 'text-ink-600 hover:bg-ink-100/80 hover:text-ink-950'
     }`;
 
   return (
     <div className="space-y-6">
-      <div className="surface-card flex flex-wrap items-center justify-between gap-3 border-ink-300 bg-ink-50 px-5 py-3.5">
-        <div>
-          <p className="text-xs font-semibold text-ink-950 uppercase">
-            Admin Governance Console — Masked PII &amp; Four-Eyes Controls
-          </p>
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-ink-950" aria-hidden="true" />
+          <p className="text-sm font-bold tracking-tight text-ink-950">Admin Console</p>
+          <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-[11px] font-semibold text-ink-700">
+            Four-Eyes Controls
+          </span>
         </div>
 
-        <nav aria-label="Admin navigation" className="flex flex-wrap gap-1.5">
+        <nav aria-label="Admin navigation" className="flex flex-wrap gap-1">
           <Link href="/admin" className={subLinkClass('/admin')}>
             Overview
           </Link>

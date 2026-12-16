@@ -20,14 +20,14 @@ export function TerracottaBistroCard() {
   )}&pricePaise=160000`;
 
   return (
-    <article className="surface-card flex flex-col justify-between overflow-hidden border border-ink-200 bg-white p-5 shadow-sm transition hover:shadow-md">
-      <div className="space-y-3.5">
+    <article className="surface-card flex flex-col justify-between p-6">
+      <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent-terracotta/15 px-2.5 py-0.5 text-[11px] font-extrabold text-accent-terracotta">
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent-terracotta/10 px-2.5 py-0.5 text-[11px] font-bold text-accent-terracotta">
               Flat 20% Off
             </span>
-            <h3 className="mt-2 text-lg font-black tracking-tight text-ink-950">
+            <h3 className="mt-2 text-lg font-bold tracking-tight text-ink-950">
               The Terracotta Bistro
             </h3>
           </div>
@@ -36,35 +36,35 @@ export function TerracottaBistroCard() {
           </span>
         </div>
 
-        <p className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-ink-600">
-          <span className="inline-flex items-center gap-1 font-bold text-ink-950">
+        <p className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-600">
+          <span className="inline-flex items-center gap-1 font-bold text-ink-950 tabular-nums">
             <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
             4.7 (1.2k)
           </span>
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true">·</span>
           <span>Modern Indian</span>
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true">·</span>
           <span>₹₹</span>
-          <span aria-hidden="true">•</span>
+          <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-0.5">
             <MapPin className="h-3 w-3 text-brand-600" aria-hidden="true" />
             1.8 km
           </span>
         </p>
 
-        <div className="rounded-2xl border border-ink-100 bg-surface-warm/70 p-3.5">
-          <div className="flex items-center justify-between text-xs font-extrabold text-ink-950">
+        <div className="border-t border-ink-100 pt-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-ink-950">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
               Reserve a Table Today
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-600">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-500">
               <Users className="h-3.5 w-3.5" aria-hidden="true" />2 guests
             </span>
           </div>
 
           <div
-            className="mt-2.5 grid grid-cols-4 gap-1.5"
+            className="mt-3 grid grid-cols-4 gap-2"
             role="radiogroup"
             aria-label="Select dining time slot"
           >
@@ -77,10 +77,10 @@ export function TerracottaBistroCard() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => setSelectedSlot(slot)}
-                  className={`min-h-[38px] rounded-xl border px-2 py-1.5 text-[11px] font-bold transition ${
+                  className={`min-h-[38px] rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition tabular-nums ${
                     active
-                      ? 'border-brand-600 bg-brand-600 text-white shadow-xs'
-                      : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300 hover:bg-brand-50'
+                      ? 'border-ink-950 bg-ink-950 text-white'
+                      : 'border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:bg-surface-canvas'
                   }`}
                 >
                   {slot}

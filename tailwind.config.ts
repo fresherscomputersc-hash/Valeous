@@ -10,8 +10,14 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        display: [
+          'var(--font-display)',
+          'var(--font-sans)',
+          'system-ui',
+          'sans-serif',
+        ],
         sans: [
-          '"Plus Jakarta Sans"',
+          'var(--font-sans)',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',

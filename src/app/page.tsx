@@ -1,12 +1,25 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Flame, IndianRupee, Layers, Search, TrendingUp, Wallet } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  Flame,
+  IndianRupee,
+  Layers,
+  QrCode,
+  Search,
+  TrendingUp,
+  UserCheck,
+  Wallet,
+} from 'lucide-react';
 import {
   listAllCategories,
   listMarketplaceProductsPaginated,
 } from '@/server/services/marketplace.service';
 import { ProductCard, type ProductCardItem } from '@/components/marketplace/ProductCard';
 import { HeroSlider } from '@/components/marketplace/HeroSlider';
+import { RoleShowcase } from '@/components/marketplace/RoleShowcase';
 import { TerracottaBistroCard } from '@/components/marketplace/TerracottaBistroCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 
@@ -24,17 +37,31 @@ export default async function HomeMarketplacePage({
   const sp = await searchParams;
   const pageNum = Math.max(1, Number(sp.page) || 1);
 
-  const [categories, paginated] = await Promise.all([
-    listAllCategories(),
-    listMarketplaceProductsPaginated({
-      q: sp.q,
-      categorySlug: sp.category,
-      commissionType: sp.commissionType,
-      sort: sp.sort,
-      page: pageNum,
-      pageSize: 9,
-    }),
-  ]);
+  let categories: Awaited<ReturnType<typeof listAllCategories>> = [];
+  let paginated: Awaited<ReturnType<typeof listMarketplaceProductsPaginated>> = {
+    items: [],
+    totalCount: 0,
+    page: 1,
+    pageSize: 9,
+    totalPages: 1,
+  };
+  let dbOffline = false;
+
+  try {
+    [categories, paginated] = await Promise.all([
+      listAllCategories(),
+      listMarketplaceProductsPaginated({
+        q: sp.q,
+        categorySlug: sp.category,
+        commissionType: sp.commissionType,
+        sort: sp.sort,
+        page: pageNum,
+        pageSize: 9,
+      }),
+    ]);
+  } catch {
+    dbOffline = true;
+  }
 
   function buildPageHref(targetPage: number) {
     const p = new URLSearchParams();
@@ -48,60 +75,61 @@ export default async function HomeMarketplacePage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Auto-Sliding Hero Showcase */}
       <HeroSlider />
 
-      {/* Featured Editorial Guide, Live Revenue Metrics & Table Reservation Spotlight */}
+      {/* Featured Local Guide & Table Reservation Spotlight */}
       <section
         aria-label="Featured local guide and dining spotlight"
-        className="grid gap-4 lg:grid-cols-12"
+        className="grid gap-5 lg:grid-cols-12"
       >
-        <div className="surface-card flex flex-col justify-between bg-gradient-to-br from-surface-warm via-white to-brand-50/60 p-5 sm:p-6 lg:col-span-7">
+        <div className="surface-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-7">
           <div className="space-y-3">
-            <span className="inline-flex items-center rounded-full border border-brand-200 bg-white px-3 py-1 text-[11px] font-extrabold tracking-wide text-brand-800 uppercase">
-              FEATURED GUIDE • Bengaluru • Independent Edit
-            </span>
             <div>
-              <h2 className="text-xl font-black tracking-tight text-ink-950 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-tight text-ink-950 sm:text-2xl">
                 The Indiranagar Slow Living Edit
               </h2>
-              <p className="mt-1 text-xs font-semibold text-ink-600">
-                Curated by <span className="font-bold text-ink-900">Ananya Sen</span>
+              <p className="mt-1 text-xs font-medium text-ink-500">
+                Curated by <span className="font-semibold text-ink-900">Ananya Sen</span> · Bengaluru
               </p>
             </div>
-            <p className="max-w-xl text-xs leading-relaxed text-ink-600">
+            <p className="max-w-xl text-sm leading-relaxed text-ink-600">
               Hand-picked neighbourhood roasteries, Ayurvedic recovery studios, and independent
               dining rooms with instant QR pass check-in and verified creator rewards.
             </p>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-ink-200/80 bg-white p-3.5 shadow-xs">
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-500">
+          <div className="mt-6 grid grid-cols-2 divide-x divide-ink-200/80 border-t border-ink-100 pt-4">
+            <div className="pr-4">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-ink-500">
                 <IndianRupee className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
                 Gross Ticket Revenue
               </p>
-              <p className="mt-1 text-xl font-black tracking-tight text-ink-950">₹9,998</p>
+              <p className="mt-1 font-mono text-xl font-bold tracking-tight text-ink-950 tabular-nums">
+                ₹9,998
+              </p>
             </div>
-            <div className="rounded-2xl border border-creator-200 bg-creator-50/70 p-3.5 shadow-xs">
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-creator-800">
+            <div className="pl-4">
+              <p className="flex items-center gap-1.5 text-xs font-medium text-creator-700">
                 <TrendingUp className="h-3.5 w-3.5 text-creator-700" aria-hidden="true" />
                 Organiser Net Earnings
               </p>
-              <p className="mt-1 text-xl font-black tracking-tight text-creator-950">₹7,161</p>
+              <p className="mt-1 font-mono text-xl font-bold tracking-tight text-creator-800 tabular-nums">
+                ₹7,161
+              </p>
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-ink-200/70 pt-3">
-            <span className="text-[11px] font-semibold text-ink-500">
+          <div className="mt-5 flex items-center justify-between border-t border-ink-100 pt-4">
+            <span className="text-xs font-medium text-ink-500">
               Verified local venues · Instant QR check-in
             </span>
             <Link
               href="/customer/explore?city=Bengaluru"
-              className="inline-flex items-center gap-1 text-xs font-extrabold text-brand-700 hover:text-brand-800 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-800 hover:underline"
             >
-              <span>Explore 3 Venues →</span>
+              <span>Explore 3 Venues</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -112,47 +140,151 @@ export default async function HomeMarketplacePage({
         </div>
       </section>
 
-      {/* Compact Quick-Explore Strip (Amazon/Myntra density, zero wasted space) */}
+      {/* Quick-Explore Strip */}
       <section className="grid gap-3 sm:grid-cols-3">
         <Link
           href="/categories"
-          className="surface-card flex items-center gap-3 bg-gradient-to-r from-brand-50/70 to-white p-4 transition hover:border-brand-400"
+          className="surface-card flex items-center gap-3.5 p-4 transition hover:border-brand-400"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <Layers className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-extrabold text-ink-950">All Categories</p>
-            <p className="text-xs text-ink-600">Beauty, Wellness, Dining, Fitness &amp; Events</p>
+            <p className="text-sm font-bold text-ink-950">All Categories</p>
+            <p className="text-xs text-ink-500">Beauty, Wellness, Dining, Fitness &amp; Events</p>
           </div>
         </Link>
 
         <Link
           href="/pay-models"
-          className="surface-card flex items-center gap-3 bg-gradient-to-r from-creator-50/80 to-white p-4 transition hover:border-creator-400"
+          className="surface-card flex items-center gap-3.5 p-4 transition hover:border-creator-400"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-creator-700 text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-creator-50 text-creator-700">
             <Wallet className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-extrabold text-ink-950">Any Pay Model</p>
-            <p className="text-xs text-ink-600">Fixed ₹, % Commission, QR Pass &amp; Slot Holds</p>
+            <p className="text-sm font-bold text-ink-950">Any Pay Model</p>
+            <p className="text-xs text-ink-500">Fixed ₹, % Commission, QR Pass &amp; Slot Holds</p>
           </div>
         </Link>
 
         <Link
           href="/popular"
-          className="surface-card flex items-center gap-3 bg-gradient-to-r from-amber-50/80 to-white p-4 transition hover:border-amber-400"
+          className="surface-card flex items-center gap-3.5 p-4 transition hover:border-accent-terracotta/50"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-terracotta text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-terracotta/10 text-accent-terracotta">
             <Flame className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-extrabold text-ink-950">Newest &amp; Popular</p>
-            <p className="text-xs text-ink-600">Trending picks &amp; almost-gone deals</p>
+            <p className="text-sm font-bold text-ink-950">Newest &amp; Popular</p>
+            <p className="text-xs text-ink-500">Trending picks &amp; almost-gone deals</p>
           </div>
         </Link>
       </section>
+
+      {/* For Customers & For Creators — Dedicated High-Converting Value Cards */}
+      <section
+        aria-label="For Customers and For Creators"
+        className="grid gap-5 lg:grid-cols-2"
+      >
+        <div className="surface-card flex flex-col justify-between p-6 sm:p-8">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                For Customers
+              </span>
+              <span className="font-mono text-[11px] font-medium text-ink-500">
+                VERIFIED SAVINGS
+              </span>
+            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink-950 sm:text-[28px] sm:leading-[1.15]">
+              Shop verified creator codes. Redeem with an instant QR pass.
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-600">
+              Skip broken coupon aggregators. Every discount on VALUEOUS is backed by a live brand
+              campaign, transparent MRP savings, and 5-minute slot holds for local experiences.
+            </p>
+            <ul className="space-y-2 pt-1 text-xs font-medium text-ink-800">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                <span>Real checkout discounts issued directly by verified brands</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <QrCode className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                <span>Single-use QR check-in passes &amp; upfront 24h cancellation terms</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-ink-100 pt-5">
+            <Link
+              href="/customer/explore"
+              className="btn-primary rounded-full px-5 text-xs"
+            >
+              <span>Explore Offers</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/customer/passport"
+              className="btn-secondary rounded-full px-5 text-xs"
+            >
+              Open Value Passport
+            </Link>
+          </div>
+        </div>
+
+        <div className="surface-card flex flex-col justify-between p-6 sm:p-8">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 rounded-full bg-creator-50 px-3 py-1 text-xs font-semibold text-creator-800">
+                <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                For Creators
+              </span>
+              <span className="font-mono text-[11px] font-medium text-creator-700">
+                0% PLATFORM CUT
+              </span>
+            </div>
+            <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink-950 sm:text-[28px] sm:leading-[1.15]">
+              Keep 100% of your advertised INR payout. Withdraw via UPI.
+            </h2>
+            <p className="text-sm leading-relaxed text-ink-600">
+              Enroll in open brand campaigns in one tap, receive your custom promo code and
+              click-tracked <span className="font-mono text-xs text-ink-900">/r/CODE</span> link,
+              and settle cleared earnings straight to UPI or bank.
+            </p>
+            <ul className="space-y-2 pt-1 text-xs font-medium text-ink-800">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-creator-700" aria-hidden="true" />
+                <span>Exact fixed ₹ or % commission visible before you apply</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Wallet className="h-4 w-4 shrink-0 text-creator-700" aria-hidden="true" />
+                <span>Withdraw from ₹200 with verified UTR settlement receipts</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-ink-100 pt-5">
+            <Link
+              href="/register?role=INFLUENCER"
+              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-creator-700 px-5 py-2 text-xs font-semibold text-white transition hover:bg-creator-800"
+            >
+              <span>Start Earning in INR</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/pay-models"
+              className="btn-secondary rounded-full px-5 text-xs"
+            >
+              See Commission Math
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive 3-Sided Role Ledger & Voucher Explorer */}
+      <RoleShowcase />
 
       {/* Inline Filter Bar */}
       <section aria-label="Filter product campaigns" className="surface-card p-4">
@@ -238,10 +370,18 @@ export default async function HomeMarketplacePage({
 
         {paginated.items.length === 0 ? (
           <EmptyState
-            title="No matching product campaigns"
-            description="Try clearing your search filters, or sign in as a Business to list a new product."
+            title={
+              dbOffline
+                ? 'Local database is offline'
+                : 'No matching product campaigns'
+            }
+            description={
+              dbOffline
+                ? 'Start Docker Desktop and run `docker compose up -d postgres redis` (plus `npm run db:seed`) to load live campaigns.'
+                : 'Try clearing your search filters, or sign in as a Business to list a new product.'
+            }
             actionHref="/"
-            actionLabel="Show All Products"
+            actionLabel={dbOffline ? 'Retry connection' : 'Show All Products'}
           />
         ) : (
           <>
